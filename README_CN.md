@@ -1,6 +1,8 @@
+<div align="center">
+
 # 🏦 Super Hedge Fund Skill
 
-<div align="center">
+<img src="banner.png" alt="Super Hedge Fund Skill Banner" width="100%">
 
 **Claude Code 多代理 AI 股票分析技能**
 

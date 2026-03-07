@@ -1,6 +1,8 @@
+<div align="center">
+
 # 🏦 Super Hedge Fund Skill
 
-<div align="center">
+<img src="banner.png" alt="Super Hedge Fund Skill Banner" width="100%">
 
 **AI-Powered Multi-Agent Stock Analysis for Claude Code**
 
