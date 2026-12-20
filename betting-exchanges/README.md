@@ -150,3 +150,12 @@ Saved in [`results/delayed_all`](results/delayed_all/report.txt) and
 - Bookmaker arbs carry the tail risk: when a bookmaker voids the back bet,
   the exchange lay is left unhedged, which is where the -£52 5th percentile
   comes from.
+
+## Agent role graph
+
+`python3 tools/agent_graph.py` writes `graph/agent_graph.html` (open in a
+browser) and `graph/graph.json`. It maps the agent's six role steps to the
+functions that carry them out and the data they use. Code links are read from
+the source; role links are declared, and drawn dashed. Re-run it after
+changing the code: it fails if a role step points at a function that no
+longer exists.
