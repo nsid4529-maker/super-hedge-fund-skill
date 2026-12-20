@@ -9,7 +9,7 @@ any bookmaker or exchange.
 ```bash
 cd betting-exchanges
 python3 -m paperbet.simulate --bankroll 100 --days 56 --runs 100 --out results/my_run
-python3 -m pytest            # 16 tests, no network needed
+python3 -m pytest            # 18 tests, no network needed
 ```
 
 Options: `--strategies matched_betting,bookie_arb,cross_exchange_arb`,
@@ -61,13 +61,19 @@ Not modelled yet: deposit and withdrawal delays between accounts, offer terms
 beyond minimum odds, each-way and accumulator offers, Betfair's Expert Fee
 (irrelevant below £25k a year), and in-play markets.
 
-## Next: live prices, still paper only
+## Live prices (paper only)
 
-The feed interface (`paperbet/feeds/__init__.py`) is where live data plugs in:
-Smarkets' public prices, the free Betfair delayed key, and The Odds API for
-bookmaker prices. The scanner would log real opportunities to the same paper
-ledger. This needs network access to those sites and, for Betfair and The Odds
-API, free accounts and keys.
+`python3 -m paperbet.scan` reads live UK prices from The Odds API, which
+covers UK bookmakers and exchanges (with Betfair and Matchbook lay prices),
+and appends every arb it finds to `results/live_arbs_log.csv`. It bets
+nothing. Each run costs one credit per sport; the free tier gives 500 a month.
+
+It needs a free Odds API key, read from `ODDS_API_KEY` (or injected by the
+cloud environment's network secret for `api.the-odds-api.com`).
+
+Checked on 20 Dec 2026: Smarkets' API refuses requests from cloud servers
+(Cloudflare block), and Betfair's API needs a logged-in session plus an app
+key, so neither is connected directly yet.
 
 ## First results: £100 bankroll, 8 weeks, 100 runs (simulated prices)
 
