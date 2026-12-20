@@ -49,3 +49,4 @@ class Event:
     # quotes[selection_index][venue_name] -> Quote
     quotes: list[dict[str, Quote]] = field(default_factory=list)
     winner: int | None = None  # set at settlement
+    actual_winner: int | None = None  # known result, for historical data

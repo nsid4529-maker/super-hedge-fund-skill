@@ -1,0 +1,35 @@
+{
+  "bankroll": 100.0,
+  "days": 865,
+  "runs": 50,
+  "data_mode": "delayed",
+  "strategies": [
+    "bookie_arb"
+  ],
+  "total_pnl": {
+    "median": 6.2,
+    "p5": 1.35,
+    "p95": 24.69,
+    "share_losing": 0.04
+  },
+  "by_strategy": {
+    "bookie_arb": {
+      "median_pnl": 6.2,
+      "p5": 1.35,
+      "p95": 24.69,
+      "median_trades": 7.0,
+      "median_stats": {
+        "seen": 19.0,
+        "stale": 11.0,
+        "no_funds": 0.0,
+        "placed": 7.0,
+        "slipped": 2.0,
+        "palped": 0.0
+      }
+    }
+  },
+  "median_commission_paid": 3.71,
+  "median_max_drawdown": 0.0,
+  "median_accounts_restricted": 0.0,
+  "accounts_total": 4
+}

@@ -57,8 +57,13 @@ class RunResult:
         return self.end - self.start
 
 
-def run_once(cfg: SimConfig, seed: int, keep_ledger: bool = False) -> RunResult:
-    feed = SimulatedFeed(cfg.market, seed=seed)
+def run_once(cfg: SimConfig, seed: int, keep_ledger: bool = False,
+             feed=None) -> RunResult:
+    """One run. With no feed, prices are simulated; pass a HistoricalFeed to
+    replay real odds (then the number of days comes from the data)."""
+    if feed is None:
+        feed = SimulatedFeed(cfg.market, seed=seed)
+    days = getattr(feed, "num_days", cfg.days)
     rng = random.Random(seed * 7919 + 1)
     ledger = Ledger(cfg.bankroll, feed.venues)
     accounts = BookmakerAccounts.from_limits(feed.bookie_max_stake, cfg.restriction, rng)
@@ -71,12 +76,15 @@ def run_once(cfg: SimConfig, seed: int, keep_ledger: bool = False) -> RunResult:
     if "cross_exchange_arb" in cfg.strategies:
         strategies.append(CrossExchangeArb(ex, rng))
 
-    for day in range(cfg.days):
+    for day in range(days):
         events = feed.events_for_day(day)
         for s in strategies:
             s.run_day(day, events)
         for ev in events:
-            ev.winner = rng.choices(range(len(ev.selections)), weights=ev.true_probs)[0]
+            if ev.actual_winner is not None:
+                ev.winner = ev.actual_winner
+            else:
+                ev.winner = rng.choices(range(len(ev.selections)), weights=ev.true_probs)[0]
         ledger.settle(events)
         ledger.record_equity(day)
 
@@ -206,6 +214,13 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("--strategies", default=",".join(ALL_STRATEGIES),
                    help="comma-separated: " + ", ".join(ALL_STRATEGIES))
     p.add_argument("--out", type=Path, default=None, help="folder for CSV/JSON outputs")
+    p.add_argument("--historical", type=Path, nargs="*", default=None,
+                   help="football-data.co.uk CSV files to replay instead of simulated prices")
+    p.add_argument("--closing", action="store_true", help="historical: use closing prices")
+    p.add_argument("--exchange-commission", type=float, default=0.05,
+                   help="historical: commission at the exchange (0.05 Betfair, 0.02 others)")
+    p.add_argument("--lay-ticks", type=int, default=1,
+                   help="historical: assumed lay price, in ticks above the published back")
     a = p.parse_args(argv)
 
     strategies = tuple(s.strip() for s in a.strategies.split(",") if s.strip())
@@ -214,7 +229,21 @@ def main(argv: list[str] | None = None) -> None:
         p.error(f"unknown strategies: {', '.join(sorted(bad))}")
     cfg = SimConfig(bankroll=a.bankroll, days=a.days, strategies=strategies,
                     execution=ExecConfig(data_mode=a.data_mode))
-    results = [run_once(cfg, a.seed + i, keep_ledger=(i == 0)) for i in range(a.runs)]
+    feed = None
+    if a.historical:
+        from .feeds.footballdata import HistoricalFeed
+        if "cross_exchange_arb" in strategies:
+            strategies = tuple(s for s in strategies if s != "cross_exchange_arb")
+            cfg.strategies = strategies
+            print("Note: historical data has one exchange, so cross-exchange arbs are skipped.")
+        hist = HistoricalFeed(a.historical, closing=a.closing,
+                              exchange_commission=a.exchange_commission,
+                              lay_ticks=a.lay_ticks)
+        cfg.days = hist.num_days
+        print(f"Replaying {hist.num_matches} real matches, {hist.start} to {hist.end}")
+        feed = hist
+    results = [run_once(cfg, a.seed + i, keep_ledger=(i == 0), feed=feed)
+               for i in range(a.runs)]
     summary = summarise(results, cfg)
     print(format_report(summary))
     if a.out:

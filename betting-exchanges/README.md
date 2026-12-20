@@ -9,7 +9,7 @@ any bookmaker or exchange.
 ```bash
 cd betting-exchanges
 python3 -m paperbet.simulate --bankroll 100 --days 56 --runs 100 --out results/my_run
-python3 -m pytest            # 18 tests, no network needed
+python3 -m pytest            # 20 tests, no network needed
 ```
 
 Options: `--strategies matched_betting,bookie_arb,cross_exchange_arb`,
@@ -61,21 +61,54 @@ Not modelled yet: deposit and withdrawal delays between accounts, offer terms
 beyond minimum odds, each-way and accumulator offers, Betfair's Expert Fee
 (irrelevant below £25k a year), and in-play markets.
 
-## Live prices (paper only)
+## Real historical odds (no key needed)
 
-`python3 -m paperbet.scan` reads live UK prices from The Odds API, which
-covers UK bookmakers and exchanges (with Betfair and Matchbook lay prices),
-and appends every arb it finds to `results/live_arbs_log.csv`. It bets
-nothing. Each run costs one credit per sport; the free tier gives 500 a month.
+```bash
+python3 -m paperbet.feeds.footballdata          # downloads into data/
+python3 -m paperbet.simulate --historical data/*.csv --runs 50
+```
 
-It needs a free Odds API key, read from `ODDS_API_KEY` (or injected by the
-cloud environment's network secret for `api.the-odds-api.com`).
+Replays real UK football matches from [football-data.co.uk](https://www.football-data.co.uk/)
+(Premier League, Championship, League One, Scottish Premiership, Aug 2024 to
+Dec 2026; Betfair Exchange prices only exist from 2024/25). Bookmakers:
+Bet365, Bwin, Betfair Sportsbook, William Hill. Results are the real results.
+Options: `--closing` (closing prices), `--exchange-commission 0.02` (what if
+a 2% exchange matched Betfair's price), `--lay-ticks 2`.
 
-Checked on 20 Dec 2026: Smarkets' API refuses requests from cloud servers
-(Cloudflare block), and Betfair's API needs a logged-in session plus an app
-key, so neither is connected directly yet.
+Limits: one price snapshot per match (Friday or Tuesday afternoon), Betfair
+back prices only (lay assumed 1 tick above), no liquidity, and only 4
+bookmakers, so only 4 sign-up offers. Exchange prices more than 5% from the
+bookmaker consensus are treated as stale and dropped.
 
-## First results: £100 bankroll, 8 weeks, 100 runs (simulated prices)
+### Results: £100 bankroll, 2,682 real matches, 50 runs
+
+| Scenario | Median profit | 5th to 95th pct |
+|---|---|---|
+| Matched betting + arbs, Betfair 5% | £208.84 | £121 to £296 |
+| of which bookmaker arbs | £0.32 | £0 to £17 |
+| Arbs only, at a 2% exchange | £2.87 | -£34 to £7 |
+| Arbs only, closing prices | £6.20 | £1 to £25 |
+
+Real-price economics of matched betting at Betfair's 5%, best of the 4
+bookmakers on each matchday: a £10 qualifying bet costs a median **62p**, and
+a £10 free bet locks in a median **£6.86** (69%), lower than the simulation's
+~£7.90 because real bookmaker prices sit further below the exchange.
+
+**Bookmaker-vs-exchange arbs essentially don't exist in these snapshots.**
+Across 2.4 seasons and four leagues, under 1% of selections showed a 0.5%+ arb
+after Betfair commission, mostly in League One and Scotland where exchange
+liquidity is thin.
+
+## Live prices (paper only, needs a key)
+
+`python3 -m paperbet.scan` reads live UK prices from The Odds API (UK
+bookmakers plus Betfair and Matchbook lay prices) and appends every arb it
+finds to `results/live_arbs_log.csv`. It bets nothing. It needs a free Odds
+API key, from `ODDS_API_KEY` or a network secret sending `x-api-key` to
+`api.the-odds-api.com`. Smarkets' API refuses cloud servers and Betfair's needs
+a logged-in session, so neither is connected directly.
+
+## Simulated results: £100 bankroll, 8 weeks, 100 runs (synthetic prices)
 
 Saved in [`results/delayed_all`](results/delayed_all/report.txt) and
 [`results/live_arbs`](results/live_arbs/report.txt).

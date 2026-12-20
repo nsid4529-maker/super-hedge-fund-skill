@@ -1,0 +1,12 @@
+Paper simulation: £100 bankroll, 865 days (124 weeks), 50 runs, delayed data
+
+Total profit, median: £2.87  (5th-95th percentile: £-33.79 to £7.32); runs ending down: 12%
+Median per week: £0.02
+Median exchange commission paid: £0.89
+Median worst drawdown: £0.02
+Bookmaker accounts restricted (median): 0 of 4
+
+Strategy                Median £   5th pct  95th pct  Trades
+bookie_arb                  2.87    -33.79      7.32       6
+
+bookie_arb: seen 15, gone before we acted 8, placed 6, second leg slipped 2, voided by bookmaker 0, skipped for cash 0

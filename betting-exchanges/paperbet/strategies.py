@@ -141,6 +141,8 @@ class MatchedBetting:
         best = None
         for ev in events:
             for i, q in enumerate(ev.quotes):
+                if bookie not in q:
+                    continue
                 back = q[bookie].back
                 if not lo <= back <= hi:
                     continue
