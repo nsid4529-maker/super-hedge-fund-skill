@@ -9,7 +9,7 @@ any bookmaker or exchange.
 ```bash
 cd betting-exchanges
 python3 -m paperbet.simulate --bankroll 100 --days 56 --runs 100 --out results/my_run
-python3 -m pytest            # 20 tests, no network needed
+python3 -m pytest            # 24 tests, no network needed
 ```
 
 Options: `--strategies matched_betting,bookie_arb,cross_exchange_arb`,
@@ -60,6 +60,25 @@ replaces the simulated one.
 Not modelled yet: deposit and withdrawal delays between accounts, offer terms
 beyond minimum odds, each-way and accumulator offers, Betfair's Expert Fee
 (irrelevant below £25k a year), and in-play markets.
+
+## Paper matched-betting agent (runs on its own)
+
+```bash
+python3 -m paperbet.agent run      # one cycle: settle, pick, book, report
+python3 -m paperbet.agent report
+```
+
+Twice a week (after football-data.co.uk publishes Tuesday and Friday
+fixtures) the agent settles finished paper bets against real results, then
+works through its offers: one £10-bet-get-£20 sign-up per UK bookmaker in the
+data, free bets once their qualifier settles, and occasional assumed £5
+reloads. For each it picks the real upcoming UK match that loses least (or
+keeps most), sizes the Betfair lay, and books it on paper from a £100
+bankroll. State, a bet log and `REPORT.md` live in `agent_state/`.
+
+Prices and results are real; the offers and account restrictions are
+assumptions. It never places a bet. The picks it lists are a shortlist you
+could follow by hand if you take real offers.
 
 ## Real historical odds (no key needed)
 

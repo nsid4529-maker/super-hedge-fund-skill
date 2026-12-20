@@ -1,0 +1,434 @@
+"""Paper matched-betting agent. Runs on its own a few times a week.
+
+Each run it:
+1. Downloads results and settles open paper bets.
+2. Downloads upcoming fixtures with real bookmaker and Betfair Exchange prices
+   (football-data.co.uk fixtures.csv, published Tuesday and Friday).
+3. Works through its offer queue: one sign-up offer per bookmaker, then
+   occasional reload offers, using free bets once their qualifying bet settles.
+4. For each, picks the real upcoming match that loses least (qualifier) or
+   keeps most (free bet), sizes the exchange lay, and books it on paper.
+5. Writes a markdown report with the bankroll, open bets and this run's picks.
+
+Prices and results are real. The offers are ASSUMED (we have no feed of real
+bookmaker promotions), and so is account restriction. Nothing is ever bet.
+
+    python3 -m paperbet.agent run          # one cycle
+    python3 -m paperbet.agent report       # print the latest report
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import io
+import json
+import random
+import urllib.request
+from dataclasses import asdict, dataclass, field
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+from .feeds.footballdata import UK_BOOKMAKERS, _f, _parse_date
+from .odds import free_bet_snr, hedge, move_ticks
+
+FIXTURES_URL = "https://www.football-data.co.uk/fixtures.csv"
+RESULTS_URL = "https://www.football-data.co.uk/mmz4281/{season}/{div}.csv"
+UK_DIVS = ("E0", "E1", "E2", "E3", "EC", "SC0", "SC1", "SC2", "SC3")
+OUTCOMES = ("H", "D", "A")
+UK_TZ = ZoneInfo("Europe/London")
+STATE_DIR = Path(__file__).resolve().parent.parent / "agent_state"
+
+
+@dataclass
+class AgentConfig:
+    start_bankroll: float = 100.0
+    commission: float = 0.05             # Betfair Exchange
+    lay_ticks: int = 1                   # assumed lay = back + 1 tick
+    max_exchange_gap: float = 0.05       # skip stale-looking exchange prices
+    signup_qualifying_stake: float = 10.0
+    signup_free_bet: float = 20.0
+    signups_per_run: int = 2
+    reload_prob_per_run: float = 0.3     # per open account; runs ~2x a week
+    reload_qualifying_stake: float = 10.0
+    reload_free_bet: float = 5.0
+    hazard_per_signup: float = 0.01
+    hazard_per_reload: float = 0.04
+    qualifying_odds: tuple[float, float] = (2.0, 5.0)
+    free_bet_odds: tuple[float, float] = (3.0, 10.0)
+    min_hours_ahead: float = 2.0         # don't pick matches about to start
+
+
+@dataclass
+class PaperBet:
+    bet_id: int
+    created: str
+    kind: str                # signup_qualifier, signup_free_bet, reload_...
+    bookmaker: str
+    div: str
+    match_date: str
+    kickoff: str
+    home: str
+    away: str
+    selection: str           # H, D or A
+    back_odds: float
+    back_stake: float
+    free_bet: bool
+    lay_odds: float
+    lay_stake: float
+    commission: float
+    expected: float
+    capital: float
+    status: str = "open"     # open, settled, void
+    result: str = ""
+    pnl: float = 0.0
+    settled: str = ""
+
+    def settle(self, ftr: str) -> float:
+        won = ftr == self.selection
+        if won:
+            back = self.back_stake * (self.back_odds - 1)
+            lay = -self.lay_stake * (self.lay_odds - 1)
+        else:
+            back = 0.0 if self.free_bet else -self.back_stake
+            lay = self.lay_stake * (1 - self.commission)
+        # commission only applies to the exchange leg when it wins
+        return round(back + lay, 2)
+
+
+@dataclass
+class Account:
+    name: str
+    signup_done: bool = False
+    restricted: bool = False
+    free_bets: list[dict] = field(default_factory=list)  # {amount, kind, from_bet}
+    reloads: int = 0
+
+
+@dataclass
+class State:
+    cash: float
+    accounts: dict[str, Account]
+    bets: list[PaperBet]
+    next_id: int = 1
+    runs: int = 0
+    log: list[str] = field(default_factory=list)
+
+    @classmethod
+    def new(cls, cfg: AgentConfig) -> "State":
+        return cls(cfg.start_bankroll,
+                   {n: Account(n) for n in UK_BOOKMAKERS.values()}, [])
+
+    @classmethod
+    def load(cls, path: Path, cfg: AgentConfig) -> "State":
+        if not path.exists():
+            return cls.new(cfg)
+        d = json.loads(path.read_text())
+        accounts = {k: Account(**v) for k, v in d["accounts"].items()}
+        for name in UK_BOOKMAKERS.values():
+            accounts.setdefault(name, Account(name))
+        return cls(d["cash"], accounts, [PaperBet(**b) for b in d["bets"]],
+                   d["next_id"], d["runs"], d.get("log", []))
+
+    def save(self, path: Path) -> None:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        d = {"cash": round(self.cash, 2), "next_id": self.next_id, "runs": self.runs,
+             "accounts": {k: asdict(v) for k, v in self.accounts.items()},
+             "bets": [asdict(b) for b in self.bets], "log": self.log[-200:]}
+        path.write_text(json.dumps(d, indent=1))
+
+    @property
+    def reserved(self) -> float:
+        return sum(b.capital for b in self.bets if b.status == "open")
+
+    @property
+    def equity(self) -> float:
+        return self.cash + self.reserved
+
+
+# -- data -------------------------------------------------------------------
+
+def _decode(data: bytes) -> str:
+    try:
+        return data.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        return data.decode("latin-1")
+
+
+def _fetch_csv(url: str) -> list[dict]:
+    req = urllib.request.Request(url, headers={"User-Agent": "paperbet/0.1"})
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        text = _decode(resp.read())
+    return list(csv.DictReader(io.StringIO(text)))
+
+
+def season_code(d: date) -> str:
+    start = d.year if d.month >= 7 else d.year - 1
+    return f"{start % 100:02d}{(start + 1) % 100:02d}"
+
+
+def _key(div, d, home, away) -> tuple:
+    return (div, d, home.strip(), away.strip())
+
+
+def load_results(divs: set[str], today: date, fetch=_fetch_csv) -> dict[tuple, str]:
+    out = {}
+    for div in divs:
+        try:
+            rows = fetch(RESULTS_URL.format(season=season_code(today), div=div))
+        except Exception:
+            continue
+        for r in rows:
+            if r.get("FTR") in OUTCOMES and r.get("Date"):
+                out[_key(div, _parse_date(r["Date"]).isoformat(), r["HomeTeam"],
+                         r["AwayTeam"])] = r["FTR"]
+    return out
+
+
+@dataclass
+class Fixture:
+    div: str
+    match_date: str
+    kickoff: str
+    home: str
+    away: str
+    back: dict[str, dict[str, float]]   # bookmaker -> outcome -> odds
+    exchange: dict[str, float]          # outcome -> Betfair back
+
+
+def parse_fixtures(rows: list[dict], cfg: AgentConfig, now: datetime) -> list[Fixture]:
+    out = []
+    for r in rows:
+        div = (r.get("Div") or "").lstrip("\ufeff")
+        if div not in UK_DIVS or not r.get("Date"):
+            continue
+        d = _parse_date(r["Date"])
+        hh, _, mm = (r.get("Time") or "15:00").partition(":")
+        ko = datetime(d.year, d.month, d.day, int(hh or 15), int(mm or 0), tzinfo=UK_TZ)
+        if (ko - now).total_seconds() < cfg.min_hours_ahead * 3600:
+            continue
+        avg = [_f(r, f"Avg{o}") for o in OUTCOMES]
+        bfe = [_f(r, f"BFE{o}") for o in OUTCOMES]
+        if None in avg or None in bfe:
+            continue
+        inv = [1 / a for a in avg]
+        probs = [x / sum(inv) for x in inv]
+        if any(abs(b * p - 1) > cfg.max_exchange_gap for b, p in zip(bfe, probs)):
+            continue
+        back = {}
+        for code, name in UK_BOOKMAKERS.items():
+            prices = {o: _f(r, f"{code}{o}") for o in OUTCOMES}
+            if all(prices.values()):
+                back[name] = prices
+        out.append(Fixture(div, d.isoformat(), ko.strftime("%Y-%m-%d %H:%M"),
+                           r["HomeTeam"].strip(), r["AwayTeam"].strip(), back,
+                           dict(zip(OUTCOMES, bfe))))
+    return out
+
+
+# -- the agent --------------------------------------------------------------
+
+class Agent:
+    def __init__(self, cfg: AgentConfig, state: State, rng: random.Random, now: datetime):
+        self.cfg, self.state, self.rng, self.now = cfg, state, rng, now
+        self.picks: list[PaperBet] = []
+        self.settled_now: list[PaperBet] = []
+        self.notes: list[str] = []
+
+    def settle(self, results: dict[tuple, str]) -> None:
+        for b in self.state.bets:
+            if b.status != "open":
+                continue
+            ftr = results.get(_key(b.div, b.match_date, b.home, b.away))
+            if ftr is None:
+                if date.fromisoformat(b.match_date) < self.now.date() - timedelta(days=10):
+                    b.status, b.settled = "void", self.now.isoformat()[:10]
+                    self.state.cash += b.capital
+                    self.notes.append(f"Voided bet {b.bet_id}: no result found after 10 days")
+                continue
+            b.result, b.pnl = ftr, b.settle(ftr)
+            b.status, b.settled = "settled", self.now.isoformat()[:10]
+            self.state.cash += b.capital + b.pnl
+            self.settled_now.append(b)
+            if b.kind.endswith("qualifier"):
+                acc = self.state.accounts[b.bookmaker]
+                amount = (self.cfg.signup_free_bet if b.kind.startswith("signup")
+                          else self.cfg.reload_free_bet)
+                acc.free_bets.append({"amount": amount, "kind": b.kind.split("_")[0],
+                                      "from_bet": b.bet_id})
+
+    def _best(self, bookie: str, fixtures: list[Fixture], odds_range, score):
+        lo, hi = odds_range
+        best = None
+        for fx in fixtures:
+            prices = fx.back.get(bookie)
+            if not prices:
+                continue
+            for o in OUTCOMES:
+                b = prices[o]
+                if not lo <= b <= hi:
+                    continue
+                lay = move_ticks(fx.exchange[o], self.cfg.lay_ticks)
+                s = score(b, lay)
+                if best is None or s > best[0]:
+                    best = (s, fx, o, b, lay)
+        return best
+
+    def _book(self, kind, bookie, fx, sel, back, lay, h, free) -> PaperBet | None:
+        if h.capital_needed > self.state.cash:
+            self.notes.append(f"Not enough free cash for {kind} at {bookie} "
+                              f"(needs £{h.capital_needed:.2f}, have £{self.state.cash:.2f})")
+            return None
+        bet = PaperBet(self.state.next_id, self.now.isoformat()[:16], kind, bookie, fx.div,
+                       fx.match_date, fx.kickoff, fx.home, fx.away, sel, back,
+                       round(h.back_stake, 2), free, lay, round(h.lay_stake, 2),
+                       self.cfg.commission, round(h.locked_profit, 2),
+                       round(h.capital_needed, 2))
+        self.state.next_id += 1
+        self.state.cash -= bet.capital
+        self.state.bets.append(bet)
+        self.picks.append(bet)
+        return bet
+
+    def use_free_bets(self, fixtures: list[Fixture]) -> None:
+        c = self.cfg.commission
+        for acc in self.state.accounts.values():
+            for fb in list(acc.free_bets):
+                pick = self._best(acc.name, fixtures, self.cfg.free_bet_odds,
+                                  lambda b, l: free_bet_snr(1, b, l, c).locked_profit)
+                if pick is None:
+                    continue
+                _, fx, sel, back, lay = pick
+                h = free_bet_snr(fb["amount"], back, lay, c)
+                if self._book(f"{fb['kind']}_free_bet", acc.name, fx, sel, back, lay, h, True):
+                    acc.free_bets.remove(fb)
+
+    def take_offers(self, fixtures: list[Fixture]) -> None:
+        c, cfg = self.cfg.commission, self.cfg
+        offers = []
+        todo = [a for a in self.state.accounts.values() if not a.signup_done]
+        for a in todo[: cfg.signups_per_run]:
+            offers.append(("signup_qualifier", a, cfg.signup_qualifying_stake, cfg.hazard_per_signup))
+        for a in self.state.accounts.values():
+            if a.signup_done and not a.restricted and self.rng.random() < cfg.reload_prob_per_run:
+                offers.append(("reload_qualifier", a, cfg.reload_qualifying_stake, cfg.hazard_per_reload))
+        for kind, acc, stake, hazard in offers:
+            pick = self._best(acc.name, fixtures, cfg.qualifying_odds,
+                              lambda b, l: hedge(1, b, l, c).locked_profit)
+            if pick is None:
+                self.notes.append(f"No suitable match for {kind} at {acc.name}")
+                continue
+            _, fx, sel, back, lay = pick
+            if self._book(kind, acc.name, fx, sel, back, lay, hedge(stake, back, lay, c), False):
+                if kind.startswith("signup"):
+                    acc.signup_done = True
+                else:
+                    acc.reloads += 1
+                if self.rng.random() < hazard:
+                    acc.restricted = True
+                    self.notes.append(f"Assumed restriction: {acc.name} now gubbed (no more reloads)")
+
+    def run(self, fixtures: list[Fixture], results: dict[tuple, str]) -> None:
+        self.settle(results)
+        self.use_free_bets(fixtures)
+        self.take_offers(fixtures)
+        self.state.runs += 1
+        self.state.log.append(
+            f"{self.now.isoformat()[:16]} run {self.state.runs}: settled "
+            f"{len(self.settled_now)}, placed {len(self.picks)}, equity £{self.state.equity:.2f}")
+
+
+# -- reporting --------------------------------------------------------------
+
+def _sel(b: PaperBet) -> str:
+    return {"H": b.home, "A": b.away, "D": "Draw"}[b.selection]
+
+
+def report(state: State, cfg: AgentConfig, agent: Agent | None = None) -> str:
+    settled = [b for b in state.bets if b.status == "settled"]
+    open_ = [b for b in state.bets if b.status == "open"]
+    pnl = sum(b.pnl for b in settled)
+    lines = [
+        "# Paper matched-betting agent",
+        "",
+        "Pretend money only. Real prices and results from football-data.co.uk; "
+        "offers and account restrictions are assumed.",
+        "",
+        f"- Started with: £{cfg.start_bankroll:.2f}",
+        f"- Equity now: **£{state.equity:.2f}** (free cash £{state.cash:.2f}, "
+        f"tied up in open bets £{state.reserved:.2f})",
+        f"- Settled profit: £{pnl:.2f} from {len(settled)} bets; runs so far: {state.runs}",
+        f"- Sign-ups done: {sum(a.signup_done for a in state.accounts.values())} of "
+        f"{len(state.accounts)}; accounts assumed restricted: "
+        f"{sum(a.restricted for a in state.accounts.values())}",
+        f"- Free bets waiting for a match: "
+        f"{sum(len(a.free_bets) for a in state.accounts.values())}",
+        "",
+    ]
+    if agent and agent.settled_now:
+        lines += ["## Settled this run", "", "| Bet | Match | Pick | Result | P&L |", "|---|---|---|---|---|"]
+        for b in agent.settled_now:
+            lines.append(f"| {b.kind} at {b.bookmaker} | {b.home} v {b.away} | {_sel(b)} | "
+                         f"{b.result} | £{b.pnl:.2f} |")
+        lines.append("")
+    if agent and agent.picks:
+        lines += ["## New paper bets this run", "",
+                  "| Bet | Match (UK kick-off) | Back | Lay on Betfair | Locked in |",
+                  "|---|---|---|---|---|"]
+        for b in agent.picks:
+            fb = " free bet" if b.free_bet else ""
+            lines.append(f"| {b.kind} | {b.home} v {b.away} ({b.kickoff}) | £{b.back_stake:.2f}{fb} on "
+                         f"{_sel(b)} at {b.back_odds} with {b.bookmaker} | £{b.lay_stake:.2f} at "
+                         f"{b.lay_odds} | £{b.expected:.2f} |")
+        lines.append("")
+    if open_:
+        lines += [f"## Open bets ({len(open_)})", ""]
+        for b in open_:
+            lines.append(f"- #{b.bet_id} {b.kind} at {b.bookmaker}: {b.home} v {b.away} "
+                         f"({b.kickoff}), {_sel(b)}, locked £{b.expected:.2f}")
+        lines.append("")
+    if agent and agent.notes:
+        lines += ["## Notes", ""] + [f"- {n}" for n in agent.notes] + [""]
+    return "\n".join(lines)
+
+
+def main(argv=None) -> None:
+    p = argparse.ArgumentParser(description="Paper matched-betting agent")
+    p.add_argument("command", choices=["run", "report"])
+    p.add_argument("--state-dir", type=Path, default=STATE_DIR)
+    p.add_argument("--fixtures", type=Path, help="local fixtures.csv instead of downloading")
+    p.add_argument("--now", help="pretend the time is this ISO datetime (testing)")
+    a = p.parse_args(argv)
+    cfg = AgentConfig()
+    path = a.state_dir / "state.json"
+    state = State.load(path, cfg)
+    if a.command == "report":
+        print(report(state, cfg))
+        return
+    now = (datetime.fromisoformat(a.now).replace(tzinfo=timezone.utc) if a.now
+           else datetime.now(timezone.utc))
+    if a.fixtures:
+        text = _decode(a.fixtures.read_bytes())
+        fx_rows = list(csv.DictReader(io.StringIO(text)))
+    else:
+        fx_rows = _fetch_csv(FIXTURES_URL)
+    fixtures = parse_fixtures(fx_rows, cfg, now)
+    divs = {b.div for b in state.bets if b.status == "open"}
+    results = load_results(divs, now.date()) if divs else {}
+    agent = Agent(cfg, state, random.Random(f"{now.date()}-{state.runs}"), now)
+    agent.run(fixtures, results)
+    state.save(path)
+    text = report(state, cfg, agent)
+    (a.state_dir / "REPORT.md").write_text(text + "\n")
+    with open(a.state_dir / "bets.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(asdict(state.bets[0]).keys()) if state.bets else ["bet_id"])
+        w.writeheader()
+        for b in state.bets:
+            w.writerow(asdict(b))
+    print(text)
+    print(f"\n{len(fixtures)} usable upcoming UK fixtures.")
+
+
+if __name__ == "__main__":
+    main()

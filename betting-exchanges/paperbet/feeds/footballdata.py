@@ -28,7 +28,11 @@ from ..models import Event, Quote, Venue, VenueKind
 from ..odds import move_ticks
 
 BASE_URL = "https://www.football-data.co.uk/mmz4281/{season}/{league}.csv"
-UK_BOOKMAKERS = {"B365": "Bet365", "BW": "Bwin", "BF": "Betfair Sportsbook", "WH": "William Hill"}
+UK_BOOKMAKERS = {
+    "B365": "Bet365", "BW": "Bwin", "BF": "Betfair Sportsbook", "WH": "William Hill",
+    "BFD": "Betfred", "BV": "BetVictor", "PP": "Paddy Power", "SKB": "Sky Bet",
+    "LB": "Ladbrokes", "CL": "Coral",
+}
 LEAGUES = {"E0": "Premier League", "E1": "Championship", "E2": "League One",
            "SC0": "Scottish Premiership"}
 OUTCOMES = ("H", "D", "A")

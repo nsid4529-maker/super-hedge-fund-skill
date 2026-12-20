@@ -1,0 +1,73 @@
+import random
+from datetime import datetime, timezone
+
+import pytest
+
+from paperbet.agent import Agent, AgentConfig, State, parse_fixtures, report
+from paperbet.odds import free_bet_snr, hedge
+
+NOW = datetime(2026, 12, 18, 12, 0, tzinfo=timezone.utc)
+
+
+def _row(home, away, date="19/12/2026"):
+    r = {"Div": "E0", "Date": date, "Time": "15:00", "HomeTeam": home, "AwayTeam": away,
+         "AvgH": "2.40", "AvgD": "3.30", "AvgA": "3.00",
+         "BFEH": "2.50", "BFED": "3.45", "BFEA": "3.15"}
+    for code in ("B365", "BW", "BFD", "BV", "PP", "SKB"):
+        r.update({f"{code}H": "2.45", f"{code}D": "3.30", f"{code}A": "3.00"})
+    return r
+
+
+def test_paper_bet_settles_to_locked_profit_both_ways():
+    cfg = AgentConfig()
+    fixtures = parse_fixtures([_row("A", "B")], cfg, NOW)
+    for ftr in "HDA":
+        state = State.new(cfg)
+        ag = Agent(cfg, state, random.Random(1), NOW)
+        ag.take_offers(fixtures)
+        bet = state.bets[0]
+        h = hedge(10, bet.back_odds, bet.lay_odds, 0.05)
+        assert bet.expected == pytest.approx(h.locked_profit, abs=0.01)
+        assert bet.settle(ftr) == pytest.approx(h.locked_profit, abs=0.02)
+
+
+def test_full_cycle_qualifier_then_free_bet():
+    cfg = AgentConfig(reload_prob_per_run=0.0)
+    state = State.new(cfg)
+    fx = parse_fixtures([_row("A", "B")], cfg, NOW)
+    Agent(cfg, state, random.Random(1), NOW).run(fx, {})
+    assert len(state.bets) == 2 and state.cash < 100
+    first = state.bets[0]
+    results = {(b.div, b.match_date, b.home, b.away): "H" for b in state.bets}
+    later = datetime(2026, 12, 22, 12, 0, tzinfo=timezone.utc)
+    fx2 = parse_fixtures([_row("C", "D", "26/12/2026")], cfg, later)
+    ag = Agent(cfg, state, random.Random(2), later)
+    ag.run(fx2, results)
+    assert all(b.status == "settled" for b in state.bets[:2])
+    free = [b for b in state.bets if b.free_bet]
+    assert len(free) == 2 and free[0].back_stake == cfg.signup_free_bet
+    snr = free_bet_snr(20, free[0].back_odds, free[0].lay_odds, 0.05)
+    assert free[0].expected == pytest.approx(snr.locked_profit, abs=0.01)
+    assert first.bookmaker in report(state, cfg, ag)
+    # equity = start + settled pnl (open bets carry their reserved capital)
+    settled = sum(b.pnl for b in state.bets if b.status == "settled")
+    assert state.equity == pytest.approx(100 + settled, abs=0.01)
+
+
+def test_skips_matches_starting_soon_and_stale_exchange_prices():
+    cfg = AgentConfig()
+    soon = datetime(2026, 12, 19, 14, 30, tzinfo=timezone.utc)
+    assert parse_fixtures([_row("A", "B")], cfg, soon) == []
+    stale = _row("A", "B")
+    stale["BFEA"] = "1.05"
+    assert parse_fixtures([stale], cfg, NOW) == []
+
+
+def test_state_round_trip(tmp_path):
+    cfg = AgentConfig()
+    state = State.new(cfg)
+    Agent(cfg, state, random.Random(1), NOW).run(parse_fixtures([_row("A", "B")], cfg, NOW), {})
+    state.save(tmp_path / "s.json")
+    again = State.load(tmp_path / "s.json", cfg)
+    assert again.cash == pytest.approx(state.cash, abs=0.01)
+    assert [b.bet_id for b in again.bets] == [b.bet_id for b in state.bets]
