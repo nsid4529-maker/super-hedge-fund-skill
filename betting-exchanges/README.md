@@ -4,6 +4,21 @@ A simulator for the UK betting exchange strategies in [RESEARCH.md](RESEARCH.md)
 **Pretend money only.** There is no code that logs in to, or places bets with,
 any bookmaker or exchange.
 
+## Account safety
+
+A known Betfair scam: someone offers to "trade your account for you" for a
+share of the profits, gets your login, then backs big outsiders from your
+account while laying the same bets on their own. When the outsider loses,
+your money has moved to them. If it wins, they ask you to deposit more.
+
+- Never share your Betfair (or any bookmaker) password, and never let anyone
+  trade your account for you. Nobody legitimate needs your login.
+- Keep 2-step verification on.
+- This simulator and the paper agent never need your credentials. They read
+  public prices and cannot place bets.
+- If it happens to you, contact Betfair security straight away (they can
+  trace the other side of the bets), and report it to Action Fraud.
+
 ## Run it
 
 ```bash
