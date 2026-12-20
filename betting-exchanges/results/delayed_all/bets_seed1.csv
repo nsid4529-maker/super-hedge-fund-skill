@@ -1,0 +1,307 @@
+trade_id,strategy,day,event,note,venue,side,selection,stake,odds,free_bet,void,gross_pnl,commission
+1,matched_betting,0,d0-e192,signup qualifier Bookie A,Bookie A,back,1,10.0,3.16,False,False,-10.0,0.0
+1,matched_betting,0,d0-e192,signup qualifier Bookie A,Matchbook,lay,1,10.1,3.15,False,False,10.1,0.2
+2,matched_betting,0,d0-e153,signup qualifier Bookie B,Bookie B,back,1,10.0,2.53,False,False,-10.0,0.0
+2,matched_betting,0,d0-e153,signup qualifier Bookie B,Smarkets,lay,1,9.96,2.56,False,False,9.96,0.2
+3,matched_betting,1,d1-e31,signup free bet Bookie B,Bookie B,back,1,15,8.47,True,False,0.0,0.0
+3,matched_betting,1,d1-e31,signup free bet Bookie B,Betfair,lay,1,13.11,8.6,False,False,13.11,0.66
+4,matched_betting,2,d2-e15,signup qualifier Bookie C,Bookie C,back,2,10.0,2.94,False,False,19.4,0.0
+4,matched_betting,2,d2-e15,signup qualifier Bookie C,Betdaq,lay,2,9.93,2.98,False,False,-19.66,0.0
+5,matched_betting,2,d2-e82,signup qualifier Bookie D,Bookie D,back,2,10.0,2.62,False,False,-10.0,0.0
+5,matched_betting,2,d2-e82,signup qualifier Bookie D,Betdaq,lay,2,10.23,2.58,False,False,10.23,0.2
+6,matched_betting,3,d3-e72,signup qualifier Bookie E,Bookie E,back,2,10.0,3.24,False,False,22.4,0.0
+6,matched_betting,3,d3-e72,signup qualifier Bookie E,Betdaq,lay,2,9.88,3.3,False,False,-22.72,0.0
+7,matched_betting,3,d3-e22,signup qualifier Bookie F,Bookie F,back,1,10.0,2.32,False,False,13.2,0.0
+7,matched_betting,3,d3-e22,signup qualifier Bookie F,Betdaq,lay,1,10.09,2.32,False,False,-13.32,0.0
+8,matched_betting,3,d3-e22,reload qualifier Bookie A,Bookie A,back,1,10.0,2.35,False,False,13.5,0.0
+8,matched_betting,3,d3-e22,reload qualifier Bookie A,Betdaq,lay,1,10.22,2.32,False,False,-13.49,0.0
+9,matched_betting,4,d4-e165,signup free bet Bookie C,Bookie C,back,2,15,8.38,True,False,0.0,0.0
+9,matched_betting,4,d4-e165,signup free bet Bookie C,Smarkets,lay,2,12.61,8.8,False,False,12.61,0.25
+10,matched_betting,5,d5-e12,signup free bet Bookie D,Bookie D,back,0,20,7.85,True,False,0.0,0.0
+10,matched_betting,5,d5-e12,signup free bet Bookie D,Betdaq,lay,0,17.17,8.0,False,False,17.17,0.34
+11,matched_betting,6,d6-e64,signup free bet Bookie E,Bookie E,back,1,15,8.66,True,False,114.9,0.0
+11,matched_betting,6,d6-e64,signup free bet Bookie E,Betdaq,lay,1,12.8,9.0,False,False,-102.4,0.0
+12,matched_betting,6,d6-e64,reload free bet Bookie A,Bookie A,back,1,5.0,9.14,True,False,40.7,0.0
+12,matched_betting,6,d6-e64,reload free bet Bookie A,Betdaq,lay,1,4.53,9.0,False,False,-36.24,0.0
+13,matched_betting,7,d7-e115,signup qualifier Bookie G,Bookie G,back,2,10.0,2.65,False,False,16.5,0.0
+13,matched_betting,7,d7-e115,signup qualifier Bookie G,Betdaq,lay,2,9.96,2.68,False,False,-16.73,0.0
+14,matched_betting,7,d7-e18,signup qualifier Bookie H,Bookie H,back,2,10.0,4.36,False,False,33.6,0.0
+14,matched_betting,7,d7-e18,signup qualifier Bookie H,Matchbook,lay,2,9.95,4.4,False,False,-33.83,0.0
+15,matched_betting,8,d8-e95,signup free bet Bookie G,Bookie G,back,2,15,9.67,True,False,0.0,0.0
+15,matched_betting,8,d8-e95,signup free bet Bookie G,Betfair,lay,2,13.62,9.6,False,False,13.62,0.68
+16,matched_betting,8,d8-e115,signup qualifier Bookie I,Bookie I,back,0,10.0,2.23,False,False,12.3,0.0
+16,matched_betting,8,d8-e115,signup qualifier Bookie I,Matchbook,lay,0,10.23,2.2,False,False,-12.28,0.0
+17,matched_betting,9,d9-e7,signup qualifier Bookie J,Bookie J,back,0,10.0,2.01,False,False,-10.0,0.0
+17,matched_betting,9,d9-e7,signup qualifier Bookie J,Betfair,lay,0,10.52,1.96,False,False,10.52,0.53
+18,matched_betting,9,d9-e42,signup qualifier Bookie K,Bookie K,back,2,10.0,2.34,False,False,13.4,0.0
+18,matched_betting,9,d9-e42,signup qualifier Bookie K,Matchbook,lay,2,9.83,2.4,False,False,-13.76,0.0
+19,bookie_arb,9,d9-e47,back Bookie A 2.41 / lay Smarkets 2.32 (2.69%),Bookie A,back,1,25.22,2.41,False,False,-25.22,0.0
+19,bookie_arb,9,d9-e47,back Bookie A 2.41 / lay Smarkets 2.32 (2.69%),Smarkets,lay,1,26.2,2.34,False,False,26.2,0.52
+20,matched_betting,10,d10-e67,signup free bet Bookie I,Bookie I,back,2,25,8.49,True,False,0.0,0.0
+20,matched_betting,10,d10-e67,signup free bet Bookie I,Betdaq,lay,2,21.82,8.6,False,False,21.82,0.44
+21,matched_betting,11,d11-e104,signup free bet Bookie F,Bookie F,back,0,25,9.37,True,False,0.0,0.0
+21,matched_betting,11,d11-e104,signup free bet Bookie F,Betdaq,lay,0,21.4,9.8,False,False,21.4,0.43
+22,matched_betting,12,d12-e155,signup free bet Bookie H,Bookie H,back,1,25,9.25,True,False,0.0,0.0
+22,matched_betting,12,d12-e155,signup free bet Bookie H,Betdaq,lay,1,21.09,9.8,False,False,21.09,0.42
+23,matched_betting,13,d13-e123,signup free bet Bookie A,Bookie A,back,1,30,8.9,True,False,237.0,0.0
+23,matched_betting,13,d13-e123,signup free bet Bookie A,Smarkets,lay,1,26.39,9.0,False,False,-211.12,0.0
+24,matched_betting,14,d14-e139,signup free bet Bookie J,Bookie J,back,1,20,7.81,True,False,0.0,0.0
+24,matched_betting,14,d14-e139,signup free bet Bookie J,Smarkets,lay,1,17.51,7.8,False,False,17.51,0.35
+25,matched_betting,14,d14-e123,signup qualifier Bookie L,Bookie L,back,2,10.0,3.37,False,False,23.7,0.0
+25,matched_betting,14,d14-e123,signup qualifier Bookie L,Matchbook,lay,2,9.97,3.4,False,False,-23.93,0.0
+26,matched_betting,14,d14-e158,reload qualifier Bookie K,Bookie K,back,1,10.0,2.39,False,False,-10.0,0.0
+26,matched_betting,14,d14-e158,reload qualifier Bookie K,Betdaq,lay,1,9.88,2.44,False,False,9.88,0.2
+27,matched_betting,15,d15-e141,signup free bet Bookie K,Bookie K,back,1,30,9.69,True,False,0.0,0.0
+27,matched_betting,15,d15-e141,signup free bet Bookie K,Smarkets,lay,1,26.12,10.0,False,False,26.12,0.52
+28,matched_betting,15,d15-e141,reload free bet Bookie K,Bookie K,back,1,5.0,9.69,True,False,0.0,0.0
+28,matched_betting,15,d15-e141,reload free bet Bookie K,Smarkets,lay,1,4.35,10.0,False,False,4.35,0.09
+29,matched_betting,16,d16-e177,signup free bet Bookie L,Bookie L,back,0,15,8.75,True,False,116.25,0.0
+29,matched_betting,16,d16-e177,signup free bet Bookie L,Smarkets,lay,0,12.95,9.0,False,False,-103.6,0.0
+30,cross_exchange_arb,16,d16-e182,back Matchbook 1.39 / lay Smarkets 1.36 (1.09%),Matchbook,back,0,23.36,1.39,False,False,9.11,0.18
+30,cross_exchange_arb,16,d16-e182,back Matchbook 1.39 / lay Smarkets 1.36 (1.09%),Smarkets,lay,0,24.1,1.36,False,False,-8.68,0.0
+31,matched_betting,17,d17-e106,reload qualifier Bookie F,Bookie F,back,0,10.0,2.8,False,False,-10.0,0.0
+31,matched_betting,17,d17-e106,reload qualifier Bookie F,Smarkets,lay,0,9.86,2.86,False,False,9.86,0.2
+32,bookie_arb,17,d17-e199,back Bookie D 1.96 / lay Matchbook 1.92 (1.09%),Bookie D,back,2,74.42,1.96,False,False,-74.42,0.0
+32,bookie_arb,17,d17-e199,back Bookie D 1.96 / lay Matchbook 1.92 (1.09%),Matchbook,lay,2,76.37,1.93,False,False,76.37,1.53
+33,cross_exchange_arb,17,d17-e67,back Smarkets 1.98 / lay Betdaq 1.93 (0.59%),Smarkets,back,2,37.0,1.98,False,False,36.26,0.73
+33,cross_exchange_arb,17,d17-e67,back Smarkets 1.98 / lay Betdaq 1.93 (0.59%),Betdaq,lay,2,37.78,1.94,False,False,-35.51,0.0
+34,matched_betting,18,d18-e78,reload free bet Bookie F,Bookie F,back,1,5.0,9.79,True,False,0.0,0.0
+34,matched_betting,18,d18-e78,reload free bet Bookie F,Smarkets,lay,1,4.4,10.0,False,False,4.4,0.09
+35,matched_betting,18,d18-e79,reload qualifier Bookie C,Bookie C,back,2,10.0,2.47,False,False,-10.0,0.0
+35,matched_betting,18,d18-e79,reload qualifier Bookie C,Betfair,lay,2,10.25,2.46,False,False,10.25,0.51
+36,bookie_arb,18,d18-e21,back Bookie J 2.83 / lay Smarkets 2.76 (1.22%),Bookie J,back,0,19.11,2.83,False,False,34.97,0.0
+36,bookie_arb,18,d18-e21,back Bookie J 2.83 / lay Smarkets 2.76 (1.22%),Smarkets,lay,0,19.74,2.76,False,False,-34.74,0.0
+37,cross_exchange_arb,18,d18-e123,back Matchbook 1.23 / lay Smarkets 1.21 (0.92%),Matchbook,back,0,45.69,1.23,False,False,10.51,0.21
+37,cross_exchange_arb,18,d18-e123,back Matchbook 1.23 / lay Smarkets 1.21 (0.92%),Smarkets,lay,0,47.05,1.21,False,False,-9.88,0.0
+38,cross_exchange_arb,18,d18-e163,back Smarkets 1.24 / lay Betdaq 1.22 (0.87%),Smarkets,back,0,58.94,1.24,False,False,-58.94,0.0
+38,cross_exchange_arb,18,d18-e163,back Smarkets 1.24 / lay Betdaq 1.22 (0.87%),Betdaq,lay,0,59.67,1.24,False,False,59.67,1.19
+39,cross_exchange_arb,18,d18-e152,back Smarkets 1.46 / lay Betdaq 1.43 (0.84%),Smarkets,back,1,24.72,1.46,False,False,11.37,0.23
+39,cross_exchange_arb,18,d18-e152,back Smarkets 1.46 / lay Betdaq 1.43 (0.84%),Betdaq,lay,1,25.44,1.43,False,False,-10.94,0.0
+40,matched_betting,19,d19-e144,reload free bet Bookie C,Bookie C,back,2,5.0,8.85,True,False,0.0,0.0
+40,matched_betting,19,d19-e144,reload free bet Bookie C,Betfair,lay,2,4.2,9.4,False,False,4.2,0.21
+41,matched_betting,19,d19-e188,reload qualifier Bookie L,Bookie L,back,0,10.0,3.73,False,False,-10.0,0.0
+41,matched_betting,19,d19-e188,reload qualifier Bookie L,Smarkets,lay,0,10.0,3.75,False,False,10.0,0.2
+42,matched_betting,20,d20-e181,reload free bet Bookie L,Bookie L,back,2,5.0,7.46,True,False,32.3,0.0
+42,matched_betting,20,d20-e181,reload free bet Bookie L,Betdaq,lay,2,4.38,7.4,False,False,-28.03,0.0
+43,matched_betting,20,d20-e18,reload qualifier Bookie E,Bookie E,back,0,10.0,3.11,False,False,-10.0,0.0
+43,matched_betting,20,d20-e18,reload qualifier Bookie E,Smarkets,lay,0,9.94,3.15,False,False,9.94,0.2
+44,matched_betting,20,d20-e192,reload qualifier Bookie L,Bookie L,back,1,10.0,3.05,False,False,-10.0,0.0
+44,matched_betting,20,d20-e192,reload qualifier Bookie L,Matchbook,lay,1,10.07,3.05,False,False,10.07,0.2
+45,matched_betting,21,d21-e77,reload free bet Bookie E,Bookie E,back,1,5.0,9.55,True,False,0.0,0.0
+45,matched_betting,21,d21-e77,reload free bet Bookie E,Smarkets,lay,1,4.37,9.8,False,False,4.37,0.09
+46,matched_betting,21,d21-e34,reload free bet Bookie L,Bookie L,back,1,5.0,8.29,True,False,0.0,0.0
+46,matched_betting,21,d21-e34,reload free bet Bookie L,Betfair,lay,1,4.37,8.4,False,False,4.37,0.22
+47,matched_betting,22,d22-e59,reload qualifier Bookie I,Bookie I,back,0,10.0,2.11,False,False,11.1,0.0
+47,matched_betting,22,d22-e59,reload qualifier Bookie I,Smarkets,lay,0,10.34,2.06,False,False,-10.96,0.0
+48,bookie_arb,22,d22-e194,back Bookie D 2.83 / lay Matchbook 2.72 (2.72%),Bookie D,back,1,17.86,2.83,False,False,-17.86,0.0
+48,bookie_arb,22,d22-e194,back Bookie D 2.83 / lay Matchbook 2.72 (2.72%),Matchbook,lay,1,18.45,2.76,False,False,18.45,0.37
+49,bookie_arb,22,d22-e59,back Bookie I 2.11 / lay Smarkets 2.06 (1.36%),Bookie I,back,0,61.45,2.11,False,False,68.21,0.0
+49,bookie_arb,22,d22-e59,back Bookie I 2.11 / lay Smarkets 2.06 (1.36%),Smarkets,lay,0,63.56,2.06,False,False,-67.37,0.0
+50,bookie_arb,22,d22-e61,back Bookie F 2.54 / lay Betdaq 2.48 (1.19%),Bookie F,back,1,27.48,2.54,False,False,-27.48,0.0
+50,bookie_arb,22,d22-e61,back Bookie F 2.54 / lay Betdaq 2.48 (1.19%),Betdaq,lay,1,28.37,2.48,False,False,28.37,0.57
+51,matched_betting,23,d23-e150,reload free bet Bookie I,Bookie I,back,1,5.0,9.44,True,False,0.0,0.0
+51,matched_betting,23,d23-e150,reload free bet Bookie I,Smarkets,lay,1,4.31,9.8,False,False,4.31,0.09
+52,matched_betting,23,d23-e146,reload qualifier Bookie L,Bookie L,back,2,10.0,2.49,False,False,14.9,0.0
+52,matched_betting,23,d23-e146,reload qualifier Bookie L,Betdaq,lay,2,10.12,2.48,False,False,-14.98,0.0
+53,cross_exchange_arb,23,d23-e101,back Matchbook 1.32 / lay Betdaq 1.29 (1.36%),Matchbook,back,0,32.32,1.32,False,False,10.34,0.21
+53,cross_exchange_arb,23,d23-e101,back Matchbook 1.32 / lay Betdaq 1.29 (1.36%),Betdaq,lay,0,33.43,1.29,False,False,-9.69,0.0
+54,cross_exchange_arb,23,d23-e184,back Matchbook 1.42 / lay Smarkets 1.39 (0.98%),Matchbook,back,1,52.59,1.42,False,False,22.09,0.44
+54,cross_exchange_arb,23,d23-e184,back Matchbook 1.42 / lay Smarkets 1.39 (0.98%),Smarkets,lay,1,54.19,1.39,False,False,-21.13,0.0
+55,matched_betting,24,d24-e32,reload free bet Bookie L,Bookie L,back,1,5.0,8.89,True,False,0.0,0.0
+55,matched_betting,24,d24-e32,reload free bet Bookie L,Betdaq,lay,1,4.3,9.2,False,False,4.3,0.09
+56,matched_betting,24,d24-e132,reload qualifier Bookie H,Bookie H,back,0,10.0,2.17,False,False,11.7,0.0
+56,matched_betting,24,d24-e132,reload qualifier Bookie H,Smarkets,lay,0,9.86,2.22,False,False,-12.03,0.0
+57,matched_betting,24,d24-e132,reload qualifier Bookie K,Bookie K,back,0,10.0,2.17,False,False,11.7,0.0
+57,matched_betting,24,d24-e132,reload qualifier Bookie K,Smarkets,lay,0,9.69,2.26,False,False,-12.21,0.0
+58,cross_exchange_arb,24,d24-e24,back Betdaq 1.24 / lay Matchbook 1.22 (0.87%),Betdaq,back,0,59.01,1.24,False,False,14.16,0.28
+58,cross_exchange_arb,24,d24-e24,back Betdaq 1.24 / lay Matchbook 1.22 (0.87%),Matchbook,lay,0,59.75,1.24,False,False,-14.34,0.0
+59,matched_betting,25,d25-e115,reload free bet Bookie H,Bookie H,back,2,5.0,6.92,True,False,0.0,0.0
+59,matched_betting,25,d25-e115,reload free bet Bookie H,Matchbook,lay,2,4.01,7.4,False,False,4.01,0.08
+60,matched_betting,25,d25-e52,reload free bet Bookie K,Bookie K,back,0,5.0,9.29,True,False,0.0,0.0
+60,matched_betting,25,d25-e52,reload free bet Bookie K,Betdaq,lay,0,4.15,10.0,False,False,4.15,0.08
+61,matched_betting,25,d25-e144,reload qualifier Bookie E,Bookie E,back,1,10.0,2.24,False,False,-10.0,0.0
+61,matched_betting,25,d25-e144,reload qualifier Bookie E,Matchbook,lay,1,10.09,2.24,False,False,10.09,0.2
+62,bookie_arb,25,d25-e23,back Bookie I 2.61 / lay Betdaq 2.54 (1.50%),Bookie I,back,0,43.22,2.61,False,False,-43.22,0.0
+62,bookie_arb,25,d25-e23,back Bookie I 2.61 / lay Betdaq 2.54 (1.50%),Betdaq,lay,0,44.76,2.54,False,False,44.76,0.9
+63,bookie_arb,25,d25-e144,back Bookie I 3.6 / lay Smarkets 3.5 (1.38%),Bookie I,back,0,21.04,3.6,False,False,-21.04,0.0
+63,bookie_arb,25,d25-e144,back Bookie I 3.6 / lay Smarkets 3.5 (1.38%),Smarkets,lay,0,21.77,3.5,False,False,21.77,0.44
+64,matched_betting,26,d26-e34,reload free bet Bookie E,Bookie E,back,1,5.0,9.36,True,False,0.0,0.0
+64,matched_betting,26,d26-e34,reload free bet Bookie E,Betdaq,lay,1,4.27,9.8,False,False,4.27,0.09
+65,matched_betting,26,d26-e58,reload qualifier Bookie I,Bookie I,back,0,10.0,3.81,False,False,28.1,0.0
+65,matched_betting,26,d26-e58,reload qualifier Bookie I,Betdaq,lay,0,10.35,3.7,False,False,-27.95,0.0
+66,bookie_arb,26,d26-e31,back Bookie A 2.39 / lay Betdaq 2.34 (0.96%),Bookie A,back,2,48.13,2.39,False,False,66.9,0.0
+66,bookie_arb,26,d26-e31,back Bookie A 2.39 / lay Betdaq 2.34 (0.96%),Betdaq,lay,2,49.58,2.34,False,False,-66.44,0.0
+67,matched_betting,27,d27-e119,reload free bet Bookie I,Bookie I,back,1,5.0,7.16,True,False,0.0,0.0
+67,matched_betting,27,d27-e119,reload free bet Bookie I,Smarkets,lay,1,4.29,7.2,False,False,4.29,0.09
+68,cross_exchange_arb,27,d27-e54,back Smarkets 1.25 / lay Matchbook 1.23 (0.83%),Smarkets,back,2,123.49,1.25,False,False,30.87,0.62
+68,cross_exchange_arb,27,d27-e54,back Smarkets 1.25 / lay Matchbook 1.23 (0.83%),Matchbook,lay,2,127.06,1.23,False,False,-29.22,0.0
+69,bookie_arb,28,d28-e32,back Bookie A 1.07 / lay Betfair 1.06 (0.64%),Bookie A,back,0,172.76,1.07,False,False,12.09,0.0
+69,bookie_arb,28,d28-e32,back Bookie A 1.07 / lay Betfair 1.06 (0.64%),Betfair,lay,0,183.02,1.06,False,False,-10.98,0.0
+70,matched_betting,29,d29-e107,reload qualifier Bookie D,Bookie D,back,1,10.0,3.86,False,False,28.6,0.0
+70,matched_betting,29,d29-e107,reload qualifier Bookie D,Matchbook,lay,1,9.95,3.9,False,False,-28.85,0.0
+71,cross_exchange_arb,29,d29-e162,back Betdaq 3.0 / lay Smarkets 2.86 (2.14%),Betdaq,back,0,56.1,3.0,False,False,-56.1,0.0
+71,cross_exchange_arb,29,d29-e162,back Betdaq 3.0 / lay Smarkets 2.86 (2.14%),Smarkets,lay,0,58.47,2.86,False,False,58.47,1.17
+72,cross_exchange_arb,29,d29-e105,back Matchbook 1.07 / lay Betdaq 1.06 (0.69%),Matchbook,back,1,39.61,1.07,False,False,2.77,0.06
+72,cross_exchange_arb,29,d29-e105,back Matchbook 1.07 / lay Betdaq 1.06 (0.69%),Betdaq,lay,1,40.7,1.06,False,False,-2.44,0.0
+73,matched_betting,30,d30-e43,reload free bet Bookie D,Bookie D,back,1,5.0,9.36,True,False,0.0,0.0
+73,matched_betting,30,d30-e43,reload free bet Bookie D,Smarkets,lay,1,4.36,9.6,False,False,4.36,0.09
+74,matched_betting,30,d30-e163,reload qualifier Bookie F,Bookie F,back,2,10.0,3.26,False,False,-10.0,0.0
+74,matched_betting,30,d30-e163,reload qualifier Bookie F,Smarkets,lay,2,10.25,3.2,False,False,10.25,0.21
+75,matched_betting,30,d30-e6,reload qualifier Bookie G,Bookie G,back,2,10.0,2.08,False,False,10.8,0.0
+75,matched_betting,30,d30-e6,reload qualifier Bookie G,Betfair,lay,2,10.25,2.08,False,False,-11.07,0.0
+76,cross_exchange_arb,30,d30-e83,back Smarkets 1.34 / lay Matchbook 1.32 (0.50%),Smarkets,back,0,46.33,1.34,False,False,15.75,0.32
+76,cross_exchange_arb,30,d30-e83,back Smarkets 1.34 / lay Matchbook 1.32 (0.50%),Matchbook,lay,0,47.51,1.32,False,False,-15.2,0.0
+77,matched_betting,31,d31-e132,reload free bet Bookie F,Bookie F,back,1,5.0,9.07,True,False,0.0,0.0
+77,matched_betting,31,d31-e132,reload free bet Bookie F,Betfair,lay,1,4.51,9.0,False,False,4.51,0.23
+78,matched_betting,31,d31-e104,reload free bet Bookie G,Bookie G,back,1,5.0,9.81,True,False,0.0,0.0
+78,matched_betting,31,d31-e104,reload free bet Bookie G,Smarkets,lay,1,4.2,10.5,False,False,4.2,0.08
+79,matched_betting,33,d33-e14,reload qualifier Bookie D,Bookie D,back,2,10.0,2.16,False,False,11.6,0.0
+79,matched_betting,33,d33-e14,reload qualifier Bookie D,Betfair,lay,2,10.33,2.14,False,False,-11.78,0.0
+80,bookie_arb,33,d33-e85,back Bookie D 1.32 / lay Betfair 1.29 (1.13%),Bookie D,back,0,137.82,1.32,False,False,44.1,0.0
+80,bookie_arb,33,d33-e85,back Bookie D 1.32 / lay Betfair 1.29 (1.13%),Betfair,lay,0,146.71,1.29,False,False,-42.55,0.0
+81,bookie_arb,33,d33-e143,back Bookie I 1.41 / lay Betfair 1.38 (0.71%),Bookie I,back,1,61.45,1.41,False,False,-61.45,0.0
+81,bookie_arb,33,d33-e143,back Bookie I 1.41 / lay Betfair 1.38 (0.71%),Betfair,lay,1,65.15,1.38,False,False,65.15,3.26
+82,matched_betting,34,d34-e197,reload free bet Bookie D,Bookie D,back,0,5.0,7.56,True,False,0.0,0.0
+82,matched_betting,34,d34-e197,reload free bet Bookie D,Smarkets,lay,0,4.33,7.6,False,False,4.33,0.09
+83,cross_exchange_arb,34,d34-e89,back Betdaq 1.63 / lay Smarkets 1.59 (0.96%),Betdaq,back,1,22.75,1.63,False,False,14.33,0.29
+83,cross_exchange_arb,34,d34-e89,back Betdaq 1.63 / lay Smarkets 1.59 (0.96%),Smarkets,lay,1,23.44,1.59,False,False,-13.83,0.0
+84,cross_exchange_arb,35,d35-e87,back Betdaq 1.6 / lay Matchbook 1.55 (1.72%),Betdaq,back,1,66.32,1.6,False,False,39.79,0.8
+84,cross_exchange_arb,35,d35-e87,back Betdaq 1.6 / lay Matchbook 1.55 (1.72%),Matchbook,lay,1,68.83,1.55,False,False,-37.86,0.0
+85,cross_exchange_arb,35,d35-e51,back Betdaq 1.82 / lay Matchbook 1.77 (1.00%),Betdaq,back,0,42.29,1.82,False,False,-42.29,0.0
+85,cross_exchange_arb,35,d35-e51,back Betdaq 1.82 / lay Matchbook 1.77 (1.00%),Matchbook,lay,0,43.59,1.77,False,False,43.59,0.87
+86,cross_exchange_arb,35,d35-e34,back Smarkets 2.58 / lay Betdaq 2.5 (0.70%),Smarkets,back,1,41.07,2.58,False,False,64.89,1.3
+86,cross_exchange_arb,35,d35-e34,back Smarkets 2.58 / lay Betdaq 2.5 (0.70%),Betdaq,lay,1,41.53,2.54,False,False,-63.96,0.0
+87,matched_betting,36,d36-e76,reload qualifier Bookie E,Bookie E,back,2,10.0,3.56,False,False,25.6,0.0
+87,matched_betting,36,d36-e76,reload qualifier Bookie E,Smarkets,lay,2,10.08,3.55,False,False,-25.7,0.0
+88,bookie_arb,36,d36-e100,back Bookie I 2.7 / lay Smarkets 2.6 (2.56%),Bookie I,back,1,12.04,2.7,False,False,-12.04,0.0
+88,bookie_arb,36,d36-e100,back Bookie I 2.7 / lay Smarkets 2.6 (2.56%),Smarkets,lay,1,12.6,2.6,False,False,12.6,0.25
+89,matched_betting,37,d37-e107,reload free bet Bookie E,Bookie E,back,2,5.0,8.6,True,False,0.0,0.0
+89,matched_betting,37,d37-e107,reload free bet Bookie E,Betfair,lay,2,4.55,8.4,False,False,4.55,0.23
+90,matched_betting,37,d37-e154,reload qualifier Bookie G,Bookie G,back,0,10.0,2.7,False,False,-10.0,0.0
+90,matched_betting,37,d37-e154,reload qualifier Bookie G,Matchbook,lay,0,10.07,2.7,False,False,10.07,0.2
+91,matched_betting,37,d37-e154,reload qualifier Bookie K,Bookie K,back,0,10.0,2.69,False,False,-10.0,0.0
+91,matched_betting,37,d37-e154,reload qualifier Bookie K,Matchbook,lay,0,10.04,2.7,False,False,10.04,0.2
+92,matched_betting,38,d38-e16,reload free bet Bookie G,Bookie G,back,1,5.0,9.87,True,False,0.0,0.0
+92,matched_betting,38,d38-e16,reload free bet Bookie G,Smarkets,lay,1,4.44,10.0,False,False,4.44,0.09
+93,matched_betting,38,d38-e139,reload free bet Bookie K,Bookie K,back,0,5.0,8.78,True,False,0.0,0.0
+93,matched_betting,38,d38-e139,reload free bet Bookie K,Matchbook,lay,0,4.33,9.0,False,False,4.33,0.09
+94,bookie_arb,38,d38-e68,back Bookie L 4.04 / lay Smarkets 3.95 (0.74%),Bookie L,back,0,39.63,4.04,False,False,-39.63,0.0
+94,bookie_arb,38,d38-e68,back Bookie L 4.04 / lay Smarkets 3.95 (0.74%),Smarkets,lay,0,40.74,3.95,False,False,40.74,0.81
+95,matched_betting,39,d39-e122,reload qualifier Bookie E,Bookie E,back,0,10.0,2.43,False,False,-10.0,0.0
+95,matched_betting,39,d39-e122,reload qualifier Bookie E,Betfair,lay,0,10.34,2.4,False,False,10.34,0.52
+96,matched_betting,40,d40-e21,reload free bet Bookie E,Bookie E,back,1,5.0,9.16,True,False,0.0,0.0
+96,matched_betting,40,d40-e21,reload free bet Bookie E,Betfair,lay,1,4.36,9.4,False,False,4.36,0.22
+97,cross_exchange_arb,40,d40-e85,back Betdaq 1.44 / lay Matchbook 1.41 (0.90%),Betdaq,back,2,33.33,1.44,False,False,-33.33,0.0
+97,cross_exchange_arb,40,d40-e85,back Betdaq 1.44 / lay Matchbook 1.41 (0.90%),Matchbook,lay,2,34.07,1.42,False,False,34.07,0.68
+98,cross_exchange_arb,40,d40-e26,back Matchbook 1.7 / lay Betdaq 1.66 (0.75%),Matchbook,back,1,51.67,1.7,False,False,36.17,0.72
+98,cross_exchange_arb,40,d40-e26,back Matchbook 1.7 / lay Betdaq 1.66 (0.75%),Betdaq,lay,1,52.48,1.68,False,False,-35.69,0.0
+99,matched_betting,41,d41-e180,reload qualifier Bookie F,Bookie F,back,1,10.0,3.76,False,False,-10.0,0.0
+99,matched_betting,41,d41-e180,reload qualifier Bookie F,Betdaq,lay,1,9.95,3.8,False,False,9.95,0.2
+100,cross_exchange_arb,41,d41-e126,back Matchbook 1.7 / lay Betdaq 1.66 (0.75%),Matchbook,back,2,43.29,1.7,False,False,-43.29,0.0
+100,cross_exchange_arb,41,d41-e126,back Matchbook 1.7 / lay Betdaq 1.66 (0.75%),Betdaq,lay,2,44.23,1.67,False,False,44.23,0.88
+101,matched_betting,42,d42-e30,reload free bet Bookie F,Bookie F,back,1,5.0,7.55,True,False,0.0,0.0
+101,matched_betting,42,d42-e30,reload free bet Bookie F,Matchbook,lay,1,4.32,7.6,False,False,4.32,0.09
+102,matched_betting,42,d42-e72,reload qualifier Bookie F,Bookie F,back,2,10.0,2.62,False,False,-10.0,0.0
+102,matched_betting,42,d42-e72,reload qualifier Bookie F,Smarkets,lay,2,9.92,2.66,False,False,9.92,0.2
+103,matched_betting,42,d42-e45,reload qualifier Bookie H,Bookie H,back,0,10.0,4.08,False,False,-10.0,0.0
+103,matched_betting,42,d42-e45,reload qualifier Bookie H,Matchbook,lay,0,10.0,4.1,False,False,10.0,0.2
+104,bookie_arb,42,d42-e78,back Bookie I 2.39 / lay Betdaq 2.34 (0.96%),Bookie I,back,1,23.92,2.39,False,False,33.25,0.0
+104,bookie_arb,42,d42-e78,back Bookie I 2.39 / lay Betdaq 2.34 (0.96%),Betdaq,lay,1,24.64,2.34,False,False,-33.02,0.0
+105,bookie_arb,42,d42-e47,back Bookie D 1.63 / lay Betfair 1.59 (0.55%),Bookie D,back,0,78.11,1.63,False,False,49.21,0.0
+105,bookie_arb,42,d42-e47,back Bookie D 1.63 / lay Betfair 1.59 (0.55%),Betfair,lay,0,82.67,1.59,False,False,-48.78,0.0
+106,cross_exchange_arb,42,d42-e173,back Smarkets 1.2 / lay Matchbook 1.18 (1.04%),Smarkets,back,1,53.52,1.2,False,False,-53.52,0.0
+106,cross_exchange_arb,42,d42-e173,back Smarkets 1.2 / lay Matchbook 1.18 (1.04%),Matchbook,lay,1,55.18,1.18,False,False,55.18,1.1
+107,matched_betting,43,d43-e188,reload free bet Bookie F,Bookie F,back,1,5.0,7.95,True,False,0.0,0.0
+107,matched_betting,43,d43-e188,reload free bet Bookie F,Matchbook,lay,1,4.25,8.2,False,False,4.25,0.09
+108,matched_betting,43,d43-e137,reload free bet Bookie H,Bookie H,back,0,5.0,8.09,True,False,0.0,0.0
+108,matched_betting,43,d43-e137,reload free bet Bookie H,Betfair,lay,0,4.35,8.2,False,False,4.35,0.22
+109,matched_betting,43,d43-e143,reload qualifier Bookie B,Bookie B,back,1,10.0,4.65,False,False,-10.0,0.0
+109,matched_betting,43,d43-e143,reload qualifier Bookie B,Matchbook,lay,1,9.73,4.8,False,False,9.73,0.19
+110,matched_betting,43,d43-e58,reload qualifier Bookie E,Bookie E,back,1,10.0,2.77,False,False,17.7,0.0
+110,matched_betting,43,d43-e58,reload qualifier Bookie E,Betdaq,lay,1,10.04,2.78,False,False,-17.87,0.0
+111,bookie_arb,43,d43-e182,back Bookie I 2.98 / lay Smarkets 2.9 (1.40%),Bookie I,back,1,46.34,2.98,False,False,91.75,0.0
+111,bookie_arb,43,d43-e182,back Bookie I 2.98 / lay Smarkets 2.9 (1.40%),Smarkets,lay,1,47.95,2.9,False,False,-91.11,0.0
+112,cross_exchange_arb,43,d43-e130,back Betdaq 1.46 / lay Matchbook 1.42 (1.56%),Betdaq,back,0,47.89,1.46,False,False,22.03,0.44
+112,cross_exchange_arb,43,d43-e130,back Betdaq 1.46 / lay Matchbook 1.42 (1.56%),Matchbook,lay,0,49.63,1.42,False,False,-20.84,0.0
+113,matched_betting,44,d44-e135,reload free bet Bookie B,Bookie B,back,1,5.0,8.13,True,False,35.65,0.0
+113,matched_betting,44,d44-e135,reload free bet Bookie B,Matchbook,lay,1,4.16,8.6,False,False,-31.62,0.0
+114,matched_betting,44,d44-e48,reload free bet Bookie E,Bookie E,back,2,5.0,8.14,True,False,0.0,0.0
+114,matched_betting,44,d44-e48,reload free bet Bookie E,Betfair,lay,2,4.38,8.2,False,False,4.38,0.22
+115,matched_betting,44,d44-e44,reload qualifier Bookie B,Bookie B,back,2,10.0,2.13,False,False,-10.0,0.0
+115,matched_betting,44,d44-e44,reload qualifier Bookie B,Betfair,lay,2,10.29,2.12,False,False,10.29,0.51
+116,matched_betting,44,d44-e107,reload qualifier Bookie I,Bookie I,back,2,10.0,2.78,False,False,-10.0,0.0
+116,matched_betting,44,d44-e107,reload qualifier Bookie I,Smarkets,lay,2,10.22,2.74,False,False,10.22,0.2
+117,matched_betting,44,d44-e79,reload qualifier Bookie K,Bookie K,back,2,10.0,2.72,False,False,17.2,0.0
+117,matched_betting,44,d44-e79,reload qualifier Bookie K,Betfair,lay,2,10.34,2.68,False,False,-17.37,0.0
+118,cross_exchange_arb,44,d44-e64,back Betdaq 1.39 / lay Matchbook 1.35 (1.85%),Betdaq,back,0,102.99,1.39,False,False,-102.99,0.0
+118,cross_exchange_arb,44,d44-e64,back Betdaq 1.39 / lay Matchbook 1.35 (1.85%),Matchbook,lay,0,105.45,1.37,False,False,105.45,2.11
+119,cross_exchange_arb,44,d44-e144,back Smarkets 1.11 / lay Matchbook 1.09 (1.46%),Smarkets,back,0,18.57,1.11,False,False,2.04,0.04
+119,cross_exchange_arb,44,d44-e144,back Smarkets 1.11 / lay Matchbook 1.09 (1.46%),Matchbook,lay,0,19.23,1.09,False,False,-1.73,0.0
+120,cross_exchange_arb,44,d44-e195,back Matchbook 1.17 / lay Smarkets 1.15 (1.17%),Matchbook,back,1,51.35,1.17,False,False,8.73,0.17
+120,cross_exchange_arb,44,d44-e195,back Matchbook 1.17 / lay Smarkets 1.15 (1.17%),Smarkets,lay,1,52.09,1.17,False,False,-8.86,0.0
+121,matched_betting,45,d45-e186,reload free bet Bookie B,Bookie B,back,1,5.0,8.15,True,False,0.0,0.0
+121,matched_betting,45,d45-e186,reload free bet Bookie B,Matchbook,lay,1,4.27,8.4,False,False,4.27,0.09
+122,matched_betting,45,d45-e152,reload free bet Bookie I,Bookie I,back,1,5.0,9.61,True,False,0.0,0.0
+122,matched_betting,45,d45-e152,reload free bet Bookie I,Betfair,lay,1,4.6,9.4,False,False,4.6,0.23
+123,matched_betting,45,d45-e175,reload free bet Bookie K,Bookie K,back,1,5.0,7.2,True,False,31.0,0.0
+123,matched_betting,45,d45-e175,reload free bet Bookie K,Matchbook,lay,1,4.2,7.4,False,False,-26.88,0.0
+124,matched_betting,45,d45-e137,reload qualifier Bookie K,Bookie K,back,2,10.0,2.77,False,False,-10.0,0.0
+124,matched_betting,45,d45-e137,reload qualifier Bookie K,Betfair,lay,2,10.15,2.78,False,False,10.15,0.51
+125,matched_betting,45,d45-e136,reload qualifier Bookie L,Bookie L,back,0,10.0,2.87,False,False,-10.0,0.0
+125,matched_betting,45,d45-e136,reload qualifier Bookie L,Matchbook,lay,0,10.25,2.82,False,False,10.25,0.21
+126,cross_exchange_arb,45,d45-e121,back Matchbook 1.1 / lay Smarkets 1.07 (2.48%),Matchbook,back,1,13.5,1.1,False,False,1.35,0.03
+126,cross_exchange_arb,45,d45-e121,back Matchbook 1.1 / lay Smarkets 1.07 (2.48%),Smarkets,lay,1,14.12,1.07,False,False,-0.99,0.0
+127,matched_betting,46,d46-e168,reload free bet Bookie K,Bookie K,back,1,5.0,9.75,True,False,0.0,0.0
+127,matched_betting,46,d46-e168,reload free bet Bookie K,Betdaq,lay,1,4.17,10.5,False,False,4.17,0.08
+128,matched_betting,46,d46-e196,reload free bet Bookie L,Bookie L,back,0,5.0,8.76,True,False,0.0,0.0
+128,matched_betting,46,d46-e196,reload free bet Bookie L,Smarkets,lay,0,4.23,9.2,False,False,4.23,0.08
+129,cross_exchange_arb,46,d46-e30,back Betdaq 1.29 / lay Smarkets 1.26 (1.49%),Betdaq,back,1,18.11,1.29,False,False,5.25,0.11
+129,cross_exchange_arb,46,d46-e30,back Betdaq 1.29 / lay Smarkets 1.26 (1.49%),Smarkets,lay,1,18.61,1.27,False,False,-5.02,0.0
+130,cross_exchange_arb,46,d46-e109,back Smarkets 1.27 / lay Matchbook 1.25 (0.76%),Smarkets,back,1,54.08,1.27,False,False,14.6,0.29
+130,cross_exchange_arb,46,d46-e109,back Smarkets 1.27 / lay Matchbook 1.25 (0.76%),Matchbook,lay,1,54.71,1.27,False,False,-14.77,0.0
+131,matched_betting,47,d47-e15,reload qualifier Bookie H,Bookie H,back,0,10.0,2.61,False,False,16.1,0.0
+131,matched_betting,47,d47-e15,reload qualifier Bookie H,Betfair,lay,0,10.4,2.56,False,False,-16.22,0.0
+132,bookie_arb,47,d47-e25,back Bookie I 3.85 / lay Smarkets 3.75 (1.15%),Bookie I,back,0,55.13,3.85,False,False,-55.13,0.0
+132,bookie_arb,47,d47-e25,back Bookie I 3.85 / lay Smarkets 3.75 (1.15%),Smarkets,lay,0,55.42,3.85,False,False,55.42,1.11
+133,cross_exchange_arb,47,d47-e183,back Matchbook 1.74 / lay Betdaq 1.7 (0.64%),Matchbook,back,2,43.08,1.74,False,False,31.88,0.64
+133,cross_exchange_arb,47,d47-e183,back Matchbook 1.74 / lay Betdaq 1.7 (0.64%),Betdaq,lay,2,43.98,1.71,False,False,-31.23,0.0
+134,matched_betting,48,d48-e185,reload free bet Bookie H,Bookie H,back,1,5.0,8.85,True,False,0.0,0.0
+134,matched_betting,48,d48-e185,reload free bet Bookie H,Betdaq,lay,1,4.28,9.2,False,False,4.28,0.09
+135,matched_betting,48,d48-e94,reload qualifier Bookie I,Bookie I,back,0,10.0,2.06,False,False,10.6,0.0
+135,matched_betting,48,d48-e94,reload qualifier Bookie I,Smarkets,lay,0,10.3,2.02,False,False,-10.51,0.0
+136,cross_exchange_arb,48,d48-e81,back Matchbook 1.68 / lay Smarkets 1.64 (0.81%),Matchbook,back,1,59.59,1.68,False,False,40.52,0.81
+136,cross_exchange_arb,48,d48-e81,back Matchbook 1.68 / lay Smarkets 1.64 (0.81%),Smarkets,lay,1,61.3,1.64,False,False,-39.23,0.0
+137,matched_betting,49,d49-e196,reload free bet Bookie I,Bookie I,back,1,5.0,7.91,True,False,0.0,0.0
+137,matched_betting,49,d49-e196,reload free bet Bookie I,Smarkets,lay,1,4.44,7.8,False,False,4.44,0.09
+138,cross_exchange_arb,49,d49-e99,back Matchbook 1.4 / lay Betdaq 1.36 (1.80%),Matchbook,back,0,44.51,1.4,False,False,17.8,0.36
+138,cross_exchange_arb,49,d49-e99,back Matchbook 1.4 / lay Betdaq 1.36 (1.80%),Betdaq,lay,0,46.24,1.36,False,False,-16.65,0.0
+139,cross_exchange_arb,49,d49-e98,back Betdaq 1.49 / lay Matchbook 1.45 (1.44%),Betdaq,back,0,39.31,1.49,False,False,19.26,0.39
+139,cross_exchange_arb,49,d49-e98,back Betdaq 1.49 / lay Matchbook 1.45 (1.44%),Matchbook,lay,0,40.41,1.46,False,False,-18.59,0.0
+140,cross_exchange_arb,49,d49-e92,back Smarkets 1.87 / lay Betdaq 1.82 (0.86%),Smarkets,back,1,29.09,1.87,False,False,25.31,0.51
+140,cross_exchange_arb,49,d49-e92,back Smarkets 1.87 / lay Betdaq 1.82 (0.86%),Betdaq,lay,1,29.94,1.82,False,False,-24.55,0.0
+141,cross_exchange_arb,49,d49-e90,back Betdaq 1.48 / lay Smarkets 1.45 (0.77%),Betdaq,back,0,26.52,1.48,False,False,12.73,0.25
+141,cross_exchange_arb,49,d49-e90,back Betdaq 1.48 / lay Smarkets 1.45 (0.77%),Smarkets,lay,0,26.89,1.47,False,False,-12.64,0.0
+142,bookie_arb,50,d50-e112,back Bookie I 3.42 / lay Betdaq 3.3 (2.18%),Bookie I,back,2,9.89,3.42,False,False,-9.89,0.0
+142,bookie_arb,50,d50-e112,back Bookie I 3.42 / lay Betdaq 3.3 (2.18%),Betdaq,lay,2,10.31,3.3,False,False,10.31,0.21
+143,cross_exchange_arb,50,d50-e103,back Matchbook 1.8 / lay Betdaq 1.75 (1.06%),Matchbook,back,2,19.79,1.8,False,False,15.83,0.32
+143,cross_exchange_arb,50,d50-e103,back Matchbook 1.8 / lay Betdaq 1.75 (1.06%),Betdaq,lay,2,20.41,1.75,False,False,-15.31,0.0
+144,cross_exchange_arb,50,d50-e40,back Betdaq 1.45 / lay Matchbook 1.42 (0.87%),Betdaq,back,0,60.4,1.45,False,False,-60.4,0.0
+144,cross_exchange_arb,50,d50-e40,back Betdaq 1.45 / lay Matchbook 1.42 (0.87%),Matchbook,lay,0,62.17,1.42,False,False,62.17,1.24
+145,bookie_arb,51,d51-e145,back Bookie F 3.69 / lay Matchbook 3.6 (1.01%),Bookie F,back,0,62.47,3.69,False,False,168.04,0.0
+145,bookie_arb,51,d51-e145,back Bookie F 3.69 / lay Matchbook 3.6 (1.01%),Matchbook,lay,0,63.5,3.65,False,False,-168.28,0.0
+146,cross_exchange_arb,51,d51-e113,back Betdaq 1.5 / lay Smarkets 1.47 (0.70%),Betdaq,back,2,46.26,1.5,False,False,23.13,0.46
+146,cross_exchange_arb,51,d51-e113,back Betdaq 1.5 / lay Smarkets 1.47 (0.70%),Smarkets,lay,2,47.54,1.47,False,False,-22.34,0.0
+147,cross_exchange_arb,51,d51-e28,back Smarkets 1.54 / lay Matchbook 1.51 (0.58%),Smarkets,back,0,52.65,1.54,False,False,28.43,0.57
+147,cross_exchange_arb,51,d51-e28,back Smarkets 1.54 / lay Matchbook 1.51 (0.58%),Matchbook,lay,0,54.04,1.51,False,False,-27.56,0.0
+148,cross_exchange_arb,52,d52-e75,back Smarkets 1.28 / lay Matchbook 1.26 (0.72%),Smarkets,back,0,30.83,1.28,False,False,-30.83,0.0
+148,cross_exchange_arb,52,d52-e75,back Smarkets 1.28 / lay Matchbook 1.26 (0.72%),Matchbook,lay,0,31.69,1.26,False,False,31.69,0.63
+149,matched_betting,54,d54-e171,reload qualifier Bookie E,Bookie E,back,2,10.0,2.62,False,False,-10.0,0.0
+149,matched_betting,54,d54-e171,reload qualifier Bookie E,Matchbook,lay,2,10.08,2.62,False,False,10.08,0.2
+150,cross_exchange_arb,54,d54-e187,back Betdaq 1.39 / lay Smarkets 1.36 (1.09%),Betdaq,back,0,60.3,1.39,False,False,23.52,0.47
+150,cross_exchange_arb,54,d54-e187,back Betdaq 1.39 / lay Smarkets 1.36 (1.09%),Smarkets,lay,0,61.74,1.37,False,False,-22.84,0.0
+151,matched_betting,55,d55-e53,reload free bet Bookie E,Bookie E,back,1,5.0,9.06,True,False,0.0,0.0
+151,matched_betting,55,d55-e53,reload free bet Bookie E,Betfair,lay,1,4.31,9.4,False,False,4.31,0.22
+152,matched_betting,55,d55-e7,reload qualifier Bookie F,Bookie F,back,0,10.0,2.01,False,False,-10.0,0.0
+152,matched_betting,55,d55-e7,reload qualifier Bookie F,Betfair,lay,0,10.31,2.0,False,False,10.31,0.52
+153,cross_exchange_arb,55,d55-e66,back Betdaq 1.51 / lay Smarkets 1.48 (0.67%),Betdaq,back,0,34.03,1.51,False,False,17.36,0.35
+153,cross_exchange_arb,55,d55-e66,back Betdaq 1.51 / lay Smarkets 1.48 (0.67%),Smarkets,lay,0,34.96,1.48,False,False,-16.78,0.0

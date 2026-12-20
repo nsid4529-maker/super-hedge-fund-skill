@@ -1,0 +1,65 @@
+{
+  "bankroll": 100.0,
+  "days": 56,
+  "runs": 100,
+  "data_mode": "delayed",
+  "strategies": [
+    "matched_betting",
+    "bookie_arb",
+    "cross_exchange_arb"
+  ],
+  "total_pnl": {
+    "median": 358.16,
+    "p5": 291.0,
+    "p95": 437.07,
+    "share_losing": 0.0
+  },
+  "by_strategy": {
+    "matched_betting": {
+      "median_pnl": 340.93,
+      "p5": 300.15,
+      "p95": 402.11,
+      "median_trades": 97.0,
+      "median_stats": {
+        "seen": 166.5,
+        "stale": 0.0,
+        "no_funds": 70.5,
+        "placed": 97.0,
+        "slipped": 9.0,
+        "palped": 0.0
+      }
+    },
+    "bookie_arb": {
+      "median_pnl": 11.82,
+      "p5": -52.12,
+      "p95": 74.83,
+      "median_trades": 25.0,
+      "median_stats": {
+        "seen": 59.0,
+        "stale": 36.5,
+        "no_funds": 0.0,
+        "placed": 25.0,
+        "slipped": 7.0,
+        "palped": 0.0
+      }
+    },
+    "cross_exchange_arb": {
+      "median_pnl": 8.27,
+      "p5": 5.3,
+      "p95": 12.32,
+      "median_trades": 31.0,
+      "median_stats": {
+        "seen": 78.0,
+        "stale": 47.5,
+        "no_funds": 0.0,
+        "placed": 31.0,
+        "slipped": 9.0,
+        "palped": 0.0
+      }
+    }
+  },
+  "median_commission_paid": 50.16,
+  "median_max_drawdown": 1.05,
+  "median_accounts_restricted": 4.0,
+  "accounts_total": 12
+}

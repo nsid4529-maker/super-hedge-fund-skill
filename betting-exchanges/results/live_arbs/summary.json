@@ -1,0 +1,50 @@
+{
+  "bankroll": 100.0,
+  "days": 56,
+  "runs": 100,
+  "data_mode": "live",
+  "strategies": [
+    "bookie_arb",
+    "cross_exchange_arb"
+  ],
+  "total_pnl": {
+    "median": 22.25,
+    "p5": -18.9,
+    "p95": 69.27,
+    "share_losing": 0.13
+  },
+  "by_strategy": {
+    "bookie_arb": {
+      "median_pnl": 13.53,
+      "p5": -25.72,
+      "p95": 61.32,
+      "median_trades": 35.0,
+      "median_stats": {
+        "seen": 48.0,
+        "stale": 11.5,
+        "no_funds": 0.0,
+        "placed": 35.0,
+        "slipped": 10.5,
+        "palped": 1.0
+      }
+    },
+    "cross_exchange_arb": {
+      "median_pnl": 9.28,
+      "p5": 5.48,
+      "p95": 13.77,
+      "median_trades": 38.0,
+      "median_stats": {
+        "seen": 50.0,
+        "stale": 13.0,
+        "no_funds": 0.0,
+        "placed": 38.0,
+        "slipped": 11.0,
+        "palped": 0.0
+      }
+    }
+  },
+  "median_commission_paid": 22.76,
+  "median_max_drawdown": 0.42,
+  "median_accounts_restricted": 3.0,
+  "accounts_total": 12
+}

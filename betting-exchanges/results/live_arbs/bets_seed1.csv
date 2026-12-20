@@ -1,0 +1,185 @@
+trade_id,strategy,day,event,note,venue,side,selection,stake,odds,free_bet,void,gross_pnl,commission
+1,bookie_arb,0,d0-e57,back Bookie J 3.65 / lay Betdaq 3.4 (5.83%),Bookie J,back,0,13.92,3.65,False,False,-13.92,0.0
+1,bookie_arb,0,d0-e57,back Bookie J 3.65 / lay Betdaq 3.4 (5.83%),Betdaq,lay,0,14.6,3.5,False,False,14.6,0.29
+2,cross_exchange_arb,0,d0-e92,back Smarkets 1.38 / lay Matchbook 1.35 (1.12%),Smarkets,back,0,18.21,1.38,False,False,6.92,0.14
+2,cross_exchange_arb,0,d0-e92,back Smarkets 1.38 / lay Matchbook 1.35 (1.12%),Matchbook,lay,0,18.51,1.37,False,False,-6.85,0.0
+3,bookie_arb,1,d1-e50,back Bookie A 1.6 / lay Betfair 1.52 (3.40%),Bookie A,back,0,32.03,1.6,False,False,-32.03,0.0
+3,bookie_arb,1,d1-e50,back Bookie A 1.6 / lay Betfair 1.52 (3.40%),Betfair,lay,0,34.86,1.52,False,False,34.86,1.74
+4,bookie_arb,2,d2-e109,back Bookie A 6.54 / lay Betdaq 6.2 (3.71%),Bookie A,back,1,7.79,6.54,False,False,-7.79,0.0
+4,bookie_arb,2,d2-e109,back Bookie A 6.54 / lay Betdaq 6.2 (3.71%),Betdaq,lay,1,7.74,6.6,False,False,7.74,0.15
+5,bookie_arb,2,d2-e145,back Bookie I 2.73 / lay Smarkets 2.62 (2.90%),Bookie I,back,0,9.3,2.73,False,False,-9.3,0.0
+5,bookie_arb,2,d2-e145,back Bookie I 2.73 / lay Smarkets 2.62 (2.90%),Smarkets,lay,0,9.77,2.62,False,False,9.77,0.2
+6,cross_exchange_arb,3,d3-e70,back Betdaq 1.46 / lay Smarkets 1.43 (0.84%),Betdaq,back,0,35.17,1.46,False,False,16.18,0.32
+6,cross_exchange_arb,3,d3-e70,back Betdaq 1.46 / lay Smarkets 1.43 (0.84%),Smarkets,lay,0,36.19,1.43,False,False,-15.56,0.0
+7,bookie_arb,4,d4-e80,back Bookie F 2.59 / lay Smarkets 2.52 (1.53%),Bookie F,back,1,19.76,2.59,False,False,31.42,0.0
+7,bookie_arb,4,d4-e80,back Bookie F 2.59 / lay Smarkets 2.52 (1.53%),Smarkets,lay,1,20.31,2.54,False,False,-31.28,0.0
+8,bookie_arb,4,d4-e185,back Bookie D 1.19 / lay Betfair 1.17 (0.94%),Bookie D,back,0,21.48,1.19,False,False,4.08,0.0
+8,bookie_arb,4,d4-e185,back Bookie D 1.19 / lay Betfair 1.17 (0.94%),Betfair,lay,0,22.42,1.19,False,False,-4.26,0.0
+9,bookie_arb,5,d5-e180,back Bookie L 5.61 / lay Matchbook 5.3 (4.13%),Bookie L,back,1,9.13,5.61,False,False,-9.13,0.0
+9,bookie_arb,5,d5-e180,back Bookie L 5.61 / lay Matchbook 5.3 (4.13%),Matchbook,lay,1,9.7,5.3,False,False,9.7,0.19
+10,cross_exchange_arb,5,d5-e198,back Matchbook 1.21 / lay Smarkets 1.18 (1.87%),Matchbook,back,0,21.43,1.21,False,False,-21.43,0.0
+10,cross_exchange_arb,5,d5-e198,back Matchbook 1.21 / lay Smarkets 1.18 (1.87%),Smarkets,lay,0,22.09,1.19,False,False,22.09,0.44
+11,bookie_arb,6,d6-e9,back Bookie I 2.57 / lay Smarkets 2.4 (5.82%),Bookie I,back,1,20.36,2.57,False,False,31.97,0.0
+11,bookie_arb,6,d6-e9,back Bookie I 2.57 / lay Smarkets 2.4 (5.82%),Smarkets,lay,1,21.99,2.4,False,False,-30.79,0.0
+12,cross_exchange_arb,6,d6-e161,back Matchbook 1.16 / lay Smarkets 1.13 (2.13%),Matchbook,back,0,22.53,1.16,False,False,3.6,0.07
+12,cross_exchange_arb,6,d6-e161,back Matchbook 1.16 / lay Smarkets 1.13 (2.13%),Smarkets,lay,0,23.48,1.13,False,False,-3.05,0.0
+13,bookie_arb,7,d7-e121,back Bookie J 1.65 / lay Betfair 1.6 (1.13%),Bookie J,back,0,31.72,1.65,False,False,-31.72,0.0
+13,bookie_arb,7,d7-e121,back Bookie J 1.65 / lay Betfair 1.6 (1.13%),Betfair,lay,0,33.77,1.6,False,False,33.77,1.69
+14,cross_exchange_arb,8,d8-e69,back Betdaq 1.36 / lay Matchbook 1.33 (1.20%),Betdaq,back,1,32.0,1.36,False,False,11.52,0.23
+14,cross_exchange_arb,8,d8-e69,back Betdaq 1.36 / lay Matchbook 1.33 (1.20%),Matchbook,lay,1,33.05,1.33,False,False,-10.91,0.0
+15,bookie_arb,9,d9-e47,back Bookie A 2.41 / lay Smarkets 2.32 (2.69%),Bookie A,back,1,21.97,2.41,False,False,-21.97,0.0
+15,bookie_arb,9,d9-e47,back Bookie A 2.41 / lay Smarkets 2.32 (2.69%),Smarkets,lay,1,23.02,2.32,False,False,23.02,0.46
+16,bookie_arb,9,d9-e187,back Bookie E 1.18 / lay Betfair 1.16 (0.99%),Bookie E,back,1,22.38,1.18,False,False,4.03,0.0
+16,bookie_arb,9,d9-e187,back Bookie E 1.18 / lay Betfair 1.16 (0.99%),Betfair,lay,1,23.79,1.16,False,False,-3.81,0.0
+17,bookie_arb,10,d10-e123,back Bookie I 2.87 / lay Betdaq 2.78 (1.91%),Bookie I,back,0,18.51,2.87,False,False,-18.51,0.0
+17,bookie_arb,10,d10-e123,back Bookie I 2.87 / lay Betdaq 2.78 (1.91%),Betdaq,lay,0,18.97,2.82,False,False,18.97,0.38
+18,bookie_arb,11,d11-e82,back Bookie J 2.41 / lay Betdaq 2.3 (3.59%),Bookie J,back,0,12.57,2.41,False,False,17.72,0.0
+18,bookie_arb,11,d11-e82,back Bookie J 2.41 / lay Betdaq 2.3 (3.59%),Betdaq,lay,0,13.17,2.32,False,False,-17.38,0.0
+19,cross_exchange_arb,12,d12-e8,back Betdaq 1.1 / lay Matchbook 1.07 (2.48%),Betdaq,back,1,31.65,1.1,False,False,3.17,0.06
+19,cross_exchange_arb,12,d12-e8,back Betdaq 1.1 / lay Matchbook 1.07 (2.48%),Matchbook,lay,1,32.78,1.08,False,False,-2.62,0.0
+20,cross_exchange_arb,12,d12-e48,back Smarkets 1.84 / lay Matchbook 1.78 (1.52%),Smarkets,back,2,19.82,1.84,False,False,16.65,0.33
+20,cross_exchange_arb,12,d12-e48,back Smarkets 1.84 / lay Matchbook 1.78 (1.52%),Matchbook,lay,2,20.53,1.78,False,False,-16.01,0.0
+21,bookie_arb,13,d13-e137,back Bookie E 1.79 / lay Betdaq 1.75 (1.40%),Bookie E,back,1,21.78,1.79,False,False,17.21,0.0
+21,bookie_arb,13,d13-e137,back Bookie E 1.79 / lay Betdaq 1.75 (1.40%),Betdaq,lay,1,22.28,1.77,False,False,-17.16,0.0
+22,cross_exchange_arb,13,d13-e57,back Betdaq 1.23 / lay Matchbook 1.21 (0.92%),Betdaq,back,1,27.87,1.23,False,False,6.41,0.13
+22,cross_exchange_arb,13,d13-e57,back Betdaq 1.23 / lay Matchbook 1.21 (0.92%),Matchbook,lay,1,28.7,1.21,False,False,-6.03,0.0
+23,bookie_arb,15,d15-e157,back Bookie L 3.3 / lay Smarkets 3.15 (3.32%),Bookie L,back,0,16.38,3.3,False,True,0.0,0.0
+23,bookie_arb,15,d15-e157,back Bookie L 3.3 / lay Smarkets 3.15 (3.32%),Smarkets,lay,0,17.27,3.15,False,False,17.27,0.35
+24,cross_exchange_arb,16,d16-e182,back Matchbook 1.39 / lay Smarkets 1.36 (1.09%),Matchbook,back,0,23.36,1.39,False,False,9.11,0.18
+24,cross_exchange_arb,16,d16-e182,back Matchbook 1.39 / lay Smarkets 1.36 (1.09%),Smarkets,lay,0,23.92,1.37,False,False,-8.85,0.0
+25,cross_exchange_arb,16,d16-e60,back Matchbook 1.46 / lay Betdaq 1.43 (0.84%),Matchbook,back,1,31.8,1.46,False,False,14.63,0.29
+25,cross_exchange_arb,16,d16-e60,back Matchbook 1.46 / lay Betdaq 1.43 (0.84%),Betdaq,lay,1,32.72,1.43,False,False,-14.07,0.0
+26,cross_exchange_arb,17,d17-e19,back Matchbook 1.75 / lay Smarkets 1.7 (1.21%),Matchbook,back,0,32.11,1.75,False,False,-32.11,0.0
+26,cross_exchange_arb,17,d17-e19,back Matchbook 1.75 / lay Smarkets 1.7 (1.21%),Smarkets,lay,0,33.16,1.7,False,False,33.16,0.66
+27,bookie_arb,18,d18-e21,back Bookie J 2.83 / lay Smarkets 2.76 (1.22%),Bookie J,back,0,19.11,2.83,False,False,34.97,0.0
+27,bookie_arb,18,d18-e21,back Bookie J 2.83 / lay Smarkets 2.76 (1.22%),Smarkets,lay,0,19.59,2.78,False,False,-34.87,0.0
+28,cross_exchange_arb,18,d18-e163,back Smarkets 1.24 / lay Betdaq 1.22 (0.87%),Smarkets,back,0,28.83,1.24,False,False,6.92,0.14
+28,cross_exchange_arb,18,d18-e163,back Smarkets 1.24 / lay Betdaq 1.22 (0.87%),Betdaq,lay,0,29.68,1.22,False,False,-6.53,0.0
+29,bookie_arb,19,d19-e143,back Bookie F 1.89 / lay Betdaq 1.85 (1.21%),Bookie F,back,1,29.7,1.89,False,False,-29.7,0.0
+29,bookie_arb,19,d19-e143,back Bookie F 1.89 / lay Betdaq 1.85 (1.21%),Betdaq,lay,1,30.67,1.85,False,False,30.67,0.61
+30,cross_exchange_arb,19,d19-e142,back Smarkets 1.27 / lay Matchbook 1.25 (0.76%),Smarkets,back,2,27.56,1.27,False,False,7.44,0.15
+30,cross_exchange_arb,19,d19-e142,back Smarkets 1.27 / lay Matchbook 1.25 (0.76%),Matchbook,lay,2,27.88,1.27,False,False,-7.53,0.0
+31,bookie_arb,21,d21-e13,back Bookie A 2.26 / lay Betfair 2.18 (0.80%),Bookie A,back,2,27.79,2.26,False,False,35.02,0.0
+31,bookie_arb,21,d21-e13,back Bookie A 2.26 / lay Betfair 2.18 (0.80%),Betfair,lay,2,29.21,2.2,False,False,-35.05,0.0
+32,bookie_arb,22,d22-e59,back Bookie I 2.11 / lay Smarkets 2.06 (1.36%),Bookie I,back,0,29.84,2.11,False,False,33.12,0.0
+32,bookie_arb,22,d22-e59,back Bookie I 2.11 / lay Smarkets 2.06 (1.36%),Smarkets,lay,0,30.56,2.08,False,False,-33.0,0.0
+33,cross_exchange_arb,23,d23-e101,back Matchbook 1.32 / lay Betdaq 1.29 (1.36%),Matchbook,back,0,32.32,1.32,False,False,10.34,0.21
+33,cross_exchange_arb,23,d23-e101,back Matchbook 1.32 / lay Betdaq 1.29 (1.36%),Betdaq,lay,0,33.43,1.29,False,False,-9.69,0.0
+34,cross_exchange_arb,23,d23-e184,back Matchbook 1.42 / lay Smarkets 1.39 (0.98%),Matchbook,back,1,29.69,1.42,False,False,12.47,0.25
+34,cross_exchange_arb,23,d23-e184,back Matchbook 1.42 / lay Smarkets 1.39 (0.98%),Smarkets,lay,1,30.59,1.39,False,False,-11.93,0.0
+35,bookie_arb,24,d24-e102,back Bookie I 1.91 / lay Betfair 1.83 (1.94%),Bookie I,back,0,33.31,1.91,False,False,30.31,0.0
+35,bookie_arb,24,d24-e102,back Bookie I 1.91 / lay Betfair 1.83 (1.94%),Betfair,lay,0,35.54,1.84,False,False,-29.85,0.0
+36,bookie_arb,24,d24-e171,back Bookie J 1.28 / lay Betfair 1.25 (1.33%),Bookie J,back,0,24.8,1.28,False,False,-24.8,0.0
+36,bookie_arb,24,d24-e171,back Bookie J 1.28 / lay Betfair 1.25 (1.33%),Betfair,lay,0,26.45,1.25,False,False,26.45,1.32
+37,bookie_arb,25,d25-e144,back Bookie I 3.6 / lay Smarkets 3.5 (1.38%),Bookie I,back,0,17.67,3.6,False,False,-17.67,0.0
+37,bookie_arb,25,d25-e144,back Bookie I 3.6 / lay Smarkets 3.5 (1.38%),Smarkets,lay,0,17.77,3.6,False,False,17.77,0.36
+38,bookie_arb,26,d26-e58,back Bookie I 3.81 / lay Betdaq 3.7 (1.46%),Bookie I,back,0,16.66,3.81,False,False,-16.66,0.0
+38,bookie_arb,26,d26-e58,back Bookie I 3.81 / lay Betdaq 3.7 (1.46%),Betdaq,lay,0,17.25,3.7,False,False,17.25,0.35
+39,cross_exchange_arb,26,d26-e65,back Matchbook 1.48 / lay Smarkets 1.43 (2.20%),Matchbook,back,0,21.84,1.48,False,False,10.48,0.21
+39,cross_exchange_arb,26,d26-e65,back Matchbook 1.48 / lay Smarkets 1.43 (2.20%),Smarkets,lay,0,22.46,1.45,False,False,-10.11,0.0
+40,cross_exchange_arb,27,d27-e168,back Smarkets 1.86 / lay Matchbook 1.8 (1.46%),Smarkets,back,0,34.71,1.86,False,False,-34.71,0.0
+40,cross_exchange_arb,27,d27-e168,back Smarkets 1.86 / lay Matchbook 1.8 (1.46%),Matchbook,lay,0,35.54,1.82,False,False,35.54,0.71
+41,cross_exchange_arb,27,d27-e54,back Smarkets 1.25 / lay Matchbook 1.23 (0.83%),Smarkets,back,2,25.5,1.25,False,False,6.38,0.13
+41,cross_exchange_arb,27,d27-e54,back Smarkets 1.25 / lay Matchbook 1.23 (0.83%),Matchbook,lay,2,26.02,1.24,False,False,-6.24,0.0
+42,bookie_arb,28,d28-e32,back Bookie A 1.07 / lay Betfair 1.06 (0.64%),Bookie A,back,0,59.73,1.07,False,False,4.18,0.0
+42,bookie_arb,28,d28-e32,back Bookie A 1.07 / lay Betfair 1.06 (0.64%),Betfair,lay,0,62.66,1.07,False,False,-4.39,0.0
+43,cross_exchange_arb,28,d28-e34,back Betdaq 1.88 / lay Matchbook 1.82 (1.40%),Betdaq,back,0,17.02,1.88,False,False,14.98,0.3
+43,cross_exchange_arb,28,d28-e34,back Betdaq 1.88 / lay Matchbook 1.82 (1.40%),Matchbook,lay,0,17.61,1.82,False,False,-14.44,0.0
+44,cross_exchange_arb,29,d29-e39,back Matchbook 1.19 / lay Betdaq 1.17 (1.08%),Matchbook,back,0,51.09,1.19,False,False,9.71,0.19
+44,cross_exchange_arb,29,d29-e39,back Matchbook 1.19 / lay Betdaq 1.17 (1.08%),Betdaq,lay,0,52.7,1.17,False,False,-8.96,0.0
+45,cross_exchange_arb,29,d29-e105,back Matchbook 1.07 / lay Betdaq 1.06 (0.69%),Matchbook,back,1,31.57,1.07,False,False,2.21,0.04
+45,cross_exchange_arb,29,d29-e105,back Matchbook 1.07 / lay Betdaq 1.06 (0.69%),Betdaq,lay,1,32.44,1.06,False,False,-1.95,0.0
+46,bookie_arb,30,d30-e16,back Bookie J 3.19 / lay Betdaq 3.1 (1.50%),Bookie J,back,0,20.13,3.19,False,False,-20.13,0.0
+46,bookie_arb,30,d30-e16,back Bookie J 3.19 / lay Betdaq 3.1 (1.50%),Betdaq,lay,0,20.52,3.15,False,False,20.52,0.41
+47,bookie_arb,31,d31-e7,back Bookie J 2.48 / lay Matchbook 2.42 (1.27%),Bookie J,back,0,21.71,2.48,False,False,-21.71,0.0
+47,bookie_arb,31,d31-e7,back Bookie J 2.48 / lay Matchbook 2.42 (1.27%),Matchbook,lay,0,22.43,2.42,False,False,22.43,0.45
+48,cross_exchange_arb,31,d31-e169,back Matchbook 1.54 / lay Betdaq 1.5 (1.26%),Matchbook,back,2,24.48,1.54,False,False,13.22,0.26
+48,cross_exchange_arb,31,d31-e169,back Matchbook 1.54 / lay Betdaq 1.5 (1.26%),Betdaq,lay,2,25.29,1.5,False,False,-12.64,0.0
+49,cross_exchange_arb,32,d32-e133,back Matchbook 1.61 / lay Betdaq 1.56 (1.68%),Matchbook,back,0,31.29,1.61,False,False,19.09,0.38
+49,cross_exchange_arb,32,d32-e133,back Matchbook 1.61 / lay Betdaq 1.56 (1.68%),Betdaq,lay,0,32.46,1.56,False,False,-18.18,0.0
+50,bookie_arb,33,d33-e68,back Bookie A 1.68 / lay Betfair 1.63 (1.01%),Bookie A,back,0,38.61,1.68,False,False,26.25,0.0
+50,bookie_arb,33,d33-e68,back Bookie A 1.68 / lay Betfair 1.63 (1.01%),Betfair,lay,0,41.05,1.63,False,False,-25.86,0.0
+51,cross_exchange_arb,33,d33-e173,back Betfair 1.08 / lay Matchbook 1.06 (1.39%),Betfair,back,0,30.35,1.08,False,False,-30.35,0.0
+51,cross_exchange_arb,33,d33-e173,back Betfair 1.08 / lay Matchbook 1.06 (1.39%),Matchbook,lay,0,31.4,1.06,False,False,31.4,0.63
+52,bookie_arb,34,d34-e109,back Bookie J 1.43 / lay Betfair 1.39 (1.38%),Bookie J,back,0,45.81,1.43,False,False,19.7,0.0
+52,bookie_arb,34,d34-e109,back Bookie J 1.43 / lay Betfair 1.39 (1.38%),Betfair,lay,0,48.89,1.39,False,False,-19.07,0.0
+53,bookie_arb,34,d34-e14,back Bookie I 1.21 / lay Betfair 1.19 (0.83%),Bookie I,back,0,26.99,1.21,False,False,-26.99,0.0
+53,bookie_arb,34,d34-e14,back Bookie I 1.21 / lay Betfair 1.19 (0.83%),Betfair,lay,0,28.65,1.19,False,False,28.65,1.43
+54,bookie_arb,35,d35-e193,back Bookie J 1.8 / lay Betdaq 1.72 (3.76%),Bookie J,back,1,37.05,1.8,False,False,29.64,0.0
+54,bookie_arb,35,d35-e193,back Bookie J 1.8 / lay Betdaq 1.72 (3.76%),Betdaq,lay,1,39.23,1.72,False,False,-28.25,0.0
+55,cross_exchange_arb,35,d35-e87,back Betdaq 1.6 / lay Matchbook 1.55 (1.72%),Betdaq,back,1,20.79,1.6,False,False,12.47,0.25
+55,cross_exchange_arb,35,d35-e87,back Betdaq 1.6 / lay Matchbook 1.55 (1.72%),Matchbook,lay,1,21.58,1.55,False,False,-11.87,0.0
+56,bookie_arb,36,d36-e100,back Bookie I 2.7 / lay Smarkets 2.6 (2.56%),Bookie I,back,1,12.04,2.7,False,False,20.47,0.0
+56,bookie_arb,36,d36-e100,back Bookie I 2.7 / lay Smarkets 2.6 (2.56%),Smarkets,lay,1,12.41,2.64,False,False,-20.35,0.0
+57,cross_exchange_arb,36,d36-e118,back Betdaq 1.22 / lay Smarkets 1.2 (0.96%),Betdaq,back,1,41.45,1.22,False,False,-41.45,0.0
+57,cross_exchange_arb,36,d36-e118,back Betdaq 1.22 / lay Smarkets 1.2 (0.96%),Smarkets,lay,1,42.7,1.2,False,False,42.7,0.85
+58,bookie_arb,37,d37-e173,back Bookie I 2.86 / lay Matchbook 2.78 (1.55%),Bookie I,back,2,23.35,2.86,False,False,-23.35,0.0
+58,bookie_arb,37,d37-e173,back Bookie I 2.86 / lay Matchbook 2.78 (1.55%),Matchbook,lay,2,24.02,2.8,False,False,24.02,0.48
+59,cross_exchange_arb,37,d37-e87,back Matchbook 1.18 / lay Smarkets 1.16 (1.13%),Matchbook,back,0,20.07,1.18,False,False,3.61,0.07
+59,cross_exchange_arb,37,d37-e87,back Matchbook 1.18 / lay Smarkets 1.16 (1.13%),Smarkets,lay,0,20.71,1.16,False,False,-3.31,0.0
+60,bookie_arb,38,d38-e21,back Bookie A 3.05 / lay Matchbook 2.98 (0.98%),Bookie A,back,1,21.92,3.05,False,False,44.94,0.0
+60,bookie_arb,38,d38-e21,back Bookie A 3.05 / lay Matchbook 2.98 (0.98%),Matchbook,lay,1,22.59,2.98,False,False,-44.73,0.0
+61,cross_exchange_arb,38,d38-e189,back Matchbook 1.45 / lay Smarkets 1.42 (0.87%),Matchbook,back,0,23.26,1.45,False,False,10.47,0.21
+61,cross_exchange_arb,38,d38-e189,back Matchbook 1.45 / lay Smarkets 1.42 (0.87%),Smarkets,lay,0,23.94,1.42,False,False,-10.05,0.0
+62,bookie_arb,39,d39-e99,back Bookie I 3.07 / lay Betdaq 3.0 (0.96%),Bookie I,back,1,21.84,3.07,False,False,45.21,0.0
+62,bookie_arb,39,d39-e99,back Bookie I 3.07 / lay Betdaq 3.0 (0.96%),Betdaq,lay,1,22.13,3.05,False,False,-45.37,0.0
+63,bookie_arb,40,d40-e178,back Bookie J 2.9 / lay Smarkets 2.74 (4.49%),Bookie J,back,0,23.38,2.9,False,False,-23.38,0.0
+63,bookie_arb,40,d40-e178,back Bookie J 2.9 / lay Smarkets 2.74 (4.49%),Smarkets,lay,0,24.93,2.74,False,False,24.93,0.5
+64,cross_exchange_arb,40,d40-e85,back Betdaq 1.44 / lay Matchbook 1.41 (0.90%),Betdaq,back,2,23.48,1.44,False,False,10.33,0.21
+64,cross_exchange_arb,40,d40-e85,back Betdaq 1.44 / lay Matchbook 1.41 (0.90%),Matchbook,lay,2,24.18,1.41,False,False,-9.91,0.0
+65,cross_exchange_arb,41,d41-e23,back Smarkets 1.44 / lay Betdaq 1.41 (0.90%),Smarkets,back,0,28.14,1.44,False,False,12.38,0.25
+65,cross_exchange_arb,41,d41-e23,back Smarkets 1.44 / lay Betdaq 1.41 (0.90%),Betdaq,lay,0,28.97,1.41,False,False,-11.88,0.0
+66,cross_exchange_arb,41,d41-e126,back Matchbook 1.7 / lay Betdaq 1.66 (0.75%),Matchbook,back,2,28.23,1.7,False,False,19.76,0.4
+66,cross_exchange_arb,41,d41-e126,back Matchbook 1.7 / lay Betdaq 1.66 (0.75%),Betdaq,lay,2,28.85,1.67,False,False,-19.33,0.0
+67,bookie_arb,42,d42-e78,back Bookie I 2.39 / lay Betdaq 2.34 (0.96%),Bookie I,back,1,23.92,2.39,False,False,-23.92,0.0
+67,bookie_arb,42,d42-e78,back Bookie I 2.39 / lay Betdaq 2.34 (0.96%),Betdaq,lay,1,24.64,2.34,False,False,24.64,0.49
+68,cross_exchange_arb,42,d42-e133,back Smarkets 1.28 / lay Matchbook 1.25 (1.54%),Smarkets,back,1,28.95,1.28,False,False,8.11,0.16
+68,cross_exchange_arb,42,d42-e133,back Smarkets 1.28 / lay Matchbook 1.25 (1.54%),Matchbook,lay,1,30.0,1.25,False,False,-7.5,0.0
+69,bookie_arb,43,d43-e182,back Bookie A 3.0 / lay Smarkets 2.9 (2.08%),Bookie A,back,1,22.78,3.0,False,False,-22.78,0.0
+69,bookie_arb,43,d43-e182,back Bookie A 3.0 / lay Smarkets 2.9 (2.08%),Smarkets,lay,1,23.73,2.9,False,False,23.73,0.47
+70,cross_exchange_arb,43,d43-e4,back Betdaq 1.38 / lay Smarkets 1.34 (1.89%),Betdaq,back,2,25.08,1.38,False,False,9.53,0.19
+70,cross_exchange_arb,43,d43-e4,back Betdaq 1.38 / lay Smarkets 1.34 (1.89%),Smarkets,lay,2,26.08,1.34,False,False,-8.87,0.0
+71,bookie_arb,44,d44-e175,back Bookie A 2.78 / lay Matchbook 2.68 (2.42%),Bookie A,back,0,24.8,2.78,False,False,-24.8,0.0
+71,bookie_arb,44,d44-e175,back Bookie A 2.78 / lay Matchbook 2.68 (2.42%),Matchbook,lay,0,25.92,2.68,False,False,25.92,0.52
+72,cross_exchange_arb,44,d44-e64,back Betdaq 1.39 / lay Matchbook 1.35 (1.85%),Betdaq,back,0,25.07,1.39,False,False,9.78,0.2
+72,cross_exchange_arb,44,d44-e64,back Betdaq 1.39 / lay Matchbook 1.35 (1.85%),Matchbook,lay,0,26.05,1.35,False,False,-9.12,0.0
+73,cross_exchange_arb,44,d44-e144,back Smarkets 1.11 / lay Matchbook 1.09 (1.46%),Smarkets,back,0,15.64,1.11,False,False,1.72,0.03
+73,cross_exchange_arb,44,d44-e144,back Smarkets 1.11 / lay Matchbook 1.09 (1.46%),Matchbook,lay,0,16.19,1.09,False,False,-1.46,0.0
+74,bookie_arb,45,d45-e126,back Bookie A 1.69 / lay Betfair 1.62 (2.26%),Bookie A,back,0,41.38,1.69,False,False,28.55,0.0
+74,bookie_arb,45,d45-e126,back Bookie A 1.69 / lay Betfair 1.62 (2.26%),Betfair,lay,0,43.98,1.64,False,False,-28.15,0.0
+75,cross_exchange_arb,45,d45-e121,back Matchbook 1.1 / lay Smarkets 1.07 (2.48%),Matchbook,back,1,13.5,1.1,False,False,1.35,0.03
+75,cross_exchange_arb,45,d45-e121,back Matchbook 1.1 / lay Smarkets 1.07 (2.48%),Smarkets,lay,1,14.12,1.07,False,False,-0.99,0.0
+76,cross_exchange_arb,45,d45-e154,back Smarkets 1.32 / lay Matchbook 1.29 (1.36%),Smarkets,back,0,20.77,1.32,False,False,6.65,0.13
+76,cross_exchange_arb,45,d45-e154,back Smarkets 1.32 / lay Matchbook 1.29 (1.36%),Matchbook,lay,0,21.15,1.31,False,False,-6.56,0.0
+77,cross_exchange_arb,46,d46-e58,back Smarkets 1.35 / lay Matchbook 1.32 (1.24%),Smarkets,back,0,26.3,1.35,False,False,-26.3,0.0
+77,cross_exchange_arb,46,d46-e58,back Smarkets 1.35 / lay Matchbook 1.32 (1.24%),Matchbook,lay,0,26.76,1.34,False,False,26.76,0.54
+78,cross_exchange_arb,46,d46-e32,back Betdaq 1.42 / lay Matchbook 1.39 (0.98%),Betdaq,back,0,26.8,1.42,False,False,11.26,0.23
+78,cross_exchange_arb,46,d46-e32,back Betdaq 1.42 / lay Matchbook 1.39 (0.98%),Matchbook,lay,0,27.61,1.39,False,False,-10.77,0.0
+79,bookie_arb,47,d47-e183,back Bookie I 1.74 / lay Betdaq 1.7 (1.50%),Bookie I,back,2,40.26,1.74,False,False,29.79,0.0
+79,bookie_arb,47,d47-e183,back Bookie I 1.74 / lay Betdaq 1.7 (1.50%),Betdaq,lay,2,41.21,1.72,False,False,-29.67,0.0
+80,bookie_arb,48,d48-e94,back Bookie I 2.06 / lay Smarkets 2.02 (0.94%),Bookie I,back,0,33.89,2.06,False,False,-33.89,0.0
+80,bookie_arb,48,d48-e94,back Bookie I 2.06 / lay Smarkets 2.02 (0.94%),Smarkets,lay,0,34.91,2.02,False,False,34.91,0.7
+81,cross_exchange_arb,48,d48-e138,back Betdaq 1.2 / lay Matchbook 1.18 (1.04%),Betdaq,back,0,29.32,1.2,False,False,5.86,0.12
+81,cross_exchange_arb,48,d48-e138,back Betdaq 1.2 / lay Matchbook 1.18 (1.04%),Matchbook,lay,0,30.23,1.18,False,False,-5.44,0.0
+82,bookie_arb,49,d49-e181,back Bookie A 1.96 / lay Betfair 1.9 (0.65%),Bookie A,back,1,35.74,1.96,False,True,0.0,0.0
+82,bookie_arb,49,d49-e181,back Bookie A 1.96 / lay Betfair 1.9 (0.65%),Betfair,lay,1,37.87,1.9,False,False,37.87,1.89
+83,cross_exchange_arb,49,d49-e99,back Matchbook 1.4 / lay Betdaq 1.36 (1.80%),Matchbook,back,0,38.41,1.4,False,False,15.36,0.31
+83,cross_exchange_arb,49,d49-e99,back Matchbook 1.4 / lay Betdaq 1.36 (1.80%),Betdaq,lay,0,39.6,1.37,False,False,-14.65,0.0
+84,cross_exchange_arb,49,d49-e121,back Smarkets 1.82 / lay Betdaq 1.76 (1.58%),Smarkets,back,2,14.68,1.82,False,False,-14.68,0.0
+84,cross_exchange_arb,49,d49-e121,back Smarkets 1.82 / lay Betdaq 1.76 (1.58%),Betdaq,lay,2,15.22,1.76,False,False,15.22,0.3
+85,bookie_arb,50,d50-e49,back Bookie E 1.79 / lay Betfair 1.73 (1.22%),Bookie E,back,1,49.57,1.79,False,False,-49.57,0.0
+85,bookie_arb,50,d50-e49,back Bookie E 1.79 / lay Betfair 1.73 (1.22%),Betfair,lay,1,52.82,1.73,False,False,52.82,2.64
+86,cross_exchange_arb,50,d50-e151,back Smarkets 1.15 / lay Betdaq 1.12 (2.19%),Smarkets,back,1,31.59,1.15,False,False,4.74,0.09
+86,cross_exchange_arb,50,d50-e151,back Smarkets 1.15 / lay Betdaq 1.12 (2.19%),Betdaq,lay,1,32.94,1.12,False,False,-3.95,0.0
+87,bookie_arb,51,d51-e198,back Bookie A 1.96 / lay Matchbook 1.9 (2.17%),Bookie A,back,0,45.8,1.96,False,False,-45.8,0.0
+87,bookie_arb,51,d51-e198,back Bookie A 1.96 / lay Matchbook 1.9 (2.17%),Matchbook,lay,0,47.75,1.9,False,False,47.75,0.95
+88,bookie_arb,53,d53-e195,back Bookie A 2.87 / lay Betdaq 2.8 (1.17%),Bookie A,back,2,24.77,2.87,False,False,46.32,0.0
+88,bookie_arb,53,d53-e195,back Bookie A 2.87 / lay Betdaq 2.8 (1.17%),Betdaq,lay,2,25.57,2.8,False,False,-46.03,0.0
+89,cross_exchange_arb,53,d53-e171,back Matchbook 1.27 / lay Smarkets 1.24 (1.58%),Matchbook,back,1,43.15,1.27,False,False,11.65,0.23
+89,cross_exchange_arb,53,d53-e171,back Matchbook 1.27 / lay Smarkets 1.24 (1.58%),Smarkets,lay,1,44.73,1.24,False,False,-10.74,0.0
+90,cross_exchange_arb,55,d55-e173,back Smarkets 1.35 / lay Betdaq 1.32 (1.24%),Smarkets,back,0,17.52,1.35,False,False,6.13,0.12
+90,cross_exchange_arb,55,d55-e173,back Smarkets 1.35 / lay Betdaq 1.32 (1.24%),Betdaq,lay,0,18.1,1.32,False,False,-5.79,0.0
+91,cross_exchange_arb,55,d55-e39,back Matchbook 1.75 / lay Betdaq 1.7 (1.21%),Matchbook,back,0,31.69,1.75,False,False,23.77,0.48
+91,cross_exchange_arb,55,d55-e39,back Matchbook 1.75 / lay Betdaq 1.7 (1.21%),Betdaq,lay,0,32.73,1.7,False,False,-22.91,0.0
+92,cross_exchange_arb,55,d55-e66,back Betdaq 1.51 / lay Smarkets 1.48 (0.67%),Betdaq,back,0,34.03,1.51,False,False,17.36,0.35
+92,cross_exchange_arb,55,d55-e66,back Betdaq 1.51 / lay Smarkets 1.48 (0.67%),Smarkets,lay,0,34.96,1.48,False,False,-16.78,0.0
