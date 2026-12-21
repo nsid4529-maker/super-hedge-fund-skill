@@ -75,3 +75,13 @@ def test_cash_is_tied_up_until_the_match_and_free_bets_wait_for_it():
 def test_no_bookmakers_that_refuse_uk_customers():
     assert not any(c.startswith(("1XB", "PS")) for c in m.BOOK_COLUMNS)
     assert m.Strategy("x").qualifier_odds[0] >= 2.0
+
+
+def test_drops_impossible_bookmaker_prices():
+    from datetime import date
+    r = {"_date": date(2026, 8, 23), "BFECH": "4.0", "BFECD": "4.0", "BFECA": "1.6",
+         "AvgCH": "4.2", "AvgCD": "4.0", "AvgCA": "1.55",
+         "B365CH": "4.2", "B365CD": "4.0", "B365CA": "1.55",
+         "PPCH": "4.2", "PPCD": "4.0", "PPCA": "5.0"}     # Paddy Power 5.0 on a 1.55 shot
+    books = m._by_day([r])[date(2026, 8, 23)][0][1]
+    assert "B365C" in books and "PPC" not in books

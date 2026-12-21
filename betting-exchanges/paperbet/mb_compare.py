@@ -34,6 +34,8 @@ from .study import load, prices
 
 # UK bookmakers' closing prices. 1xBet and Pinnacle are left out: neither takes UK customers.
 BOOK_COLUMNS = tuple(f"{code}C" for code in UK_BOOKMAKERS)
+# Same sanity filter as the agent: a price >25% above the market average is a data error.
+MAX_BOOKIE_OVER_AVG = 0.25
 EXCHANGES = {"betfair": 0.05, "smarkets": 0.02}
 # Typical UK sign-up offers (assumption): free bet size -> share of bookmakers.
 SIGNUP_SIZES = ((10, .20), (20, .35), (30, .30), (40, .10), (50, .05))
@@ -103,7 +105,9 @@ def _by_day(rows):
         ex = prices(r, "BFEC")
         if not ex:
             continue
-        books = {c: p for c in BOOK_COLUMNS if (p := prices(r, c))}
+        avg = prices(r, "AvgC")
+        books = {c: p for c in BOOK_COLUMNS if (p := prices(r, c))
+                 and not (avg and any(x > a * (1 + MAX_BOOKIE_OVER_AVG) for x, a in zip(p, avg)))}
         if books:
             days[r["_date"]].append((ex, books))
     return dict(sorted(days.items()))
