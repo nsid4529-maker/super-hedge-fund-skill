@@ -212,3 +212,13 @@ It is wired in three places:
 Runs ten matched betting strategies side by side on real closing odds (bookmaker prices and Betfair Exchange), 500 runs each, with every strategy facing the same start date and offer list in a given run. The offer list (35 UK bookmakers, £10-£50 sign-up free bets), reload frequency, restriction risk and slippage are assumptions, drawn afresh each run. Results are in `results/mb_compare/` for 8 weeks and 6 months, with £100 and £250 banks.
 
 Findings (Dec 2026): laying at Smarkets (2%) beats Betfair (5%) in about 85-90% of paired runs (+£35 over 8 weeks, +£70 over 6 months). Free bets at odds 6-15 lose because a £100 bank can't cover the lay liability. Biggest-offers-first only helps with a bigger bank. Sign-ups alone are worth about £600 at about £50 an hour; reloads roughly double the total over 6 months but at about £13-16 an hour, and depend most on the assumptions.
+
+## Risk checks (`paperbet/risk.py`, `RISKS.md`), 21 Dec 2026
+
+Pre-bet checks for the things that break a matched bet: palpable-error prices, rule mismatches between bookmaker and
+exchange, thin lay liquidity, stale prices and suspension near the start, exchange minimum stakes, restricted accounts,
+and money left at operators whose funds are not protected. Also a gate that rejects web pages saved as odds files.
+`python3 -m paperbet.risk agent_state agent_state_betfair` audits the live paper agents read-only. Since 21 Dec the agent
+runs `check_matched_bet` before booking every bet (a failed check skips the bet and is noted in the report) and runs the
+data gate on every download (a bad fixtures file stops the run before any state is saved). On the 12-month replay the
+checks blocked nothing, so past results are unchanged.

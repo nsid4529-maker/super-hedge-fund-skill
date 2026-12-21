@@ -15,3 +15,5 @@
 - 2026-12-21: 12-month replay (both agents) + bookmaker-price sanity filter; see facts.md.
 - 2026-12-21: monthly £100 top-up replay (year): adds ~£20/yr profit; offer supply, not cash, is the binding limit after month 2.
 - 2026-12-21: merged PRs 2, 5, 6 into pod/betting ("merge the PRs"); regenerated year replay on merged code; brain refreshed, superseded findings marked.
+- 2026-12-21: Added paperbet/risk.py (pre-bet checks, data gate, read-only audit) and RISKS.md from the fundamentals/overlooked-risks review. Not wired into agent.py yet (PRs 2 and 5 open).
+- 2026-12-21: Wired risk checks into agent.py (PR 8): pre-bet check in Agent._book, data gate in _fetch_csv. 12-month replay unchanged (checks blocked 0 bets): Smarkets £368.93, Betfair £342.82.

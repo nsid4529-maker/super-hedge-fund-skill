@@ -42,3 +42,10 @@ Raw facts and measured results. Each item: date, fact, source. Interpretation go
 
 ## Phase 2 option 1: lay football outsiders on real exchange prices
 - 2026-12-21, phase 2 option 1 replay (tools/phase2_lay_outsiders.py): lay football outsiders (fair prob <10% at Betfair close, multiplicative de-vig) at close +1 tick, 2% commission, 22 leagues, real BFEC prices 2024/25 to 15 Dec 2026. 1,444 bets, outsiders won 5.68%, avg lay odds 16.3, +1.25% per £1 of liability, t 1.90 (not proven). Positive every season: 2024/25 +0.83% (t 0.85), 2025/26 +1.43%, 2026/27 so far +1.94%. Last 12 months from £100: 551 bets; liability 2% of bank -> £116.78 (max drawdown 5.7%); 5% -> £143.33 (DD 14%); flat £1 stake -> £225.24 (DD 14%, but 49% DD in 2024/25). Bootstrap 1 yr at 2%: 13% chance of a loss, median £114 (uses in-sample mean, optimistic).
+## Risk checks, 21 Dec 2026 (source `betting-exchanges/RISKS.md`, `paperbet/risk.py`)
+- Palpable-error screen (bookmaker close > exchange lay x 1.15): 7 of 68,700 bookmaker quotes, 2024/25-2025/26, so rare in closing prices.
+- Read-only audit of both agents on 21 Dec: no flagged open bets; at most GBP 10 at any one bookmaker.
+- UK Gambling Commission (23 Jul 2025): 4.31% of 14.9m active 2024 accounts restricted; stake factoring 62% of restrictions.
+- Betfair Expert Fee (from 6 Jan 2025): nil below GBP 25k gross profit over 52 weeks, 20% to 100k, 40% above.
+- Open bets are not customer funds unless the operator's protection rating says so (Gambling Commission).
+- 2026-12-21: With risk checks on, the 12-month replay (15 Dec 2025 start) is unchanged: 0 bets blocked; settled P&L Smarkets £368.93, Betfair £342.82. Source: tools/year_replay.py on PR 8 branch.

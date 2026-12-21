@@ -31,7 +31,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from .feeds.footballdata import UK_BOOKMAKERS, _f, _parse_date
-from . import quant
+from . import quant, risk
 from .odds import free_bet_snr, hedge, move_ticks
 
 FIXTURES_URL = "https://www.football-data.co.uk/fixtures.csv"
@@ -194,8 +194,9 @@ def _decode(data: bytes) -> str:
 def _fetch_csv(url: str) -> list[dict]:
     req = urllib.request.Request(url, headers={"User-Agent": "paperbet/0.1"})
     with urllib.request.urlopen(req, timeout=30) as resp:
-        text = _decode(resp.read())
-    return list(csv.DictReader(io.StringIO(text)))
+        raw = resp.read()
+    risk.check_odds_bytes(raw, url)  # refuse HTML error pages, truncated files and impossible odds
+    return list(csv.DictReader(io.StringIO(_decode(raw))))
 
 
 def season_code(d: date) -> str:
@@ -315,7 +316,24 @@ class Agent:
                     best = (s, fx, o, b, lay)
         return best
 
+    def _start_time(self, fx: Fixture) -> datetime | None:
+        text = fx.kickoff if len(fx.kickoff) > 5 else f"{fx.match_date} {fx.kickoff}"
+        try:
+            t = datetime.strptime(text, "%Y-%m-%d %H:%M")
+        except ValueError:
+            return None
+        return t.replace(tzinfo=UK_TZ)
+
     def _book(self, kind, bookie, fx, sel, back, lay, h, free) -> PaperBet | None:
+        acc = self.state.accounts.get(bookie)
+        chk = risk.check_matched_bet(
+            back, lay, h.lay_stake, start_time=self._start_time(fx), now=self.now, bookmaker=bookie,
+            restricted=bool(acc and acc.restricted and kind.endswith("qualifier")),  # free bets already credited stay usable
+            back_stake=0.0 if free else h.back_stake)
+        if not chk.ok:
+            self.notes.append(f"Risk check blocked {kind} at {bookie} ({fx.home} v {fx.away}): "
+                              + "; ".join(chk.problems))
+            return None
         if h.capital_needed > self.state.cash:
             self.notes.append(f"Not enough free cash for {kind} at {bookie} "
                               f"(needs £{h.capital_needed:.2f}, have £{self.state.cash:.2f})")
