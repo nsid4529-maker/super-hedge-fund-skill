@@ -3,7 +3,6 @@
 ## Open
 - Phase 2 for after 2027-01-21: Siddarth asked to simulate options 1 and 2 (21 Dec). Option 1 (lay football outsiders) done: small edge, t 1.90, not proven. Option 2 (horse racing outsiders on Betfair BSP) waits for Siddarth to download the daily files to ~/betfair-bsp (Terminal command given in the thread). Then compare and he picks.
 - Chelsea v Aston Villa (21 Dec) qualifiers: results may lag in the results file; free bets follow once settled.
-- Free-bet odds: the fixed mb_compare says free bets at odds 2-4 earn about twice the baseline with £100 over 8 weeks. The live agent uses 2.0-10.0 with the cash split; narrowing it to 2.0-4.0 is a question for Siddarth.
 
 - Compare Smarkets vs Betfair agents' returns ledgers after a few weeks (started 21 Dec).
 - Operator protection ratings (not protected / medium / high) for each bookmaker not yet filled in RiskConfig.protection.

@@ -72,7 +72,7 @@ class AgentConfig:
     hazard_per_signup: float = 0.01
     hazard_per_reload: float = 0.04
     qualifying_odds: tuple[float, float] = (2.0, 5.0)
-    free_bet_odds: tuple[float, float] = (2.0, 10.0)
+    free_bet_odds: tuple[float, float] = (2.0, 4.0)   # Siddarth 21 Dec: 2-4 (mb_compare: ~2x profit with £100)
     # Cash-aware free bets (Siddarth, 21 Dec): split free cash across all waiting
     # free bets and pick the best-keeping selection whose lay liability fits its
     # share, so several run at once instead of one big high-odds lay.
