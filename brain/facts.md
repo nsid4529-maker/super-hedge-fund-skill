@@ -26,3 +26,6 @@ Raw facts and measured results. Each item: date, fact, source. Interpretation go
 ## Code review, 21 Dec 2026 (PR 1 merged)
 - Core formulas OK. Bugs: `agent demo` overwrote live state unless --state-dir; mb_compare slippage drawn per candidate (mostly dodged) and RNG desync in paired runs; `strategies._best_lay` ranked by lay minus commission (picked Betfair over better Smarkets). Fixes 1-3 in PR 2 (open).
 - Not fixed: mb_compare frees capital the next day (understates cash lock vs the agent's 1-4 days); mb_compare uses 1xBet prices and qualifier odds 1.5+ while the agent uses 2.0+.
+
+## Free-bet cash sharing, 21 Dec 2026
+- Replay of last week (runs 8-18 Dec, Smarkets 2%, all leagues, £100): 3 sign-up qualifiers cost £0.27 total (realised within 1p of locked-in). Old picker placed 1 of 3 £20 free bets (Bet365 at 5.75, locks £16.11, liability £78.89); cash-sharing picker places all 3 at odds 3.25-3.4, locking £40.31 total (each ~£13.4, liability ~£32-34). Source: fixtures.csv 17-21 Dec prices.

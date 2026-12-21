@@ -12,6 +12,7 @@ Exact decisions by Siddarth, with dates.
 - 2026-12-21: Memory rules (apply to this brain): read memory before acting; keep facts, decisions, open loops and synthesis separate and indexed; save exact decisions, constraints and sources; never store secrets; update at the end of each task; flag conflicts and ask before overwriting.
 - 2026-12-21: Chose "Move both to pod/betting" (scheduled agent and PR 2 move to this branch).
 - 2026-12-21: "run daily": paper agent schedule changed from Tue + Fri to every day at 7:23 PM UK.
+- 2026-12-21: "yes" to "Placing free bets at slightly lower odds would let more of them run at once, for a little less profit each. Should I change the live agent to do that?" -> free-bet picker shares free cash across waiting free bets (odds range 2.0-10.0).
 
 ## Constraints
 - Paper only. Real betting is never done (not allowed).

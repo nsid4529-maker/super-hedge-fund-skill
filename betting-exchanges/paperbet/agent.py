@@ -61,7 +61,11 @@ class AgentConfig:
     hazard_per_signup: float = 0.01
     hazard_per_reload: float = 0.04
     qualifying_odds: tuple[float, float] = (2.0, 5.0)
-    free_bet_odds: tuple[float, float] = (3.0, 10.0)
+    free_bet_odds: tuple[float, float] = (2.0, 10.0)
+    # Cash-aware free bets (Siddarth, 21 Dec): split free cash across all waiting
+    # free bets and pick the best-keeping selection whose lay liability fits its
+    # share, so several run at once instead of one big high-odds lay.
+    share_cash_across_free_bets: bool = True
     min_hours_ahead: float = 2.0         # don't pick matches about to start
     leagues: tuple[str, ...] = ALL_DIVS  # set to UK_DIVS for UK football only
 
@@ -264,7 +268,7 @@ class Agent:
                 acc.free_bets.append({"amount": amount, "kind": b.kind.split("_")[0],
                                       "from_bet": b.bet_id})
 
-    def _best(self, bookie: str, fixtures: list[Fixture], odds_range, score):
+    def _best(self, bookie: str, fixtures: list[Fixture], odds_range, score, fits=None):
         lo, hi = odds_range
         best = None
         for fx in fixtures:
@@ -276,6 +280,8 @@ class Agent:
                 if not lo <= b <= hi:
                     continue
                 lay = move_ticks(fx.exchange[o], self.cfg.lay_ticks)
+                if fits is not None and not fits(b, lay):
+                    continue
                 s = score(b, lay)
                 if best is None or s > best[0]:
                     best = (s, fx, o, b, lay)
@@ -298,17 +304,24 @@ class Agent:
         return bet
 
     def use_free_bets(self, fixtures: list[Fixture]) -> None:
-        c = self.cfg.commission
-        for acc in self.state.accounts.values():
-            for fb in list(acc.free_bets):
-                pick = self._best(acc.name, fixtures, self.cfg.free_bet_odds,
-                                  lambda b, l: free_bet_snr(1, b, l, c).locked_profit)
-                if pick is None:
-                    continue
-                _, fx, sel, back, lay = pick
-                h = free_bet_snr(fb["amount"], back, lay, c)
-                if self._book(f"{fb['kind']}_free_bet", acc.name, fx, sel, back, lay, h, True):
-                    acc.free_bets.remove(fb)
+        c, cfg = self.cfg.commission, self.cfg
+        waiting = [(acc, fb) for acc in self.state.accounts.values() for fb in acc.free_bets]
+        keep = lambda b, l: free_bet_snr(1, b, l, c).locked_profit
+        for i, (acc, fb) in enumerate(waiting):
+            pick = None
+            if cfg.share_cash_across_free_bets:
+                share = self.state.cash / (len(waiting) - i)
+                pick = self._best(acc.name, fixtures, cfg.free_bet_odds, keep,
+                                  fits=lambda b, l: free_bet_snr(fb["amount"], b, l, c).liability <= share)
+            if pick is None:  # nothing fits the share: best that fits all free cash
+                pick = self._best(acc.name, fixtures, cfg.free_bet_odds, keep,
+                                  fits=lambda b, l: free_bet_snr(fb["amount"], b, l, c).liability <= self.state.cash)
+            if pick is None:
+                continue
+            _, fx, sel, back, lay = pick
+            h = free_bet_snr(fb["amount"], back, lay, c)
+            if self._book(f"{fb['kind']}_free_bet", acc.name, fx, sel, back, lay, h, True):
+                acc.free_bets.remove(fb)
 
     def take_offers(self, fixtures: list[Fixture]) -> None:
         c, cfg = self.cfg.commission, self.cfg
