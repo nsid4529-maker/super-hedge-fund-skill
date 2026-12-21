@@ -2,3 +2,4 @@
 
 - 2026-12-21: Branch created from master. Pod code and results copied from ~/t212-research/pods (no data). Research write-ups copied in. Brain seeded from project notes and results.
 - 2026-12-21: Fundamentals gap review from algo trading books: added dataqa.py, diagnostics.py, runlog.py, book.py options (off by default), gap_report.py; pre-registered P1-P4 (round 5). Composite IC 0.008 < break-even 0.019.
+- 2026-12-21: Pod shelved (not viable); synthesis rewritten; PR 7 merged.
