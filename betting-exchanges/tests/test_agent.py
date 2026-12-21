@@ -91,3 +91,18 @@ def test_demo_replays_without_peeking(tmp_path):
     first = [b for b in state.bets if b.home == "A"]
     # booked before kick-off on 6 Nov, settled only after it was played
     assert first and first[0].created < "2026-11-06" and first[0].status == "settled"
+
+
+def test_returns_ledger_appends(tmp_path):
+    from paperbet.agent import append_returns, returns_row, returns_table
+
+    cfg = AgentConfig()
+    state = State.new(cfg)
+    ag = Agent(cfg, state, random.Random(1), NOW)
+    ag.run(parse_fixtures([_row("A", "B")], cfg, NOW), {})
+    path = tmp_path / "returns.csv"
+    append_returns(path, returns_row(state, cfg, ag))
+    rows = append_returns(path, returns_row(state, cfg, ag))
+    assert len(rows) == 2 and rows[0]["equity"] == "100.0"
+    assert float(rows[0]["open_exposure"]) > 0
+    assert "Returns ledger" in returns_table(rows)

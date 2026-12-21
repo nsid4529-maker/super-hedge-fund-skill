@@ -392,7 +392,7 @@ def report(state: State, cfg: AgentConfig, agent: Agent | None = None) -> str:
         lines.append("")
     if agent and agent.picks:
         lines += ["## New paper bets this run", "",
-                  "| Bet | Match (UK kick-off) | Back | Lay on Betfair | Locked in |",
+                  "| Bet | Match (UK kick-off) | Back | Lay (Smarkets, at Betfair price) | Locked in |",
                   "|---|---|---|---|---|"]
         for b in agent.picks:
             fb = " free bet" if b.free_bet else ""
@@ -450,6 +450,53 @@ def demo(start: date, weeks: int, state_dir: Path, fetch=_fetch_csv) -> str:
     return "\n\n".join(runs)
 
 
+RETURNS_FIELDS = ["run", "ran_at", "settled_this_run", "pnl_this_run", "placed_this_run",
+                  "locked_in_placed", "cumulative_pnl", "cumulative_return_pct", "equity",
+                  "free_cash", "open_exposure", "open_bets", "signups_done", "restricted"]
+
+
+def returns_row(state: State, cfg: AgentConfig, agent: Agent) -> dict:
+    settled_pnl = sum(b.pnl for b in state.bets if b.status == "settled")
+    return {
+        "run": state.runs, "ran_at": agent.now.isoformat()[:16],
+        "settled_this_run": len(agent.settled_now),
+        "pnl_this_run": round(sum(b.pnl for b in agent.settled_now), 2),
+        "placed_this_run": len(agent.picks),
+        "locked_in_placed": round(sum(b.expected for b in agent.picks), 2),
+        "cumulative_pnl": round(settled_pnl, 2),
+        "cumulative_return_pct": round(100 * settled_pnl / cfg.start_bankroll, 2),
+        "equity": round(state.equity, 2), "free_cash": round(state.cash, 2),
+        "open_exposure": round(state.reserved, 2),
+        "open_bets": sum(b.status == "open" for b in state.bets),
+        "signups_done": sum(a.signup_done for a in state.accounts.values()),
+        "restricted": sum(a.restricted for a in state.accounts.values()),
+    }
+
+
+def append_returns(path: Path, row: dict) -> list[dict]:
+    rows = []
+    if path.exists():
+        rows = list(csv.DictReader(path.open()))
+    rows.append({k: str(v) for k, v in row.items()})
+    with path.open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=RETURNS_FIELDS)
+        w.writeheader()
+        w.writerows(rows)
+    return rows
+
+
+def returns_table(rows: list[dict], last: int = 12) -> str:
+    out = ["## Returns ledger", "",
+           "| Run | When (UTC) | Settled P&L | New bets (locked in) | Cumulative P&L | Return | Equity | Open exposure |",
+           "|---|---|---|---|---|---|---|---|"]
+    for r in rows[-last:]:
+        out.append(f"| {r['run']} | {r['ran_at'].replace('T', ' ')} | £{float(r['pnl_this_run']):.2f} "
+                   f"({r['settled_this_run']}) | {r['placed_this_run']} (£{float(r['locked_in_placed']):.2f}) | "
+                   f"£{float(r['cumulative_pnl']):.2f} | {float(r['cumulative_return_pct']):.1f}% | "
+                   f"£{float(r['equity']):.2f} | £{float(r['open_exposure']):.2f} |")
+    return "\n".join(out) + "\n"
+
+
 def main(argv=None) -> None:
     p = argparse.ArgumentParser(description="Paper matched-betting agent")
     p.add_argument("command", choices=["run", "report", "demo"])
@@ -485,7 +532,8 @@ def main(argv=None) -> None:
     agent = Agent(cfg, state, random.Random(f"{now.date()}-{state.runs}"), now)
     agent.run(fixtures, results)
     state.save(path)
-    text = report(state, cfg, agent)
+    rows = append_returns(a.state_dir / "returns.csv", returns_row(state, cfg, agent))
+    text = report(state, cfg, agent) + "\n" + returns_table(rows)
     (a.state_dir / "REPORT.md").write_text(text + "\n")
     with open(a.state_dir / "bets.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(asdict(state.bets[0]).keys()) if state.bets else ["bet_id"])
