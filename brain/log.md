@@ -11,3 +11,4 @@
 - 2026-12-21: Per-strategy replay of last week (6 variants, £100 each); see facts.md.
 - 2026-12-21: PR 3 merged. Added parallel Betfair 5% agent; Betfair run 1: 2 qualifiers (Chelsea v Villa), equity £100, exposure £60.49.
 - 2026-12-21: matched betting capped at one month (phase_end 2027-01-21), phase 2 options put to Siddarth.
+- 2026-12-21: simulated phase 2 option 1 (lay football outsiders): +£16.78 last 12 months at 2% liability, t 1.90 overall; option 2 waiting on BSP download.
