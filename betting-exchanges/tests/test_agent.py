@@ -185,7 +185,8 @@ def test_reload_rate_is_per_day_not_per_run():
         state = _signed_up_state(cfg, [f"{prev} run 1: x"])
         state.cash = 10_000
         ag = Agent(cfg, state, None, now)
-        ag.take_offers(fx)
+        # a match two days ahead of each run (a past match would now be refused by the risk check)
+        ag.take_offers(parse_fixtures([_row("A", "B", (now + timedelta(days=2)).strftime("%d/%m/%Y"))], cfg, now))
         offers += sum(b.kind == "reload_qualifier" for b in state.bets)
     rate = offers / (days * 6)          # 6 bookmakers price the test match
     assert 0.07 < rate < 0.13
@@ -237,3 +238,34 @@ def test_demo_refuses_live_folders(tmp_path, monkeypatch):
     for d in (tmp_path / "bf", A.PROFILES["smarkets"]["state_dir"]):
         with pytest.raises(SystemExit):
             A.main(["demo", "--state-dir", str(d)])
+
+
+def test_risk_check_blocks_palpable_error_and_kickoff_too_close():
+    from paperbet.agent import Fixture
+    cfg = AgentConfig()
+    state = State.new(cfg)
+    ag = Agent(cfg, state, random.Random(1), NOW)
+    fx = Fixture("E0", "2026-12-19", "2026-12-19 15:00", "A", "B", {}, {"H": 2.5, "D": 3.4, "A": 3.1})
+    bookie = next(iter(state.accounts))
+    h = hedge(10, 3.2, 2.5, cfg.commission)   # back 28% above lay: looks like a pricing error
+    assert ag._book("signup_qualifier", bookie, fx, "H", 3.2, 2.5, h, False) is None
+    assert "palpable" in ag.notes[-1] and not state.bets
+    soon = Fixture("E0", "2026-12-18", "2026-12-18 12:05", "A", "B", {}, {"H": 2.5, "D": 3.4, "A": 3.1})
+    h = hedge(10, 2.45, 2.5, cfg.commission)
+    assert ag._book("signup_qualifier", bookie, soon, "H", 2.45, 2.5, h, False) is None
+    assert "minutes to start" in ag.notes[-1]
+    assert ag._book("signup_qualifier", bookie, fx, "H", 2.45, 2.5, h, False) is not None
+
+
+def test_download_gate_refuses_html(monkeypatch):
+    import io as _io
+    from paperbet import agent as agent_mod
+    from paperbet.risk import DataError
+
+    class Resp(_io.BytesIO):
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+    page = b"<!DOCTYPE html><html><head><title>Domain parked</title></head>" + b" " * 400
+    monkeypatch.setattr(agent_mod.urllib.request, "urlopen", lambda req, timeout=30: Resp(page))
+    with pytest.raises(DataError):
+        agent_mod._fetch_csv("https://example.invalid/fixtures.csv")

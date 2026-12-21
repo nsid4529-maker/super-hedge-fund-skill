@@ -7,10 +7,10 @@
 - The Odds API key returned INVALID_KEY earlier (likely "Bearer" prefix or bad paste); football-data.co.uk is used instead.
 
 - Compare Smarkets vs Betfair agents' returns ledgers after a few weeks (started 21 Dec).
-- Wire risk.check_matched_bet and check_odds_csv into agent.py after PRs 2 and 5 merge (one call before booking each bet, one on each downloaded file).
 - Operator protection ratings (not protected / medium / high) for each bookmaker not yet filled in RiskConfig.protection.
 
 ## Resolved
+- 2026-12-21: Risk checks wired into agent.py (check before each booked bet; data gate on each download). PR 8.
 - 2026-12-21: PRs 2 (review fixes), 5 (year replay + bookmaker price filter) and 6 (one-month phase end 2027-01-21) merged into pod/betting at Siddarth's "merge the PRs".
 - 2026-12-21: "£100 cash is the binding limit": only in month 1. The monthly top-up year replay shows offer supply binds after that.
 - 2026-12-21: Betting pod moved to `pod/betting`: the scheduled agent now runs and pushes here (old branch `claude/project-thread-4v1jtq` is an archive at 066dfc1), and PR 2 now targets `pod/betting` (merged later the same day).

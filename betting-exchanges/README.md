@@ -218,5 +218,7 @@ Findings (Dec 2026): laying at Smarkets (2%) beats Betfair (5%) in about 85-90% 
 Pre-bet checks for the things that break a matched bet: palpable-error prices, rule mismatches between bookmaker and
 exchange, thin lay liquidity, stale prices and suspension near the start, exchange minimum stakes, restricted accounts,
 and money left at operators whose funds are not protected. Also a gate that rejects web pages saved as odds files.
-`python3 -m paperbet.risk agent_state agent_state_betfair` audits the live paper agents read-only. The checks are not yet
-called inside the agent (open PRs 2 and 5 change agent.py); wiring them in is a one-line follow-up after those merge.
+`python3 -m paperbet.risk agent_state agent_state_betfair` audits the live paper agents read-only. Since 21 Dec the agent
+runs `check_matched_bet` before booking every bet (a failed check skips the bet and is noted in the report) and runs the
+data gate on every download (a bad fixtures file stops the run before any state is saved). On the 12-month replay the
+checks blocked nothing, so past results are unchanged.

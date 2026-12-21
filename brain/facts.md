@@ -48,3 +48,4 @@ Raw facts and measured results. Each item: date, fact, source. Interpretation go
 - UK Gambling Commission (23 Jul 2025): 4.31% of 14.9m active 2024 accounts restricted; stake factoring 62% of restrictions.
 - Betfair Expert Fee (from 6 Jan 2025): nil below GBP 25k gross profit over 52 weeks, 20% to 100k, 40% above.
 - Open bets are not customer funds unless the operator's protection rating says so (Gambling Commission).
+- 2026-12-21: With risk checks on, the 12-month replay (15 Dec 2025 start) is unchanged: 0 bets blocked; settled P&L Smarkets £368.93, Betfair £342.82. Source: tools/year_replay.py on PR 8 branch.

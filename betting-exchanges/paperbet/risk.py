@@ -114,7 +114,11 @@ def check_odds_csv(path, required=("Date", "HomeTeam", "AwayTeam"), min_bytes=20
     """A football-data style CSV must be text CSV (not an HTML error or parking page) with the required columns and sane
     odds. Returns the number of rows; raises DataError otherwise."""
     p = Path(path)
-    raw = p.read_bytes() if p.exists() else b""
+    return check_odds_bytes(p.read_bytes() if p.exists() else b"", str(p), required, min_bytes)
+
+
+def check_odds_bytes(raw: bytes, p: str = "download", required=("Date", "HomeTeam", "AwayTeam"), min_bytes=200) -> int:
+    """check_odds_csv for bytes already in memory, such as a download."""
     if len(raw) < min_bytes:
         raise DataError(f"{p}: missing or only {len(raw)} bytes")
     head = raw[:300].lstrip().lower()
