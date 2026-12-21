@@ -143,6 +143,14 @@ def test_profiles_keep_separate_state(tmp_path, monkeypatch):
     assert state.bets and all(b.commission == 0.05 for b in state.bets)
 
 
+def test_drops_bookmaker_price_far_above_market():
+    # Real case: Paddy Power 5.0 on PSG away when the market average was ~1.6
+    r = _row("A", "B")
+    r["PPA"] = "9.0"
+    fx = parse_fixtures([r], AgentConfig(), NOW)
+    assert "Paddy Power" not in fx[0].back and "Bet365" in fx[0].back
+
+
 def _signed_up_state(cfg, log=()):
     state = State.new(cfg)
     for a in state.accounts.values():

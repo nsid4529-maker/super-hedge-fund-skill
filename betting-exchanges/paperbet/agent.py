@@ -58,6 +58,8 @@ class AgentConfig:
     commission: float = 0.02             # Smarkets (lays priced off Betfair Exchange, assumed to match); was Betfair 5% until 21 Dec 2026
     lay_ticks: int = 1                   # assumed lay = back + 1 tick
     max_exchange_gap: float = 0.05       # skip stale-looking exchange prices
+    max_bookie_over_avg: float = 0.25    # drop a bookmaker price >25% above the market
+                                         # average: a data error or a palp that would be voided
     signup_qualifying_stake: float = 10.0
     signup_free_bet: float = 20.0
     signups_per_run: int = 2
@@ -248,7 +250,9 @@ def parse_fixtures(rows: list[dict], cfg: AgentConfig, now: datetime) -> list[Fi
         back = {}
         for code, name in UK_BOOKMAKERS.items():
             prices = {o: _f(r, f"{code}{o}") for o in OUTCOMES}
-            if all(prices.values()):
+            if all(prices.values()) and all(
+                    prices[o] <= avg[i] * (1 + cfg.max_bookie_over_avg)
+                    for i, o in enumerate(OUTCOMES)):
                 back[name] = prices
         out.append(Fixture(div, d.isoformat(), ko.strftime("%Y-%m-%d %H:%M"),
                            r["HomeTeam"].strip(), r["AwayTeam"].strip(), back,
