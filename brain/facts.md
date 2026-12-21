@@ -37,3 +37,6 @@ Raw facts and measured results. Each item: date, fact, source. No interpretation
 - Interactive Brokers $0.35 per-order minimum (tiered): trading cost 3.0%/yr at GBP 30k (Sharpe -0.27), 1.9% at 50k (-0.12), 1.0% at 100k (-0.01), vs 0.19%/yr in the old spread-only model.
 - Data gates: 7 of 621 names flagged (4 one-day reversing jumps, 4 stale runs) in the 2017-2026 price table.
 - Edge-search trial count: 27 (tennis longshot test T1 added 21 Dec, failed). Round 5 options P1-P4 pre-registered, not run.
+- 2026-12-21 (equity-pod/asset_classes/round6.py, Yahoo monthly adj. closes to Nov 2026): benchmark 40 SPY/20 EFA/40 IEF held-out 2015-Nov 2026 Sharpe 0.584, max DD -21.2%. 12m trend sleeve on 10 ETFs (10% vol/asset, 0.75% fee) held-out 1.7%/yr, Sharpe -0.06, corr -0.22; 80/20 blend Sharpe 0.589, max DD -14.9%. Discovery 2004-14: sleeve Sharpe 0.59, 2008 +21%.
+- 2026-12-21 (same script): BTC 10-month trend 5% sleeve, held-out 2021-Nov 2026: blend Sharpe 0.47 vs 0.33, max DD -20.2% vs -21.2%; 5% buy-and-hold 0.41, -23.2%; sleeve Sharpe 0.71, t 1.72. Discovery 2015-20: 1.30 vs 0.89.
+- 2026-12-21 (subagent research, research_notes "Viable asset class for UK retail"): SG Trend Index 2000-Apr 2026 5.69%/yr, Sharpe 0.41, max DD -21% to -23%; DBMG/DBMF UCITS launched Mar 2025, 0.75%/yr. IBKR ISA has no futures. Crypto ETNs open to UK retail since 8 Oct 2025 (LSE).
