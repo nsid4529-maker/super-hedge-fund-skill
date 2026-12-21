@@ -23,3 +23,4 @@ Exact decisions by Siddarth, with dates.
 - Paper only. Real betting is never done (not allowed).
 - Never overwrite `agent_state/` with a demo or test run.
 - New edge tests must be pre-registered and added to the trial count.
+- 2026-12-21 7:15 PM: "yes" to narrowing the live agents' free-bet odds from 2.0-10.0 to 2.0-4.0 (after the fixed mb_compare: £606 vs £288 / 8 wk with £100).
