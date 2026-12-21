@@ -34,3 +34,50 @@ B8-B13. B5-B7 restricted to lower English leagues (E1-E3) and to top leagues (E0
 B14. Bet365 "2 Up" early-payout offer, lower bound: back the favourite at Bet365, lay at Betfair close
     (+1 tick, 5%); count as paid out only if 2 goals ahead at half time (a lower bound, because goals
     after half time also trigger it). Premier League only, where the offer runs.
+
+## Round 2 (written 21 Dec 2026, after round 1 results, before running these). Trials so far: 20.
+The aim is to give the two near misses a fair chance on data never used before, not to tweak them.
+New trials: 4, so the running total is 24 and deflated Sharpe uses 24.
+
+E5b. Net share issuance alone, exactly as E5, on NEW earlier data: Jan 2011 - Dec 2020 (prices and SEC
+     filings before the original sample). Pass: positive, t > 2, deflated Sharpe > 90% on this new period alone.
+E7.  Long-only tilt, no shorting costs: hold the S&P 500 and add the E5 long leg minus an equal amount of the
+     index (i.e. top-fifth low-issuance stocks vs SPY), 0.1% per trade. Same new period, then 2021-Nov 2026.
+B2b. Lay sub-10% longshots, football, on NEW seasons 2012/13 - 2023/24 (never used), all leagues on
+     football-data.co.uk main files. No Betfair prices then, so the lay price is Pinnacle's closing price
+     + 1 Betfair tick, 2% commission. Selection uses Pinnacle's closing margin-free probability < 10%.
+B15. Selective 2 Up (lower bound) dropped: snapshot prices give about 1 cheap qualifier a season, too few to test.
+Blocked: Betfair horse-racing starting-price files (site refused automated download), so no racing test.
+
+## Round 3 results (21 Dec 2026)
+- E5b (net issuance alone, new data). Deviation: SEC XBRL share counts start in 2010, and the pod needs 24 warm-up months, so the tested window is Jan 2013 - Dec 2020 (96 months), not Jan 2011. Universe: S&P 500 members with free Yahoo prices (delisted names missing, so survivors only) and an SEC name match (about 88%). Result: Sharpe -0.01, t -0.03, deflated Sharpe 2%. FAIL.
+- E7 (long-only tilt, top fifth low issuance minus SPY, 0.1% per trade). 2013-2020: +0.1% a year, t 0.05. 2021-Nov 2026: +3.6% a year, t 0.78 (2021-22 +11.3%, 2023-26 -0.2%). FAIL.
+- B2b (lay sub-10% longshots, 12 unused football seasons, 22 leagues, 6,382 bets). As written: +22.3% per GBP 1, t 5.45, all 12 seasons positive, BUT the construction is flawed: laying at Pinnacle's back price (which still contains Pinnacle's margin) hands the layer that margin. Not counted as a pass.
+- Post-hoc corrections (chosen after seeing the result, so flagged, 3 extra trials): lay at margin-free fair odds + 1 tick, 2% commission. Shin +9.2% t 1.86 (6/12 seasons); power +6.6% t 1.30 (6/12); multiplicative +17.0% t 3.88 (9/12). None is a clean pass.
+- Mechanism check: the longshots won 5.59% of the time against 6.4-7.4% implied by every margin-removal method.
+- Trial count for the edge search: 20 (round 2) + 3 (round 3) + 3 post-hoc = 26.
+
+## Round 4 (written 21 Dec 2026, before downloading any tennis data)
+T1. Lay tennis longshots. Data: tennis-data.co.uk ATP and WTA main files, 2012-2025. Pinnacle closing odds (PSW/PSL).
+    Completed matches only (retirements and walkovers treated as void). Selection: player whose Shin margin-free
+    probability is under 10%. Lay at Shin fair odds + 1 Betfair tick, 2% commission, GBP 1 backer stake.
+    Discovery 2012-2018, held out 2019-2025. Pass: profit in both, held-out t > 2, deflated Sharpe > 90% at 27 trials.
+    Power and multiplicative fair odds are reported as sensitivity only, not as extra chances to pass.
+- T1 result (21 Dec 2026). Data available: ATP only, 2012-2020, 2022, 2023, 2025 (2021, 2024 and all WTA files not downloaded). 2,201 longshots.
+  Won 5.41% vs Shin-implied 6.04%, power 5.37%, multiplicative 7.05%. Shin lay: 2012-18 -21.7% per GBP 1 (t -1.54, 2/7 years up);
+  2019-25 +37.6% (t 2.87, DSR 73%). FAIL (loses in discovery). Power version also loses in discovery. In tennis the power method already
+  prices longshots correctly, so there is no bias left to lay. Edge-search trial count: 27.
+
+## Round 5: options from the fundamentals gap analysis (written 21 Dec 2026, NOT yet run)
+Code exists for each (book.CONFIG options, diagnostics.momentum_scale); the defaults reproduce the frozen pod, so nothing
+changes until an option passes. Each counts as one trial (edge-search count would go from 27 to 31).
+P1. Volatility targeting with EWMA (half-life 2 months) instead of the trailing 24-month estimate. Expected effect: smaller
+    left tail, not a higher Sharpe (Harvey et al. 2018; Cederburg et al. 2020).
+P2. Momentum crash protection: scale the momentum signal's weight in the composite by 12% / its 6-month realised volatility,
+    capped at 2 (Barroso and Santa-Clara 2015).
+P3. Partial trading: move half-way to the target each month (trade_fraction 0.5; Garleanu and Pedersen 2013).
+P4. No stop rules (circuit breaker and hard stop off): the pod's monthly returns show no positive autocorrelation
+    (AR1 -0.15, se 0.12), so Kaminski and Lo give no reason for stops to add value.
+Test data: forward paper incubation from Jan 2027 (frozen code, logged targets and fills via runlog.py), at least 24 months,
+against the frozen pod on the same months. Pass: better than the frozen pod with Reality Check / SPA p < 0.10 across all
+versions tried. Live-only practice (not a trial): rebalance on a fixed day away from month-end, using closing-auction orders.

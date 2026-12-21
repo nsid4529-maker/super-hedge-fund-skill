@@ -1,0 +1,110 @@
+{
+ "data_gates": {
+  "files_checked": 3,
+  "names": 621,
+  "names_with_price_issues": 7,
+  "issues": {
+   "jump that reverses next day": 4,
+   "stale over 10 days": 4
+  }
+ },
+ "ic": {
+  "momentum": {
+   "months": 69,
+   "mean_ic": 0.007386836046520261,
+   "t": 0.3019039061798951,
+   "ic_ir_yearly": 0.12590263219728579,
+   "share_positive": 0.5507246376811594,
+   "gross_ir_fundamental_law": 0.057218185978675215,
+   "break_even_ic": 0.019364916731037084
+  },
+  "low_vol": {
+   "months": 69,
+   "mean_ic": -0.004509447721398212,
+   "t": -0.14847822896769874,
+   "ic_ir_yearly": -0.06191970182686377,
+   "share_positive": 0.5217391304347826,
+   "gross_ir_fundamental_law": -0.034930031851136516,
+   "break_even_ic": 0.019364916731037084
+  },
+  "value": {
+   "months": 69,
+   "mean_ic": 0.01504917145387439,
+   "t": 0.7809618737234253,
+   "ic_ir_yearly": 0.32568361500071047,
+   "share_positive": 0.5217391304347826,
+   "gross_ir_fundamental_law": 0.11657038083015114,
+   "break_even_ic": 0.019364916731037084
+  },
+  "quality": {
+   "months": 69,
+   "mean_ic": -0.003897831997654432,
+   "t": -0.2899585772057741,
+   "ic_ir_yearly": -0.12092108565377012,
+   "share_positive": 0.463768115942029,
+   "gross_ir_fundamental_law": -0.030192476826460007,
+   "break_even_ic": 0.019364916731037084
+  },
+  "issuance": {
+   "months": 69,
+   "mean_ic": 0.03682529426561758,
+   "t": 2.351453297779568,
+   "ic_ir_yearly": 0.9806238131381655,
+   "share_positive": 0.6086956521739131,
+   "gross_ir_fundamental_law": 0.28524750281984873,
+   "break_even_ic": 0.019364916731037084
+  },
+  "composite (current pod)": {
+   "months": 69,
+   "mean_ic": 0.007709513505630439,
+   "t": 0.35025596987042423,
+   "ic_ir_yearly": 0.14606683665504788,
+   "share_positive": 0.5652173913043478,
+   "gross_ir_fundamental_law": 0.0597176348293357,
+   "break_even_ic": 0.019364916731037084
+  }
+ },
+ "snooping": {
+  "rc_p": 0.094,
+  "spa_p": 0.1695,
+  "best": 3,
+  "best_t": 1.554340631641818,
+  "pbo": 0.09126984126984126,
+  "strategies": [
+   "base",
+   "E3",
+   "E4",
+   "E5",
+   "E6"
+  ],
+  "months": 70,
+  "best_name": "E5"
+ },
+ "stops": {
+  "autocorr": [
+   -0.15321540578773227,
+   -0.20692024666190426,
+   -0.07105468532827122
+  ],
+  "se": 0.11952286093343936,
+  "stops_supported": false
+ },
+ "broker": {
+  "none": {
+   "sharpe": 0.10536050106365581,
+   "cost_a_year": 0.001882644360624716
+  },
+  "GBP 30,000": {
+   "sharpe": -0.2670463534958138,
+   "cost_a_year": 0.030012709515988577
+  },
+  "GBP 50,000": {
+   "sharpe": -0.11810660852685144,
+   "cost_a_year": 0.018760644674309095
+  },
+  "GBP 100,000": {
+   "sharpe": -0.0063810221868138735,
+   "cost_a_year": 0.010321628760469992
+  }
+ }
+}
