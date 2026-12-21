@@ -126,3 +126,18 @@ def test_free_bets_share_cash_so_several_fit():
     assert len(ag.picks) == 3
     assert all(p.selection == "D" for p in ag.picks)
     assert sum(p.capital for p in ag.picks) <= 120.0
+
+
+def test_profiles_keep_separate_state(tmp_path, monkeypatch):
+    from paperbet import agent as A
+
+    assert A.PROFILES["smarkets"]["commission"] == 0.02
+    assert A.PROFILES["betfair"]["commission"] == 0.05
+    assert A.PROFILES["smarkets"]["state_dir"] != A.PROFILES["betfair"]["state_dir"]
+    fx = tmp_path / "fixtures.csv"
+    row = _row("A", "B")
+    fx.write_text(",".join(row) + "\n" + ",".join(row.values()) + "\n")
+    monkeypatch.setitem(A.PROFILES, "betfair", {**A.PROFILES["betfair"], "state_dir": tmp_path / "bf"})
+    A.main(["run", "--profile", "betfair", "--fixtures", str(fx), "--now", "2026-12-18T12:00"])
+    state = A.State.load(tmp_path / "bf" / "state.json", A.AgentConfig())
+    assert state.bets and all(b.commission == 0.05 for b in state.bets)

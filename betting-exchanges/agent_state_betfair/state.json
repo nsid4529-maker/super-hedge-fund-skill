@@ -1,0 +1,130 @@
+{
+ "cash": 39.51,
+ "next_id": 3,
+ "runs": 1,
+ "accounts": {
+  "Bet365": {
+   "name": "Bet365",
+   "signup_done": true,
+   "restricted": false,
+   "free_bets": [],
+   "reloads": 0
+  },
+  "Bwin": {
+   "name": "Bwin",
+   "signup_done": true,
+   "restricted": false,
+   "free_bets": [],
+   "reloads": 0
+  },
+  "Betfair Sportsbook": {
+   "name": "Betfair Sportsbook",
+   "signup_done": false,
+   "restricted": false,
+   "free_bets": [],
+   "reloads": 0
+  },
+  "William Hill": {
+   "name": "William Hill",
+   "signup_done": false,
+   "restricted": false,
+   "free_bets": [],
+   "reloads": 0
+  },
+  "Betfred": {
+   "name": "Betfred",
+   "signup_done": false,
+   "restricted": false,
+   "free_bets": [],
+   "reloads": 0
+  },
+  "BetVictor": {
+   "name": "BetVictor",
+   "signup_done": false,
+   "restricted": false,
+   "free_bets": [],
+   "reloads": 0
+  },
+  "Paddy Power": {
+   "name": "Paddy Power",
+   "signup_done": false,
+   "restricted": false,
+   "free_bets": [],
+   "reloads": 0
+  },
+  "Sky Bet": {
+   "name": "Sky Bet",
+   "signup_done": false,
+   "restricted": false,
+   "free_bets": [],
+   "reloads": 0
+  },
+  "Ladbrokes": {
+   "name": "Ladbrokes",
+   "signup_done": false,
+   "restricted": false,
+   "free_bets": [],
+   "reloads": 0
+  },
+  "Coral": {
+   "name": "Coral",
+   "signup_done": false,
+   "restricted": false,
+   "free_bets": [],
+   "reloads": 0
+  }
+ },
+ "bets": [
+  {
+   "bet_id": 1,
+   "created": "2026-12-21T17:16",
+   "kind": "signup_qualifier",
+   "bookmaker": "Bet365",
+   "div": "E0",
+   "match_date": "2026-12-21",
+   "kickoff": "2026-12-21 20:00",
+   "home": "Chelsea",
+   "away": "Aston Villa",
+   "selection": "H",
+   "back_odds": 2.0,
+   "back_stake": 10.0,
+   "free_bet": false,
+   "lay_odds": 2.08,
+   "lay_stake": 9.85,
+   "commission": 0.05,
+   "expected": -0.64,
+   "capital": 20.64,
+   "status": "open",
+   "result": "",
+   "pnl": 0.0,
+   "settled": ""
+  },
+  {
+   "bet_id": 2,
+   "created": "2026-12-21T17:16",
+   "kind": "signup_qualifier",
+   "bookmaker": "Bwin",
+   "div": "E0",
+   "match_date": "2026-12-21",
+   "kickoff": "2026-12-21 20:00",
+   "home": "Chelsea",
+   "away": "Aston Villa",
+   "selection": "D",
+   "back_odds": 3.9,
+   "back_stake": 10.0,
+   "free_bet": false,
+   "lay_odds": 4.1,
+   "lay_stake": 9.63,
+   "commission": 0.05,
+   "expected": -0.85,
+   "capital": 39.85,
+   "status": "open",
+   "result": "",
+   "pnl": 0.0,
+   "settled": ""
+  }
+ ],
+ "log": [
+  "2026-12-21T17:16 run 1: settled 0, placed 2, equity \u00a3100.00"
+ ]
+}
