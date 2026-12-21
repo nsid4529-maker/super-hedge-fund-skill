@@ -6,15 +6,16 @@ Raw facts and measured results. Each item: date, fact, source. Interpretation go
 - Betfair: 5% commission + Expert Fee (20% of gross profit over £25k in 52 weeks, 40% over £100k). Live API key £299 one-off; delayed key free (1-180 s delay). Needs login + app key.
 - Smarkets, Betdaq, Matchbook: 2% commission. Betdaq API £250 one-off.
 - Smarkets API blocks cloud IPs (Cloudflare) and is blocked in Claude's built-in browser. Betfair site blocked for Claude's browser too.
+- 2026-12-21: Betfair BSP files (promo.betfair.com/betfairsp/prices/dwbfpricesukwinDDMMYYYY.csv) give 403 from the cloud. On Siddarth's Mac, curl with redirects + cookies got one valid file (102 rows; file named 1 Dec holds races of 30 Nov, so use event_dt), but Claude is told not to access the site, so Siddarth must download them himself.
 
 ## Results on real odds (football-data.co.uk)
 - 2026-12-20: bookie-vs-Betfair arbs are close to nonexistent. Matched betting works: a £10 qualifier costs ~62p; a £10 free bet locks ~£6.86 at 5% commission.
 - 2026-12-20: Synthetic 8-week sim with £100: ~£358, mostly matched betting (~60% one-off sign-ups), arbs ~£20; £100 cash is the binding constraint. Assumption-driven.
 - 2026-12-21: Quant study, 14,618 matches (`results/study/report.md`): power/Shin de-vig best; longshot bias real but unprofitable at Betfair; value betting vs Pinnacle had +1.1% CLV but lost money and fails deflated Sharpe. 2026/27 files have no Pinnacle columns.
-- 2026-12-21: Laying sub-10% football longshots, 12 unused seasons, 6,382 bets: longshots win 5.6% vs 6.4-7.4% implied. At Shin-fair odds +1 tick, 2% commission: +9.2% per £1 laid, t 1.86. Not proven (~7,400 bets needed).
+- 2026-12-21: Laying sub-10% football longshots, 12 unused seasons, 6,382 bets: longshots win 5.6% vs 6.4-7.4% implied. At Shin-fair odds +1 tick (no exchange prices in those seasons), 2% commission: +9.2% per £1 of lay stake, t 1.86. Not proven (~7,400 bets needed). See "Phase 2 option 1" below for the test on real Betfair closing prices, which is the one to quote.
 - 2026-12-21: Tennis test T1 (ATP 2012-25): FAILED. Longshots win 5.4% = power-implied 5.4%.
 - 2026-12-21: Bet365 "2 Up" offer worth it only ~1x per season.
-- 2026-12-21: `mb_compare.py`, 10 matched betting strategies, 500 runs, real odds, 35 assumed UK bookies (`results/mb_compare/`): best is lay at Smarkets 2% (+£35/8 wk, +£70/6 mo vs Betfair; wins ~85-90% of paired runs). Odds 6-15 free bets and biggest-first lose with £100. Sign-ups only ~£600 at ~£50/hr; with reloads ~£740/8 wk, ~£1,140/6 mo (reloads assumption-heavy). Results not yet regenerated after the slippage fix in PR 2.
+- 2026-12-21: `mb_compare.py`, 10 matched betting strategies, 500 runs, real odds, 35 assumed UK bookies (`results/mb_compare/`): best is lay at Smarkets 2% (+£35/8 wk, +£70/6 mo vs Betfair; wins ~85-90% of paired runs). Odds 6-15 free bets and biggest-first lose with £100. Sign-ups only ~£600 at ~£50/hr; with reloads ~£740/8 wk, ~£1,140/6 mo (reloads assumption-heavy). Results not yet regenerated after the slippage fix (PR 2 merged 21 Dec).
 
 ## Paper agent (`paperbet/agent.py`)
 - Paper matched betting on real fixtures.csv prices, £100 start, state in `betting-exchanges/agent_state/` (state.json, bets.csv, returns.csv, REPORT.md).
@@ -24,7 +25,7 @@ Raw facts and measured results. Each item: date, fact, source. Interpretation go
 - Offers and account restrictions (gubbing) are assumptions, not data.
 
 ## Code review, 21 Dec 2026 (PR 1 merged)
-- Core formulas OK. Bugs: `agent demo` overwrote live state unless --state-dir; mb_compare slippage drawn per candidate (mostly dodged) and RNG desync in paired runs; `strategies._best_lay` ranked by lay minus commission (picked Betfair over better Smarkets). Fixes 1-3 in PR 2 (open).
+- Core formulas OK. Bugs: `agent demo` overwrote live state unless --state-dir; mb_compare slippage drawn per candidate (mostly dodged) and RNG desync in paired runs; `strategies._best_lay` ranked by lay minus commission (picked Betfair over better Smarkets). Fixes 1-3 in PR 2 (merged into pod/betting 21 Dec 2026).
 - Not fixed: mb_compare frees capital the next day (understates cash lock vs the agent's 1-4 days); mb_compare uses 1xBet prices and qualifier odds 1.5+ while the agent uses 2.0+.
 
 ## Free-bet cash sharing, 21 Dec 2026
@@ -32,8 +33,12 @@ Raw facts and measured results. Each item: date, fact, source. Interpretation go
 - Per-strategy replay of last week (same seeds, £100, runs 8/11/15 Dec on season files + Fri 18 Dec on fixtures.csv 17-21 Dec; free-bet values are locked-in, results not yet published), 21 Dec 2026: current split-cash Smarkets £40.04 (3 free bets); old picker £15.84 (1 free bet, 2 waiting, liability £78.89); Betfair 5% split £38.21 (qualifiers -£0.84 vs -£0.27); free bets 6-15 £15.63 (1 placed, liability £94.10); free bets 2-4 and sign-ups-only identical to current (picker chose odds ~3.3; no reloads drawn). Biggest-first/combined not applicable (all sign-up offers are £20 in the agent).
 
 ## 12-month replay, 21 Dec 2026 (tools/year_replay.py; football-data 2025/26 + 2026/27, all leagues, Tue/Fri runs, £100 each)
-- On pod/betting code + bookmaker-price sanity filter: Smarkets settled +£401.92 (+£7.04 open), Betfair +£377.13 (+£6.08 open). Sign-up free bets +£113 (8 bookmakers in data), reload free bets ~£300 (assumed £5 reloads, 78 of them) = ~73% of profit. 2 of 8 accounts restricted.
-- On PR 2's review fixes (reloads at fixed daily rate, sign-ups capped 4/week, paired draws, smallest-lay fallback): Smarkets +£368.93, Betfair +£342.82 (gap £26/yr); 5 of 8 restricted by Dec 2026.
+- SUPERSEDED by the next line (code before PR 2's fixes, which overstated reloads): Smarkets settled +£401.92 (+£7.04 open), Betfair +£377.13 (+£6.08 open). Sign-up free bets +£113 (8 bookmakers in data), reload free bets ~£300 (assumed £5 reloads, 78 of them) = ~73% of profit. 2 of 8 accounts restricted.
+- CURRENT (PR 2 + PR 5 merged; results/year_replay/ regenerated 21 Dec on the merged code): Smarkets +£368.93 (+£7.50 open), Betfair +£342.82 (+£7.14 open) (gap £26/yr); 5 of 8 restricted by Dec 2026.
 - Monthly (PR 2, Smarkets): Dec £40, Jan £55, Feb £47, Mar £57, Apr £22, May £25, Jun £1, Jul £0 (off-season), Aug £45 (new-season sign-ups), Sep £35, Oct £7, Nov £17, Dec £17.
 - Bug found: football-data had Paddy Power 5.0 on PSG away (Rennes v PSG, 23 Aug 2026) vs lay 1.57; the agent booked it as a +£21.61 "qualifier". Fix: drop bookmaker prices >25% above market average.
 - 2026-12-21, 12-month replay with £100 deposited each month (start £100 + £100 on the 1st of each month, £1,300 in total; PR 2 code + bookmaker-price filter; script in /tmp, not committed). Profit: Smarkets +£388.55 (vs +£368.93 with no top-ups), Betfair +£360.82 (vs +£342.82). Equity at the end: £1,688.55 and £1,660.82. The only extra profit came in Jan 2026 (+£19.62 Smarkets). After that, cash stopped being the limit; offer supply (8 bookmakers, assumed reloads, 5 restricted) is. Source: football-data.co.uk season files 2025/26 + 2026/27.
+
+
+## Phase 2 option 1: lay football outsiders on real exchange prices
+- 2026-12-21, phase 2 option 1 replay (tools/phase2_lay_outsiders.py): lay football outsiders (fair prob <10% at Betfair close, multiplicative de-vig) at close +1 tick, 2% commission, 22 leagues, real BFEC prices 2024/25 to 15 Dec 2026. 1,444 bets, outsiders won 5.68%, avg lay odds 16.3, +1.25% per £1 of liability, t 1.90 (not proven). Positive every season: 2024/25 +0.83% (t 0.85), 2025/26 +1.43%, 2026/27 so far +1.94%. Last 12 months from £100: 551 bets; liability 2% of bank -> £116.78 (max drawdown 5.7%); 5% -> £143.33 (DD 14%); flat £1 stake -> £225.24 (DD 14%, but 49% DD in 2024/25). Bootstrap 1 yr at 2%: 13% chance of a loss, median £114 (uses in-sample mean, optimistic).
