@@ -1,7 +1,7 @@
 {
  "cash": 39.51,
  "next_id": 3,
- "runs": 1,
+ "runs": 2,
  "accounts": {
   "Bet365": {
    "name": "Bet365",
@@ -125,6 +125,7 @@
   }
  ],
  "log": [
-  "2026-12-21T17:16 run 1: settled 0, placed 2, equity \u00a3100.00"
+  "2026-12-21T17:16 run 1: settled 0, placed 2, equity \u00a3100.00",
+  "2026-12-21T19:23 run 2: settled 0, placed 0, equity \u00a3100.00"
  ]
 }
