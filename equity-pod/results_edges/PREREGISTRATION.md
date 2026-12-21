@@ -81,3 +81,28 @@ P4. No stop rules (circuit breaker and hard stop off): the pod's monthly returns
 Test data: forward paper incubation from Jan 2027 (frozen code, logged targets and fills via runlog.py), at least 24 months,
 against the frozen pod on the same months. Pass: better than the frozen pod with Reality Check / SPA p < 0.10 across all
 versions tried. Live-only practice (not a trial): rebalance on a fixed day away from month-end, using closing-auction orders.
+## Round 6: asset classes beyond equities (written 21 Dec 2026, after downloading Yahoo monthly prices, before computing any result)
+Context: the equity pod is shelved (Siddarth, 21 Dec: "for the equity pod dump it if it is not viable - switch to another asset").
+Benchmark: a plain 60/40 in USD total returns: 40% SPY, 20% EFA, 40% IEF, rebalanced monthly. Excess returns over 3-month T-bills (^IRX).
+Data: Yahoo monthly adjusted closes (dividends in). ETFs: SPY EFA EEM IEF TLT GLD DBC FXE UUP VNQ (each joins once it has 36 months of history). BTC-USD.
+
+A1. Trend-following sleeve (proxy for the iMGP DBi Managed Futures UCITS ETF, DBMG/DBMF on LSE, 0.75%/yr).
+    Signal: sign of each asset's trailing 12-month return in excess of T-bills. Size: 10%/yr target vol per asset using
+    trailing 36-month vol, divided by the number of live assets. Sleeve return = T-bill + sum(w * excess return)
+    - 0.75%/yr fee - 0.10% per unit of turnover. Blend = 80% benchmark + 20% sleeve, rebalanced monthly.
+    Discovery Jan 2004 - Dec 2014; held out Jan 2015 - Nov 2026. No parameters are tuned (12m / 36m / 10% fixed from the literature).
+    Pass (held-out): blend Sharpe > benchmark Sharpe AND blend max drawdown smaller than benchmark's AND sleeve excess return > 0.
+    Discovery must not contradict (blend Sharpe >= benchmark).
+A2. Bitcoin trend, 5% sleeve: hold BTC when month-end price > 10-month average, else T-bills. 1% per switch, 0.25%/yr ETN fee.
+    Blend = 95% benchmark + 5% sleeve. Discovery Aug 2015 - Dec 2020; held out Jan 2021 - Nov 2026.
+    Pass: blend Sharpe > benchmark Sharpe in both periods AND held-out blend max drawdown no worse than benchmark's + 1 point.
+    5% buy-and-hold BTC reported for comparison only.
+New trials: 2, running total 29.
+- Round 6 results (21 Dec 2026, script round6.py, Yahoo monthly data to Nov 2026):
+  A1 trend sleeve. Discovery 2004-14: benchmark Sharpe 0.64, max DD -31%; blend 0.75, -22%; sleeve Sharpe 0.59 (2008 +21%).
+     Held out 2015-Nov 2026: benchmark Sharpe 0.584, max DD -21.2%; blend 0.589, -14.9%; sleeve 1.7%/yr, Sharpe -0.06 (excess < 0),
+     correlation -0.22, 2022 +9.6%. FAIL (sleeve excess return negative after 0.75% fee). It cut drawdowns but did not pay.
+  A2 bitcoin trend 5% sleeve. Discovery 2015-20: benchmark 0.89 -> blend 1.30. Held out 2021-Nov 2026: benchmark Sharpe 0.33,
+     max DD -21.2%; blend 0.47, -20.2% (5% buy-and-hold: 0.41, -23.2%). Sleeve Sharpe 0.71, t 1.72. PASS on the written rule,
+     but weak: 71 months, one asset, t < 2, and the gain comes from bitcoin's own return. Paper-track before real money.
+  Trial count: 29.

@@ -1,7 +1,8 @@
 # Open loops (equity pod)
 
 ## Open
-- Find a viable asset class for a small UK investor on any UK/EU platform (in progress, 21 Dec).
+- Paper-track the bitcoin trend 5% sleeve monthly from Jan 2027 (rule in results_edges/PREREGISTRATION.md, A2). Confirm crypto ETN ISA eligibility.
+- Investment-trust catalyst and UK merger-arb sleeves: need per-trust NAV and deal data (AIC, company RNS); not yet testable from here.
 - Broker choice: Interactive Brokers recommended; Siddarth hasn't decided. Borrow cost is the deciding risk for the pod.
 - Vol target cut to ~5% and real borrow: recommended, not decided.
 - Arb-style sleeve (UK cash takeovers, investment-trust discount events): rule set written, not built or paper-tracked yet.
@@ -15,5 +16,6 @@
 - Delisting returns missing (Yahoo survivors only) and SEC first-reported vs restated values not checked.
 
 ## Resolved
+- 2026-12-21: Asset-class search Round 6 run: trend sleeve FAIL, bitcoin trend sleeve PASS (weak). See synthesis.
 - 2026-12-21: Pod not viable -> shelved (Siddarth). Synthesis rewritten with the gap-check findings. Pod-specific loops (broker, vol target, P1-P4 incubation) are moot unless the pod is revived.
 - 2026-12-21: Net share issuance near miss: failed on 2013-2020 data; dropped.

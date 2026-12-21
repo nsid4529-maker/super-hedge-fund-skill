@@ -10,3 +10,13 @@ Why:
 - Risk control was never the problem. Volatility forecasts were well calibrated. The stop rules never fired and have no statistical support, since returns are not positively autocorrelated.
 
 What stays useful: the research tooling (quant.py, diagnostics.py, dataqa.py, runlog.py) and the discipline of pre-registration, held-out data and trial counting. These carry over to the next asset class. Event-driven trades (UK cash takeovers, investment-trust discount events) and low-coupon gilts remain candidates outside a factor pod.
+
+## Replacement asset class (21 Dec 2026, Round 6 of the pre-registered search; trial count 29)
+- Default: a plain global equity + bond UCITS mix in an ISA/SIPP at Trading 212 (no commission, 0.15% FX fee). Everything else must improve it.
+- Trend-following sleeve (proxy for iMGP DBi Managed Futures UCITS ETF, DBMG on LSE, 0.75%/yr): FAILED. 2015-Nov 2026 it cut the 60/40's
+  max drawdown from -21% to -15% at 20% weight, but earned less than T-bills after the fee (Sharpe -0.06), so the blend's Sharpe barely moved
+  (0.584 -> 0.589). It is crash insurance (2008 +21%, 2022 +10%), not an edge. Optional, not recommended as a return source.
+- Bitcoin trend, 5% sleeve (hold BTC when above its 10-month average, else cash; via an LSE-listed crypto ETN): PASSED the written rule in
+  both periods (held-out blend Sharpe 0.33 -> 0.47, max DD -21.2% -> -20.2%), but evidence is weak (71 held-out months, t 1.7, one asset).
+  Next step: paper-track monthly from Jan 2027 before any real money; confirm ETN ISA eligibility.
+- Not pursued: carry and volatility selling (crash-prone, no UCITS access); merger arb and investment-trust catalysts need NAV/deal data not reachable yet.
