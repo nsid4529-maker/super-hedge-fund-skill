@@ -1,0 +1,21 @@
+# Decisions (betting pod)
+
+Exact decisions by Siddarth, with dates.
+
+- 2026-12 (start): "create a branch to focus on betting exchanges". Conclusion accepted: side hustle, not a fund pod; matched betting is the only sure edge.
+- 2026-12: Approved building the simulator; simulations with a £100 bankroll.
+- 2026-12-20: Asked the agent to "independently run and manage this strategy" -> `paperbet.agent`, paper only, £100 start.
+- 2026-12-21: Approved switching paper-agent lays to Smarkets 2% (merged via PR 1). Bets placed before keep 5%.
+- 2026-12-21: All leagues in fixtures.csv, not just UK.
+- 2026-12-21 2:52 PM: "Manage this strategy completely by yourself - track returns etc", "start with today". Returns ledger added.
+- 2026-12-21: "create two branches for each pod - make sure each has its own brain" -> this branch (`pod/betting`) with `brain/`.
+- 2026-12-21: Memory rules (apply to this brain): read memory before acting; keep facts, decisions, open loops and synthesis separate and indexed; save exact decisions, constraints and sources; never store secrets; update at the end of each task; flag conflicts and ask before overwriting.
+- 2026-12-21: Chose "Move both to pod/betting" (scheduled agent and PR 2 move to this branch).
+- 2026-12-21: "run daily": paper agent schedule changed from Tue + Fri to every day at 7:23 PM UK.
+- 2026-12-21: "yes" to "Placing free bets at slightly lower odds would let more of them run at once, for a little less profit each. Should I change the live agent to do that?" -> free-bet picker shares free cash across waiting free bets (odds range 2.0-10.0).
+- 2026-12-21 5:16 PM: "MERGE and commit both models" (on: Smarkets lays + cash split +£40.04; Betfair lays + cash split +£38.21) -> PR 3 merged; Betfair 5% runs as a parallel paper agent (`--profile betfair`, state in `agent_state_betfair/`), Smarkets stays the main agent.
+
+## Constraints
+- Paper only. Real betting is never done (not allowed).
+- Never overwrite `agent_state/` with a demo or test run.
+- New edge tests must be pre-registered and added to the trial count.

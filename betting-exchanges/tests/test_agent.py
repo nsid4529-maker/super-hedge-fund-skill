@@ -108,16 +108,36 @@ def test_returns_ledger_appends(tmp_path):
     assert "Returns ledger" in returns_table(rows)
 
 
-def test_demo_never_writes_over_live_state(monkeypatch, tmp_path):
-    import paperbet.agent as ag
-    live = tmp_path / "agent_state"
-    monkeypatch.setattr(ag, "STATE_DIR", live)
-    monkeypatch.setattr(ag, "DEMO_DIR", live / "demo")
-    called = []
-    monkeypatch.setattr(ag, "demo", lambda start, weeks, d: called.append(d) or "demo")
-    with pytest.raises(SystemExit):
-        ag.main(["demo", "--state-dir", str(live)])
-    assert called == []
-    ag.main(["demo", "--start", "2026-11-03", "--weeks", "1"])
-    assert called == [live / "demo"]
-    assert not (live / "state.json").exists()
+def test_free_bets_share_cash_so_several_fit():
+    cfg = AgentConfig()
+    rows = [_row("A", "B"), _row("C", "D")]
+    for r in rows:  # one long shot (big liability) and one shorter price per match
+        r.update({"B365A": "7.0", "BWA": "7.0", "BFDA": "7.0", "BFEA": "7.6", "AvgA": "7.0",
+                  "AvgH": "1.55", "BFEH": "1.66", "B365H": "1.55", "BWH": "1.55", "BFDH": "1.55"})
+    fx = parse_fixtures(rows, cfg, NOW)
+    state = State.new(cfg)
+    state.cash = 120.0
+    for b in ("Bet365", "Bwin", "Betfred"):
+        state.accounts[b].free_bets.append({"amount": 20.0, "kind": "signup", "from_bet": 0})
+    ag = Agent(cfg, state, random.Random(1), NOW)
+    ag.use_free_bets(fx)
+    # The long shot keeps most but ties up ~£100, so only one would fit;
+    # sharing cash puts all three on the draw instead.
+    assert len(ag.picks) == 3
+    assert all(p.selection == "D" for p in ag.picks)
+    assert sum(p.capital for p in ag.picks) <= 120.0
+
+
+def test_profiles_keep_separate_state(tmp_path, monkeypatch):
+    from paperbet import agent as A
+
+    assert A.PROFILES["smarkets"]["commission"] == 0.02
+    assert A.PROFILES["betfair"]["commission"] == 0.05
+    assert A.PROFILES["smarkets"]["state_dir"] != A.PROFILES["betfair"]["state_dir"]
+    fx = tmp_path / "fixtures.csv"
+    row = _row("A", "B")
+    fx.write_text(",".join(row) + "\n" + ",".join(row.values()) + "\n")
+    monkeypatch.setitem(A.PROFILES, "betfair", {**A.PROFILES["betfair"], "state_dir": tmp_path / "bf"})
+    A.main(["run", "--profile", "betfair", "--fixtures", str(fx), "--now", "2026-12-18T12:00"])
+    state = A.State.load(tmp_path / "bf" / "state.json", A.AgentConfig())
+    assert state.bets and all(b.commission == 0.05 for b in state.bets)

@@ -1,0 +1,3 @@
+bet_id,created,kind,bookmaker,div,match_date,kickoff,home,away,selection,back_odds,back_stake,free_bet,lay_odds,lay_stake,commission,expected,capital,status,result,pnl,settled
+1,2026-12-21T17:16,signup_qualifier,Bet365,E0,2026-12-21,2026-12-21 20:00,Chelsea,Aston Villa,H,2.0,10.0,False,2.08,9.85,0.05,-0.64,20.64,open,,0.0,
+2,2026-12-21T17:16,signup_qualifier,Bwin,E0,2026-12-21,2026-12-21 20:00,Chelsea,Aston Villa,D,3.9,10.0,False,4.1,9.63,0.05,-0.85,39.85,open,,0.0,

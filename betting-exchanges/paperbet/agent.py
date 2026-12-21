@@ -44,7 +44,12 @@ ALL_DIVS = UK_DIVS + ("B1", "D1", "D2", "F1", "F2", "G1", "I1", "I2", "N1", "P1"
 OUTCOMES = ("H", "D", "A")
 UK_TZ = ZoneInfo("Europe/London")
 STATE_DIR = Path(__file__).resolve().parent.parent / "agent_state"
-DEMO_DIR = STATE_DIR / "demo"
+# Parallel paper agents (Siddarth, 21 Dec 2026: "commit both models").
+PROFILES = {
+    "smarkets": {"state_dir": STATE_DIR, "commission": 0.02, "exchange": "Smarkets"},
+    "betfair": {"state_dir": STATE_DIR.parent / "agent_state_betfair", "commission": 0.05,
+                "exchange": "Betfair"},
+}
 
 
 @dataclass
@@ -62,7 +67,11 @@ class AgentConfig:
     hazard_per_signup: float = 0.01
     hazard_per_reload: float = 0.04
     qualifying_odds: tuple[float, float] = (2.0, 5.0)
-    free_bet_odds: tuple[float, float] = (3.0, 10.0)
+    free_bet_odds: tuple[float, float] = (2.0, 10.0)
+    # Cash-aware free bets (Siddarth, 21 Dec): split free cash across all waiting
+    # free bets and pick the best-keeping selection whose lay liability fits its
+    # share, so several run at once instead of one big high-odds lay.
+    share_cash_across_free_bets: bool = True
     min_hours_ahead: float = 2.0         # don't pick matches about to start
     leagues: tuple[str, ...] = ALL_DIVS  # set to UK_DIVS for UK football only
 
@@ -265,7 +274,7 @@ class Agent:
                 acc.free_bets.append({"amount": amount, "kind": b.kind.split("_")[0],
                                       "from_bet": b.bet_id})
 
-    def _best(self, bookie: str, fixtures: list[Fixture], odds_range, score):
+    def _best(self, bookie: str, fixtures: list[Fixture], odds_range, score, fits=None):
         lo, hi = odds_range
         best = None
         for fx in fixtures:
@@ -277,6 +286,8 @@ class Agent:
                 if not lo <= b <= hi:
                     continue
                 lay = move_ticks(fx.exchange[o], self.cfg.lay_ticks)
+                if fits is not None and not fits(b, lay):
+                    continue
                 s = score(b, lay)
                 if best is None or s > best[0]:
                     best = (s, fx, o, b, lay)
@@ -299,17 +310,24 @@ class Agent:
         return bet
 
     def use_free_bets(self, fixtures: list[Fixture]) -> None:
-        c = self.cfg.commission
-        for acc in self.state.accounts.values():
-            for fb in list(acc.free_bets):
-                pick = self._best(acc.name, fixtures, self.cfg.free_bet_odds,
-                                  lambda b, l: free_bet_snr(1, b, l, c).locked_profit)
-                if pick is None:
-                    continue
-                _, fx, sel, back, lay = pick
-                h = free_bet_snr(fb["amount"], back, lay, c)
-                if self._book(f"{fb['kind']}_free_bet", acc.name, fx, sel, back, lay, h, True):
-                    acc.free_bets.remove(fb)
+        c, cfg = self.cfg.commission, self.cfg
+        waiting = [(acc, fb) for acc in self.state.accounts.values() for fb in acc.free_bets]
+        keep = lambda b, l: free_bet_snr(1, b, l, c).locked_profit
+        for i, (acc, fb) in enumerate(waiting):
+            pick = None
+            if cfg.share_cash_across_free_bets:
+                share = self.state.cash / (len(waiting) - i)
+                pick = self._best(acc.name, fixtures, cfg.free_bet_odds, keep,
+                                  fits=lambda b, l: free_bet_snr(fb["amount"], b, l, c).liability <= share)
+            if pick is None:  # nothing fits the share: best that fits all free cash
+                pick = self._best(acc.name, fixtures, cfg.free_bet_odds, keep,
+                                  fits=lambda b, l: free_bet_snr(fb["amount"], b, l, c).liability <= self.state.cash)
+            if pick is None:
+                continue
+            _, fx, sel, back, lay = pick
+            h = free_bet_snr(fb["amount"], back, lay, c)
+            if self._book(f"{fb['kind']}_free_bet", acc.name, fx, sel, back, lay, h, True):
+                acc.free_bets.remove(fb)
 
     def take_offers(self, fixtures: list[Fixture]) -> None:
         c, cfg = self.cfg.commission, self.cfg
@@ -393,7 +411,8 @@ def report(state: State, cfg: AgentConfig, agent: Agent | None = None) -> str:
         lines.append("")
     if agent and agent.picks:
         lines += ["## New paper bets this run", "",
-                  "| Bet | Match (UK kick-off) | Back | Lay (Smarkets, at Betfair price) | Locked in |",
+                  f"| Bet | Match (UK kick-off) | Back | Lay ({'Betfair' if cfg.commission >= 0.05 else 'Smarkets'} "
+                  f"{cfg.commission:.0%}, at Betfair price) | Locked in |",
                   "|---|---|---|---|---|"]
         for b in agent.picks:
             fb = " free bet" if b.free_bet else ""
@@ -503,27 +522,26 @@ def main(argv=None) -> None:
     p.add_argument("command", choices=["run", "report", "demo"])
     p.add_argument("--start", help="demo: first day, e.g. 2026-11-03")
     p.add_argument("--weeks", type=int, default=6, help="demo: how many weeks to replay")
-    p.add_argument("--state-dir", type=Path,
-                   help=f"default {STATE_DIR} (demo: {DEMO_DIR}; demo refuses the live folder)")
+    p.add_argument("--profile", choices=sorted(PROFILES), default="smarkets",
+                   help="which paper agent: smarkets (main, 2%%) or betfair (parallel, 5%%)")
+    p.add_argument("--state-dir", type=Path, default=None, help="override the profile's state folder")
     p.add_argument("--fixtures", type=Path, help="local fixtures.csv instead of downloading")
     p.add_argument("--now", help="pretend the time is this ISO datetime (testing)")
     a = p.parse_args(argv)
-    cfg = AgentConfig()
+    prof = PROFILES[a.profile]
+    if a.state_dir is None:  # never let a demo touch a live agent's state
+        a.state_dir = (STATE_DIR.parent / f"demo_state_{a.profile}" if a.command == "demo"
+                       else prof["state_dir"])
+    cfg = AgentConfig(commission=prof["commission"])
+    path = a.state_dir / "state.json"
+    state = State.load(path, cfg)
     if a.command == "demo":
-        # The demo starts a fresh £100 replay and saves it: never over the live agent.
-        a.state_dir = a.state_dir or DEMO_DIR
-        if a.state_dir.resolve() == STATE_DIR.resolve():
-            p.error(f"demo would overwrite the live agent's state in {STATE_DIR}; "
-                    "pick another --state-dir")
         start = date.fromisoformat(a.start) if a.start else date.today() - timedelta(weeks=a.weeks)
         text = demo(start, a.weeks, a.state_dir)
         (a.state_dir).mkdir(parents=True, exist_ok=True)
         (a.state_dir / "DEMO.md").write_text(text + "\n")
         print(text)
         return
-    a.state_dir = a.state_dir or STATE_DIR
-    path = a.state_dir / "state.json"
-    state = State.load(path, cfg)
     if a.command == "report":
         print(report(state, cfg))
         return
