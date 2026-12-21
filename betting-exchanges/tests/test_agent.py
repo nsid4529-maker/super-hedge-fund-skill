@@ -1,5 +1,5 @@
 import random
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 import pytest
 
@@ -32,7 +32,7 @@ def test_paper_bet_settles_to_locked_profit_both_ways():
 
 
 def test_full_cycle_qualifier_then_free_bet():
-    cfg = AgentConfig(reload_prob_per_run=0.0)
+    cfg = AgentConfig(reload_prob_per_day=0.0)
     state = State.new(cfg)
     fx = parse_fixtures([_row("A", "B")], cfg, NOW)
     Agent(cfg, state, random.Random(1), NOW).run(fx, {})
@@ -144,7 +144,7 @@ def test_profiles_keep_separate_state(tmp_path, monkeypatch):
 
 
 def test_after_phase_end_only_free_bets_no_new_offers():
-    cfg = AgentConfig(reload_prob_per_run=0.0, phase_end="2026-12-20")
+    cfg = AgentConfig(reload_prob_per_day=0.0, phase_end="2026-12-20")
     state = State.new(cfg)
     Agent(cfg, state, random.Random(1), NOW).run(parse_fixtures([_row("A", "B")], cfg, NOW), {})
     assert len(state.bets) == 2  # before the end: sign-ups taken
@@ -154,3 +154,86 @@ def test_after_phase_end_only_free_bets_no_new_offers():
     Agent(cfg, state, random.Random(2), later).run(fx2, results)
     new = state.bets[2:]
     assert new and all(b.free_bet for b in new)  # earned free bets used, no new qualifiers
+
+
+def test_drops_bookmaker_price_far_above_market():
+    # Real case: Paddy Power 5.0 on PSG away when the market average was ~1.6
+    r = _row("A", "B")
+    r["PPA"] = "9.0"
+    fx = parse_fixtures([r], AgentConfig(), NOW)
+    assert "Paddy Power" not in fx[0].back and "Bet365" in fx[0].back
+
+
+def _signed_up_state(cfg, log=()):
+    state = State.new(cfg)
+    for a in state.accounts.values():
+        a.signup_done = True
+    state.log = list(log)
+    return state
+
+
+def test_reload_rate_is_per_day_not_per_run():
+    cfg = AgentConfig()
+    fx = parse_fixtures([_row("A", "B")], cfg, NOW)
+    # Twice a week (3.5 days apart) keeps the old 0.3 per run.
+    assert 1 - (1 - cfg.reload_prob_per_day) ** 3.5 == pytest.approx(0.3, abs=0.005)
+    # Daily runs: over many days, about 0.097 reloads per account per day, not 0.3.
+    offers, days = 0, 200
+    for d in range(days):
+        now = datetime(2027, 1, 1, 19, 0, tzinfo=timezone.utc) + timedelta(days=d)
+        prev = (now - timedelta(days=1)).isoformat()[:16]
+        state = _signed_up_state(cfg, [f"{prev} run 1: x"])
+        state.cash = 10_000
+        ag = Agent(cfg, state, None, now)
+        ag.take_offers(fx)
+        offers += sum(b.kind == "reload_qualifier" for b in state.bets)
+    rate = offers / (days * 6)          # 6 bookmakers price the test match
+    assert 0.07 < rate < 0.13
+
+
+def test_signups_capped_per_week_whatever_the_schedule():
+    cfg = AgentConfig(reload_prob_per_day=0.0)
+    state = State.new(cfg)
+    fx = parse_fixtures([_row("A", "B", "25/12/2026")], cfg, NOW)
+    for d in range(4):                 # four daily runs
+        Agent(cfg, state, None, NOW + timedelta(days=d)).run(fx, {})
+    assert sum(b.kind == "signup_qualifier" for b in state.bets) == cfg.signups_per_week
+
+
+def test_both_agents_get_the_same_offers_and_restrictions():
+    fx = parse_fixtures([_row("A", "B")], AgentConfig(), NOW)
+    picks = []
+    for c, seed in ((0.02, 1), (0.05, 99)):
+        cfg = AgentConfig(commission=c, hazard_per_reload=0.5)
+        state = _signed_up_state(cfg, ["2026-12-15T19:23 run 3: x"])
+        Agent(cfg, state, random.Random(seed), NOW).take_offers(fx)
+        picks.append(([b.bookmaker for b in state.bets],
+                      sorted(a.name for a in state.accounts.values() if a.restricted)))
+    assert picks[0] == picks[1] and picks[0][0]
+
+
+def test_free_bet_fallback_takes_the_smallest_lay_and_skips_unplaceable():
+    cfg = AgentConfig()
+    fx = parse_fixtures([_row("A", "B")], cfg, NOW)
+    state = State.new(cfg)
+    state.cash = 30.0
+    state.accounts["Bet365"].free_bets.append({"amount": 20.0, "kind": "signup", "from_bet": 0})
+    state.accounts["Bwin"].free_bets.append({"amount": 20.0, "kind": "signup", "from_bet": 0})
+    # Ladbrokes prices nothing here, so its free bet must not take a share.
+    state.accounts["Ladbrokes"].free_bets.append({"amount": 20.0, "kind": "signup", "from_bet": 0})
+    ag = Agent(cfg, state, None, NOW)
+    ag.use_free_bets(fx)
+    # Liabilities: home ~£17.6, away ~£27.9, draw ~£33. £15 shares fit nothing, so the
+    # fallback takes the smallest lay (home), not the best keeper that fits £30 (away).
+    assert [p.selection for p in ag.picks] == ["H"]
+    # With three shares of £10 nothing would have been placed at all.
+    assert state.accounts["Ladbrokes"].free_bets
+
+
+def test_demo_refuses_live_folders(tmp_path, monkeypatch):
+    from paperbet import agent as A
+    monkeypatch.setitem(A.PROFILES, "betfair", {**A.PROFILES["betfair"], "state_dir": tmp_path / "bf"})
+    monkeypatch.setattr(A, "demo", lambda *a, **k: pytest.fail("demo ran"))
+    for d in (tmp_path / "bf", A.PROFILES["smarkets"]["state_dir"]):
+        with pytest.raises(SystemExit):
+            A.main(["demo", "--state-dir", str(d)])
