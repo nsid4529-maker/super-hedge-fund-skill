@@ -2,16 +2,19 @@
 
     python -m paperbet.mb_compare data/*_2425.csv data/*_2526.csv data/*_2627.csv --runs 500
 
-Prices are real: bookmaker closing prices (Bet365, Bet&Win, William Hill,
-1xBet, Betfair Sportsbook) from football-data.co.uk, and Betfair Exchange
-closing back prices, with the lay taken one tick above. What is assumed (and
+Prices are real: closing prices of the UK bookmakers football-data.co.uk
+carries (Bet365, Bwin, William Hill, Betfair Sportsbook, Betfred, BetVictor,
+Paddy Power, Sky Bet, Ladbrokes, Coral; whichever a season has), and Betfair
+Exchange closing back prices, with the lay taken one tick above. What is assumed (and
 varied across runs): which UK bookmakers offer what, how often reloads come,
 how quickly accounts get restricted ("gubbed"), and slippage. Each run starts
 on a random date, with a £100 bank by default.
 
 Every bet is matched (back at the bookmaker, lay at the exchange), so profit
-is locked when placed. The bank limits how much can be tied up at once: a
-bet's stake and lay liability are out until the match is played.
+is locked when placed. The bank limits how much can be tied up at once: like
+the paper agent, each day it books matches 1 to `book_ahead_days` days ahead,
+and a bet's stake and lay liability are out from booking until the day after
+the match. A free bet can only be used once its qualifying match has settled.
 """
 
 from __future__ import annotations
@@ -25,10 +28,12 @@ from dataclasses import asdict, dataclass, field, replace
 from datetime import timedelta
 from pathlib import Path
 
+from .feeds.footballdata import UK_BOOKMAKERS
 from .odds import free_bet_snr, hedge, move_ticks
 from .study import load, prices
 
-BOOK_COLUMNS = ("B365C", "BWC", "WHC", "1XBC", "BFC")
+# UK bookmakers' closing prices. 1xBet and Pinnacle are left out: neither takes UK customers.
+BOOK_COLUMNS = tuple(f"{code}C" for code in UK_BOOKMAKERS)
 EXCHANGES = {"betfair": 0.05, "smarkets": 0.02}
 # Typical UK sign-up offers (assumption): free bet size -> share of bookmakers.
 SIGNUP_SIZES = ((10, .20), (20, .35), (30, .30), (40, .10), (50, .05))
@@ -42,7 +47,7 @@ class Strategy:
     order: str = "random"                # "random" or "biggest" first
     reloads: bool = True
     free_bet_odds: tuple[float, float] = (3.0, 10.0)
-    qualifier_odds: tuple[float, float] = (1.5, 5.0)
+    qualifier_odds: tuple[float, float] = (2.0, 5.0)    # as the paper agent (sign-up offers usually need 2.0+)
     mug_bets: bool = False               # weekly small normal bet to look like a punter
     note: str = ""
 
@@ -62,6 +67,7 @@ class World:
     slip_prob: float = 0.1
     minutes_per_bet: float = 10.0        # finding, placing and checking one matched pair
     free_bet_expiry_days: int = 7
+    book_ahead_days: int = 4             # the agent books matches 1-4 days ahead from fixtures.csv
 
 
 @dataclass
@@ -116,7 +122,7 @@ class Sim:
             rng.shuffle(self.accounts)
         else:
             self.accounts.sort(key=lambda a: -a.signup_free_bet)
-        self.free_bets = []              # (amount, account, kind, expiry day index)
+        self.free_bets = []              # (amount, account, kind, usable from day, expiry day)
         self.reload_prob = rng.uniform(*w.reload_prob_per_week) / 7
         self.hazard_reload = rng.uniform(*w.hazard_reload)
         if s.mug_bets:
@@ -138,8 +144,10 @@ class Sim:
         return move_ticks(lay, 1) if self.rng.random() < self.w.slip_prob else lay
 
     def _pick(self, events, column, odds_range, score):
+        """Best selection among events [(exchange, books, release day)]. Returns
+        (score, back, lay after slippage, commission, release day) or None."""
         best = None
-        for ex, books in events:
+        for ex, books, release in events:
             # football-data does not carry every bookmaker every season: fall back to another soft book's price
             col = column if column in books else next(iter(books))
             for i in range(3):
@@ -149,19 +157,20 @@ class Sim:
                 lay, comm = self._lay(ex[i])
                 v = score(back, lay, comm)
                 if best is None or v > best[0]:
-                    best = (v, back, lay, comm)
+                    best = (v, back, lay, comm, release)
         if best is None:
             return None
-        v, back, lay, comm = best
-        return v, back, self._slip(lay), comm
+        v, back, lay, comm, release = best
+        return v, back, self._slip(lay), comm, release
 
-    def _tie(self, d, amount):
+    def _tie(self, release, amount):
+        """Tie up amount until day index `release` (the day after the match)."""
         if amount > self.cash:
             self.r.skipped_for_cash += 1
             return False
         self.cash -= amount
         self.min_cash = min(self.min_cash, self.cash)
-        self.locked.append((d + 1, amount))
+        self.locked.append((release, amount))
         return True
 
     def _release(self, d):
@@ -174,32 +183,36 @@ class Sim:
         self.locked = keep
 
     def _qualifier(self, d, events, acc, stake, kind):
+        """Book a qualifier. Returns the day its free bet becomes usable, or None."""
         pick = self._pick(events, acc.column, self.s.qualifier_odds,
                           lambda b, l, c: hedge(1, b, l, c).locked_profit)
         if not pick:
-            return False
-        _, back, lay, comm = pick
+            return None
+        _, back, lay, comm, release = pick
         h = hedge(stake, back, lay, comm)
-        if not self._tie(d, h.capital_needed):
-            return False
-        self.locked[-1] = (d + 1, h.capital_needed + h.locked_profit)
+        if not self._tie(release, h.capital_needed):
+            return None
+        self.locked[-1] = (release, h.capital_needed + h.locked_profit)
         self.r.qualifying_loss += h.locked_profit
         self.r.bets += 1
-        return True
+        return release
 
     def _use_free_bets(self, d, events):
         left = []
-        for amount, acc, kind, expiry in self.free_bets:
+        for amount, acc, kind, usable, expiry in self.free_bets:
             if acc.restricted and kind == "reload":
+                continue
+            if d < usable:                # qualifying match not settled yet
+                left.append((amount, acc, kind, usable, expiry))
                 continue
             pick = self._pick(events, acc.column, self.s.free_bet_odds,
                               lambda b, l, c: free_bet_snr(1, b, l, c).locked_profit)
             done = False
             if pick:
-                _, back, lay, comm = pick
+                _, back, lay, comm, release = pick
                 h = free_bet_snr(amount, back, lay, comm)
-                if self._tie(d, h.capital_needed):
-                    self.locked[-1] = (d + 1, h.capital_needed + h.locked_profit)
+                if self._tie(release, h.capital_needed):
+                    self.locked[-1] = (release, h.capital_needed + h.locked_profit)
                     if kind == "signup":
                         self.r.free_bet_profit += h.locked_profit
                     else:
@@ -210,31 +223,40 @@ class Sim:
                 if d >= expiry:
                     self.r.expired_free_bets += 1
                 else:
-                    left.append((amount, acc, kind, expiry))
+                    left.append((amount, acc, kind, usable, expiry))
         self.free_bets = left
 
+    def _events(self, d):
+        """Matches the agent could book on day d: those 1 to book_ahead_days days ahead,
+        each with the day its bets settle and their cash comes back."""
+        out = []
+        for k in range(1, self.w.book_ahead_days + 1):
+            for ex, books in self.days.get(self.start + timedelta(days=d + k), ()):
+                out.append((ex, books, d + k + 1))
+        return out
+
     def run(self) -> Result:
-        end = self.start + timedelta(days=self.horizon)
-        dates = [x for x in self.days if self.start <= x < end]
         week = 0
-        for date in dates:
-            d = (date - self.start).days
+        expiry = self.w.free_bet_expiry_days
+        for d in range(self.horizon):     # one booking run per calendar day
             self._release(d)
-            events = self.days[date]
+            events = self._events(d)
             self._use_free_bets(d, events)
             todo = [a for a in self.accounts if not a.signed_up][: self.s.signups_per_day]
             for a in todo:
-                if self._qualifier(d, events, a, a.signup_stake, "signup"):
+                usable = self._qualifier(d, events, a, a.signup_stake, "signup")
+                if usable is not None:
                     a.signed_up = True
                     self.r.signups += 1
-                    self.free_bets.append((a.signup_free_bet, a, "signup", d + self.w.free_bet_expiry_days))
+                    self.free_bets.append((a.signup_free_bet, a, "signup", usable, usable + expiry))
                     if self.rng.random() < self.w.hazard_signup:
                         a.restricted = True
             if self.s.reloads:
                 for a in self.accounts:
                     if a.signed_up and not a.restricted and self.rng.random() < self.reload_prob:
-                        if self._qualifier(d, events, a, self.w.reload_stake, "reload"):
-                            self.free_bets.append((self.w.reload_free_bet, a, "reload", d + self.w.free_bet_expiry_days))
+                        usable = self._qualifier(d, events, a, self.w.reload_stake, "reload")
+                        if usable is not None:
+                            self.free_bets.append((self.w.reload_free_bet, a, "reload", usable, usable + expiry))
                             if self.rng.random() < self.hazard_reload:
                                 a.restricted = True
             if self.s.mug_bets and d >= 7 * week:
@@ -254,7 +276,7 @@ class Sim:
 
 
 STRATEGIES = [
-    Strategy("baseline", note="What the paper agent does now: Betfair, 2 sign-ups a day, reloads, free bets at odds 3-10"),
+    Strategy("baseline", note="The paper agent's original set-up: Betfair, 2 sign-ups a day, reloads, free bets at odds 3-10"),
     Strategy("smarkets", exchange="smarkets", note="Same, but lay at Smarkets (2% commission)"),
     Strategy("biggest_first", order="biggest", note="Same as baseline, biggest sign-up offers first"),
     Strategy("high_odds_free_bets", free_bet_odds=(6.0, 15.0), note="Free bets at odds 6-15: keep more of each, but tie up more cash"),
