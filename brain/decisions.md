@@ -15,6 +15,10 @@ Exact decisions by Siddarth, with dates.
 - 2026-12-21: "yes" to "Placing free bets at slightly lower odds would let more of them run at once, for a little less profit each. Should I change the live agent to do that?" -> free-bet picker shares free cash across waiting free bets (odds range 2.0-10.0).
 - 2026-12-21 5:16 PM: "MERGE and commit both models" (on: Smarkets lays + cash split +£40.04; Betfair lays + cash split +£38.21) -> PR 3 merged; Betfair 5% runs as a parallel paper agent (`--profile betfair`, state in `agent_state_betfair/`), Smarkets stays the main agent.
 
+- 2026-12-21 5:39 PM: "this is not a sustainable strategy - this is a one month strategy so keep it like that. then it needs to change". Matched betting phase ends 2027-01-21 (`phase_end`); after that only earned free bets are used and open bets settled. Phase 2 not yet chosen.
+
+- 2026-12-21 5:45 PM: "yes replacing all outdated findings with new information. merge the PRs." -> PRs 2, 5, 6 merged; superseded brain facts marked.
+
 ## Constraints
 - Paper only. Real betting is never done (not allowed).
 - Never overwrite `agent_state/` with a demo or test run.

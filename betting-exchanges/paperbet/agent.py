@@ -58,6 +58,8 @@ class AgentConfig:
     commission: float = 0.02             # Smarkets (lays priced off Betfair Exchange, assumed to match); was Betfair 5% until 21 Dec 2026
     lay_ticks: int = 1                   # assumed lay = back + 1 tick
     max_exchange_gap: float = 0.05       # skip stale-looking exchange prices
+    max_bookie_over_avg: float = 0.25    # drop a bookmaker price >25% above the market
+                                         # average: a data error or a palp that would be voided
     signup_qualifying_stake: float = 10.0
     signup_free_bet: float = 20.0
     signups_per_run: int = 2
@@ -77,6 +79,10 @@ class AgentConfig:
     share_cash_across_free_bets: bool = True
     min_hours_ahead: float = 2.0         # don't pick matches about to start
     leagues: tuple[str, ...] = ALL_DIVS  # set to UK_DIVS for UK football only
+    # Siddarth, 21 Dec 2026: "this is a one month strategy so keep it like that.
+    # then it needs to change". After this date the agent takes no new offers;
+    # it only uses free bets already earned and settles what is open.
+    phase_end: str | None = "2027-01-21"
 
 
 @dataclass
@@ -248,7 +254,9 @@ def parse_fixtures(rows: list[dict], cfg: AgentConfig, now: datetime) -> list[Fi
         back = {}
         for code, name in UK_BOOKMAKERS.items():
             prices = {o: _f(r, f"{code}{o}") for o in OUTCOMES}
-            if all(prices.values()):
+            if all(prices.values()) and all(
+                    prices[o] <= avg[i] * (1 + cfg.max_bookie_over_avg)
+                    for i, o in enumerate(OUTCOMES)):
                 back[name] = prices
         out.append(Fixture(div, d.isoformat(), ko.strftime("%Y-%m-%d %H:%M"),
                            r["HomeTeam"].strip(), r["AwayTeam"].strip(), back,
@@ -395,10 +403,16 @@ class Agent:
                     acc.restricted = True
                     self.notes.append(f"Assumed restriction: {acc.name} now gubbed (no more reloads)")
 
+    @property
+    def phase_over(self) -> bool:
+        end = self.cfg.phase_end
+        return end is not None and self.now.date() > date.fromisoformat(end)
+
     def run(self, fixtures: list[Fixture], results: dict[tuple, str]) -> None:
         self.settle(results)
         self.use_free_bets(fixtures)
-        self.take_offers(fixtures)
+        if not self.phase_over:
+            self.take_offers(fixtures)
         self.state.runs += 1
         self.state.log.append(
             f"{self.now.isoformat()[:16]} run {self.state.runs}: settled "
@@ -430,6 +444,8 @@ def report(state: State, cfg: AgentConfig, agent: Agent | None = None) -> str:
         f"- Sign-ups done: {sum(a.signup_done for a in state.accounts.values())} of "
         f"{len(state.accounts)}; accounts assumed restricted: "
         f"{sum(a.restricted for a in state.accounts.values())}",
+        f"- Phase: one-month matched-betting phase ends {cfg.phase_end}; after that no new "
+        f"offers, only earned free bets and settling" if cfg.phase_end else "- Phase: no end date",
         f"- Free bets waiting for a match: "
         f"{sum(len(a.free_bets) for a in state.accounts.values())}",
         "",

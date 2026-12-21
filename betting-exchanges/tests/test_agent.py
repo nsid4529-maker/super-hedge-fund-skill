@@ -143,6 +143,27 @@ def test_profiles_keep_separate_state(tmp_path, monkeypatch):
     assert state.bets and all(b.commission == 0.05 for b in state.bets)
 
 
+def test_after_phase_end_only_free_bets_no_new_offers():
+    cfg = AgentConfig(reload_prob_per_day=0.0, phase_end="2026-12-20")
+    state = State.new(cfg)
+    Agent(cfg, state, random.Random(1), NOW).run(parse_fixtures([_row("A", "B")], cfg, NOW), {})
+    assert len(state.bets) == 2  # before the end: sign-ups taken
+    results = {(b.div, b.match_date, b.home, b.away): "H" for b in state.bets}
+    later = datetime(2026, 12, 22, 12, 0, tzinfo=timezone.utc)
+    fx2 = parse_fixtures([_row("C", "D", "26/12/2026"), _row("E", "F", "26/12/2026")], cfg, later)
+    Agent(cfg, state, random.Random(2), later).run(fx2, results)
+    new = state.bets[2:]
+    assert new and all(b.free_bet for b in new)  # earned free bets used, no new qualifiers
+
+
+def test_drops_bookmaker_price_far_above_market():
+    # Real case: Paddy Power 5.0 on PSG away when the market average was ~1.6
+    r = _row("A", "B")
+    r["PPA"] = "9.0"
+    fx = parse_fixtures([r], AgentConfig(), NOW)
+    assert "Paddy Power" not in fx[0].back and "Bet365" in fx[0].back
+
+
 def _signed_up_state(cfg, log=()):
     state = State.new(cfg)
     for a in state.accounts.values():
