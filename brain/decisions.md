@@ -1,0 +1,17 @@
+# Decisions (betting pod)
+
+Exact decisions by Siddarth, with dates.
+
+- 2026-12 (start): "create a branch to focus on betting exchanges". Conclusion accepted: side hustle, not a fund pod; matched betting is the only sure edge.
+- 2026-12: Approved building the simulator; simulations with a £100 bankroll.
+- 2026-12-20: Asked the agent to "independently run and manage this strategy" -> `paperbet.agent`, paper only, £100 start.
+- 2026-12-21: Approved switching paper-agent lays to Smarkets 2% (merged via PR 1). Bets placed before keep 5%.
+- 2026-12-21: All leagues in fixtures.csv, not just UK.
+- 2026-12-21 2:52 PM: "Manage this strategy completely by yourself - track returns etc", "start with today". Returns ledger added.
+- 2026-12-21: "create two branches for each pod - make sure each has its own brain" -> this branch (`pod/betting`) with `brain/`.
+- 2026-12-21: Memory rules (apply to this brain): read memory before acting; keep facts, decisions, open loops and synthesis separate and indexed; save exact decisions, constraints and sources; never store secrets; update at the end of each task; flag conflicts and ask before overwriting.
+
+## Constraints
+- Paper only. Real betting is never done (not allowed).
+- Never overwrite `agent_state/` with a demo or test run.
+- New edge tests must be pre-registered and added to the trial count.

@@ -1,0 +1,27 @@
+# Facts (betting pod)
+
+Raw facts and measured results. Each item: date, fact, source. Interpretation goes in synthesis.md.
+
+## Exchanges and costs (Dec 2026, source `betting-exchanges/RESEARCH.md`)
+- Betfair: 5% commission + Expert Fee (20% of gross profit over £25k in 52 weeks, 40% over £100k). Live API key £299 one-off; delayed key free (1-180 s delay). Needs login + app key.
+- Smarkets, Betdaq, Matchbook: 2% commission. Betdaq API £250 one-off.
+- Smarkets API blocks cloud IPs (Cloudflare) and is blocked in Claude's built-in browser. Betfair site blocked for Claude's browser too.
+
+## Results on real odds (football-data.co.uk)
+- 2026-12-20: bookie-vs-Betfair arbs are close to nonexistent. Matched betting works: a £10 qualifier costs ~62p; a £10 free bet locks ~£6.86 at 5% commission.
+- 2026-12-20: Synthetic 8-week sim with £100: ~£358, mostly matched betting (~60% one-off sign-ups), arbs ~£20; £100 cash is the binding constraint. Assumption-driven.
+- 2026-12-21: Quant study, 14,618 matches (`results/study/report.md`): power/Shin de-vig best; longshot bias real but unprofitable at Betfair; value betting vs Pinnacle had +1.1% CLV but lost money and fails deflated Sharpe. 2026/27 files have no Pinnacle columns.
+- 2026-12-21: Laying sub-10% football longshots, 12 unused seasons, 6,382 bets: longshots win 5.6% vs 6.4-7.4% implied. At Shin-fair odds +1 tick, 2% commission: +9.2% per £1 laid, t 1.86. Not proven (~7,400 bets needed).
+- 2026-12-21: Tennis test T1 (ATP 2012-25): FAILED. Longshots win 5.4% = power-implied 5.4%.
+- 2026-12-21: Bet365 "2 Up" offer worth it only ~1x per season.
+- 2026-12-21: `mb_compare.py`, 10 matched betting strategies, 500 runs, real odds, 35 assumed UK bookies (`results/mb_compare/`): best is lay at Smarkets 2% (+£35/8 wk, +£70/6 mo vs Betfair; wins ~85-90% of paired runs). Odds 6-15 free bets and biggest-first lose with £100. Sign-ups only ~£600 at ~£50/hr; with reloads ~£740/8 wk, ~£1,140/6 mo (reloads assumption-heavy). Results not yet regenerated after the slippage fix in PR 2.
+
+## Paper agent (`paperbet/agent.py`)
+- Paper matched betting on real fixtures.csv prices, £100 start, state in `betting-exchanges/agent_state/` (state.json, bets.csv, returns.csv, REPORT.md).
+- Bookmakers priced in 2026/27 data: Bet365, Bwin, Betfred, BetVictor, Paddy Power, Sky Bet (not William Hill or Betfair Sportsbook).
+- Demo replay 6 Nov - 15 Dec 2026: £100 -> £182.69 (sign-up free bets +£75).
+- Offers and account restrictions (gubbing) are assumptions, not data.
+
+## Code review, 21 Dec 2026 (PR 1 merged)
+- Core formulas OK. Bugs: `agent demo` overwrote live state unless --state-dir; mb_compare slippage drawn per candidate (mostly dodged) and RNG desync in paired runs; `strategies._best_lay` ranked by lay minus commission (picked Betfair over better Smarkets). Fixes 1-3 in PR 2 (open).
+- Not fixed: mb_compare frees capital the next day (understates cash lock vs the agent's 1-4 days); mb_compare uses 1xBet prices and qualifier odds 1.5+ while the agent uses 2.0+.
