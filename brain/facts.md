@@ -30,3 +30,10 @@ Raw facts and measured results. Each item: date, fact, source. Interpretation go
 ## Free-bet cash sharing, 21 Dec 2026
 - Replay of last week (runs 8-18 Dec, Smarkets 2%, all leagues, £100): 3 sign-up qualifiers cost £0.27 total (realised within 1p of locked-in). Old picker placed 1 of 3 £20 free bets (Bet365 at 5.75, locks £16.11, liability £78.89); cash-sharing picker places all 3 at odds 3.25-3.4, locking £40.31 total (each ~£13.4, liability ~£32-34). Source: fixtures.csv 17-21 Dec prices.
 - Per-strategy replay of last week (same seeds, £100, runs 8/11/15 Dec on season files + Fri 18 Dec on fixtures.csv 17-21 Dec; free-bet values are locked-in, results not yet published), 21 Dec 2026: current split-cash Smarkets £40.04 (3 free bets); old picker £15.84 (1 free bet, 2 waiting, liability £78.89); Betfair 5% split £38.21 (qualifiers -£0.84 vs -£0.27); free bets 6-15 £15.63 (1 placed, liability £94.10); free bets 2-4 and sign-ups-only identical to current (picker chose odds ~3.3; no reloads drawn). Biggest-first/combined not applicable (all sign-up offers are £20 in the agent).
+
+## Risk checks, 21 Dec 2026 (source `betting-exchanges/RISKS.md`, `paperbet/risk.py`)
+- Palpable-error screen (bookmaker close > exchange lay x 1.15): 7 of 68,700 bookmaker quotes, 2024/25-2025/26, so rare in closing prices.
+- Read-only audit of both agents on 21 Dec: no flagged open bets; at most GBP 10 at any one bookmaker.
+- UK Gambling Commission (23 Jul 2025): 4.31% of 14.9m active 2024 accounts restricted; stake factoring 62% of restrictions.
+- Betfair Expert Fee (from 6 Jan 2025): nil below GBP 25k gross profit over 52 weeks, 20% to 100k, 40% above.
+- Open bets are not customer funds unless the operator's protection rating says so (Gambling Commission).
