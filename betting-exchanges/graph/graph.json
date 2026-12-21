@@ -1,89 +1,6 @@
 {
  "nodes": [
   {
-   "id": "mod:accounts",
-   "label": "accounts.py",
-   "kind": "module",
-   "doc": "Bookmaker account restriction (\"gubbing\") model."
-  },
-  {
-   "id": "accounts.RestrictionConfig",
-   "label": "RestrictionConfig",
-   "kind": "class",
-   "module": "accounts",
-   "doc": ""
-  },
-  {
-   "id": "accounts.Account",
-   "label": "Account",
-   "kind": "class",
-   "module": "accounts",
-   "doc": ""
-  },
-  {
-   "id": "accounts.BookmakerAccounts",
-   "label": "BookmakerAccounts",
-   "kind": "class",
-   "module": "accounts",
-   "doc": ""
-  },
-  {
-   "id": "accounts.BookmakerAccounts.from_limits",
-   "label": "BookmakerAccounts.from_limits",
-   "kind": "function",
-   "module": "accounts",
-   "doc": ""
-  },
-  {
-   "id": "accounts.BookmakerAccounts.max_stake",
-   "label": "BookmakerAccounts.max_stake",
-   "kind": "function",
-   "module": "accounts",
-   "doc": ""
-  },
-  {
-   "id": "accounts.BookmakerAccounts.is_open",
-   "label": "BookmakerAccounts.is_open",
-   "kind": "function",
-   "module": "accounts",
-   "doc": ""
-  },
-  {
-   "id": "accounts.BookmakerAccounts._maybe_restrict",
-   "label": "BookmakerAccounts._maybe_restrict",
-   "kind": "function",
-   "module": "accounts",
-   "doc": ""
-  },
-  {
-   "id": "accounts.BookmakerAccounts.record_arb",
-   "label": "BookmakerAccounts.record_arb",
-   "kind": "function",
-   "module": "accounts",
-   "doc": ""
-  },
-  {
-   "id": "accounts.BookmakerAccounts.record_signup",
-   "label": "BookmakerAccounts.record_signup",
-   "kind": "function",
-   "module": "accounts",
-   "doc": ""
-  },
-  {
-   "id": "accounts.BookmakerAccounts.record_reload",
-   "label": "BookmakerAccounts.record_reload",
-   "kind": "function",
-   "module": "accounts",
-   "doc": ""
-  },
-  {
-   "id": "accounts.BookmakerAccounts.restricted_count",
-   "label": "BookmakerAccounts.restricted_count",
-   "kind": "function",
-   "module": "accounts",
-   "doc": ""
-  },
-  {
    "id": "mod:agent",
    "label": "agent.py",
    "kind": "module",
@@ -123,6 +40,13 @@
    "kind": "class",
    "module": "agent",
    "doc": ""
+  },
+  {
+   "id": "agent.State.last_run",
+   "label": "State.last_run",
+   "kind": "function",
+   "module": "agent",
+   "doc": "When the agent last ran, from the newest log line (\"2026-12-21T14:53 run 2: ...\")."
   },
   {
    "id": "agent.State.new",
@@ -244,6 +168,20 @@
    "doc": ""
   },
   {
+   "id": "agent.Agent._chance",
+   "label": "Agent._chance",
+   "kind": "function",
+   "module": "agent",
+   "doc": "A uniform draw fixed by the UK date and what it is for (bookmaker,"
+  },
+  {
+   "id": "agent.Agent._days_since_last_run",
+   "label": "Agent._days_since_last_run",
+   "kind": "function",
+   "module": "agent",
+   "doc": ""
+  },
+  {
    "id": "agent.Agent.use_free_bets",
    "label": "Agent.use_free_bets",
    "kind": "function",
@@ -253,6 +191,13 @@
   {
    "id": "agent.Agent.take_offers",
    "label": "Agent.take_offers",
+   "kind": "function",
+   "module": "agent",
+   "doc": ""
+  },
+  {
+   "id": "agent.Agent.phase_over",
+   "label": "Agent.phase_over",
    "kind": "function",
    "module": "agent",
    "doc": ""
@@ -279,10 +224,142 @@
    "doc": ""
   },
   {
+   "id": "agent.demo",
+   "label": "demo",
+   "kind": "function",
+   "module": "agent",
+   "doc": "Replay the agent over past weeks of this season: at each Tuesday and"
+  },
+  {
+   "id": "agent.returns_row",
+   "label": "returns_row",
+   "kind": "function",
+   "module": "agent",
+   "doc": ""
+  },
+  {
+   "id": "agent.append_returns",
+   "label": "append_returns",
+   "kind": "function",
+   "module": "agent",
+   "doc": ""
+  },
+  {
+   "id": "agent.returns_table",
+   "label": "returns_table",
+   "kind": "function",
+   "module": "agent",
+   "doc": ""
+  },
+  {
    "id": "agent.main",
    "label": "main",
    "kind": "function",
    "module": "agent",
+   "doc": ""
+  },
+  {
+   "id": "mod:edges",
+   "label": "edges.py",
+   "kind": "module",
+   "doc": "Pre-registered betting edge tests on football-data.co.uk odds. Paper only."
+  },
+  {
+   "id": "edges.season",
+   "label": "season",
+   "kind": "function",
+   "module": "edges",
+   "doc": ""
+  },
+  {
+   "id": "edges.back",
+   "label": "back",
+   "kind": "function",
+   "module": "edges",
+   "doc": ""
+  },
+  {
+   "id": "edges.lay",
+   "label": "lay",
+   "kind": "function",
+   "module": "edges",
+   "doc": "Per \u00a31 of lay stake: lose odds-1 if the selection wins, else win 1-c."
+  },
+  {
+   "id": "edges.b1_favourites",
+   "label": "b1_favourites",
+   "kind": "function",
+   "module": "edges",
+   "doc": ""
+  },
+  {
+   "id": "edges.b2_lay_longshots",
+   "label": "b2_lay_longshots",
+   "kind": "function",
+   "module": "edges",
+   "doc": ""
+  },
+  {
+   "id": "edges.b3_kaunitz",
+   "label": "b3_kaunitz",
+   "kind": "function",
+   "module": "edges",
+   "doc": ""
+  },
+  {
+   "id": "edges.goals",
+   "label": "goals",
+   "kind": "function",
+   "module": "edges",
+   "doc": ""
+  },
+  {
+   "id": "edges.b4_overunder",
+   "label": "b4_overunder",
+   "kind": "function",
+   "module": "edges",
+   "doc": ""
+  },
+  {
+   "id": "edges.side",
+   "label": "side",
+   "kind": "function",
+   "module": "edges",
+   "doc": ""
+  },
+  {
+   "id": "edges.b14_two_up",
+   "label": "b14_two_up",
+   "kind": "function",
+   "module": "edges",
+   "doc": "Back the favourite at Bet365 with an equal lay at Betfair (+1 tick, 5%)."
+  },
+  {
+   "id": "edges.grade",
+   "label": "grade",
+   "kind": "function",
+   "module": "edges",
+   "doc": ""
+  },
+  {
+   "id": "edges.run",
+   "label": "run",
+   "kind": "function",
+   "module": "edges",
+   "doc": ""
+  },
+  {
+   "id": "edges.render",
+   "label": "render",
+   "kind": "function",
+   "module": "edges",
+   "doc": ""
+  },
+  {
+   "id": "edges.main",
+   "label": "main",
+   "kind": "function",
+   "module": "edges",
    "doc": ""
   },
   {
@@ -313,301 +390,164 @@
    "doc": ""
   },
   {
-   "id": "feeds.footballdata.rows_to_events",
-   "label": "footballdata.rows_to_events",
-   "kind": "function",
-   "module": "feeds.footballdata",
-   "doc": "Yield (match_date, Event) for usable rows."
-  },
-  {
-   "id": "feeds.footballdata.HistoricalFeed",
-   "label": "footballdata.HistoricalFeed",
-   "kind": "class",
-   "module": "feeds.footballdata",
-   "doc": "Replays real matches day by day. Day 0 is the first match date."
-  },
-  {
-   "id": "feeds.footballdata.HistoricalFeed.__init__",
-   "label": "footballdata.HistoricalFeed.__init__",
-   "kind": "function",
-   "module": "feeds.footballdata",
-   "doc": ""
-  },
-  {
-   "id": "feeds.footballdata.HistoricalFeed.events_for_day",
-   "label": "footballdata.HistoricalFeed.events_for_day",
-   "kind": "function",
-   "module": "feeds.footballdata",
-   "doc": ""
-  },
-  {
-   "id": "mod:feeds.oddsapi",
-   "label": "feeds.oddsapi.py",
+   "id": "mod:mb_compare",
+   "label": "mb_compare.py",
    "kind": "module",
-   "doc": "Live prices from The Odds API (https://the-odds-api.com), read-only."
+   "doc": "Compare matched betting strategies over many simulations on real odds."
   },
   {
-   "id": "feeds.oddsapi.OddsApiError",
-   "label": "oddsapi.OddsApiError",
+   "id": "mb_compare.Strategy",
+   "label": "Strategy",
    "kind": "class",
-   "module": "feeds.oddsapi",
+   "module": "mb_compare",
    "doc": ""
   },
   {
-   "id": "feeds.oddsapi._get",
-   "label": "oddsapi._get",
-   "kind": "function",
-   "module": "feeds.oddsapi",
-   "doc": ""
-  },
-  {
-   "id": "feeds.oddsapi.parse_events",
-   "label": "oddsapi.parse_events",
-   "kind": "function",
-   "module": "feeds.oddsapi",
-   "doc": "Turn an /odds response into Events. Exchanges are bookmakers that"
-  },
-  {
-   "id": "feeds.oddsapi.OddsApiFeed",
-   "label": "oddsapi.OddsApiFeed",
+   "id": "mb_compare.World",
+   "label": "World",
    "kind": "class",
-   "module": "feeds.oddsapi",
-   "doc": ""
+   "module": "mb_compare",
+   "doc": "Assumptions, drawn afresh for each run."
   },
   {
-   "id": "feeds.oddsapi.OddsApiFeed.__init__",
-   "label": "oddsapi.OddsApiFeed.__init__",
-   "kind": "function",
-   "module": "feeds.oddsapi",
-   "doc": ""
-  },
-  {
-   "id": "feeds.oddsapi.OddsApiFeed.snapshot",
-   "label": "oddsapi.OddsApiFeed.snapshot",
-   "kind": "function",
-   "module": "feeds.oddsapi",
-   "doc": ""
-  },
-  {
-   "id": "feeds.oddsapi.OddsApiFeed.events_for_day",
-   "label": "oddsapi.OddsApiFeed.events_for_day",
-   "kind": "function",
-   "module": "feeds.oddsapi",
-   "doc": ""
-  },
-  {
-   "id": "feeds.oddsapi.now_utc",
-   "label": "oddsapi.now_utc",
-   "kind": "function",
-   "module": "feeds.oddsapi",
-   "doc": ""
-  },
-  {
-   "id": "mod:feeds.simulated",
-   "label": "feeds.simulated.py",
-   "kind": "module",
-   "doc": "Synthetic UK exchange and bookmaker prices."
-  },
-  {
-   "id": "feeds.simulated.SimMarketConfig",
-   "label": "simulated.SimMarketConfig",
+   "id": "mb_compare.Account",
+   "label": "Account",
    "kind": "class",
-   "module": "feeds.simulated",
+   "module": "mb_compare",
    "doc": ""
   },
   {
-   "id": "feeds.simulated.SimulatedFeed",
-   "label": "simulated.SimulatedFeed",
+   "id": "mb_compare.Result",
+   "label": "Result",
    "kind": "class",
-   "module": "feeds.simulated",
+   "module": "mb_compare",
    "doc": ""
   },
   {
-   "id": "feeds.simulated.SimulatedFeed.__init__",
-   "label": "simulated.SimulatedFeed.__init__",
+   "id": "mb_compare._by_day",
+   "label": "_by_day",
    "kind": "function",
-   "module": "feeds.simulated",
+   "module": "mb_compare",
    "doc": ""
   },
   {
-   "id": "feeds.simulated.SimulatedFeed._size",
-   "label": "simulated.SimulatedFeed._size",
-   "kind": "function",
-   "module": "feeds.simulated",
-   "doc": ""
-  },
-  {
-   "id": "feeds.simulated.SimulatedFeed._probs",
-   "label": "simulated.SimulatedFeed._probs",
-   "kind": "function",
-   "module": "feeds.simulated",
-   "doc": ""
-  },
-  {
-   "id": "feeds.simulated.SimulatedFeed._exchange_quote",
-   "label": "simulated.SimulatedFeed._exchange_quote",
-   "kind": "function",
-   "module": "feeds.simulated",
-   "doc": ""
-  },
-  {
-   "id": "feeds.simulated.SimulatedFeed.events_for_day",
-   "label": "simulated.SimulatedFeed.events_for_day",
-   "kind": "function",
-   "module": "feeds.simulated",
-   "doc": ""
-  },
-  {
-   "id": "mod:ledger",
-   "label": "ledger.py",
-   "kind": "module",
-   "doc": "Paper ledger: pretend cash, open bets, settlement and exchange commission."
-  },
-  {
-   "id": "ledger.Bet",
-   "label": "Bet",
+   "id": "mb_compare.Sim",
+   "label": "Sim",
    "kind": "class",
-   "module": "ledger",
+   "module": "mb_compare",
    "doc": ""
   },
   {
-   "id": "ledger.Bet.capital",
-   "label": "Bet.capital",
+   "id": "mb_compare.Sim.__init__",
+   "label": "Sim.__init__",
    "kind": "function",
-   "module": "ledger",
+   "module": "mb_compare",
    "doc": ""
   },
   {
-   "id": "ledger.Bet.pnl_for",
-   "label": "Bet.pnl_for",
+   "id": "mb_compare.Sim._account",
+   "label": "Sim._account",
    "kind": "function",
-   "module": "ledger",
+   "module": "mb_compare",
    "doc": ""
   },
   {
-   "id": "ledger.Trade",
-   "label": "Trade",
-   "kind": "class",
-   "module": "ledger",
-   "doc": ""
-  },
-  {
-   "id": "ledger.Trade.pnl",
-   "label": "Trade.pnl",
+   "id": "mb_compare.Sim._lay",
+   "label": "Sim._lay",
    "kind": "function",
-   "module": "ledger",
-   "doc": ""
+   "module": "mb_compare",
+   "doc": "Quoted lay price one tick above the exchange back price, at the strategy's exchange."
   },
   {
-   "id": "ledger.Trade.commission",
-   "label": "Trade.commission",
+   "id": "mb_compare.Sim._slip",
+   "label": "Sim._slip",
    "kind": "function",
-   "module": "ledger",
-   "doc": ""
+   "module": "mb_compare",
+   "doc": "The lay may fill a tick worse. Drawn only for the match already chosen,"
   },
   {
-   "id": "ledger.InsufficientFunds",
-   "label": "InsufficientFunds",
-   "kind": "class",
-   "module": "ledger",
-   "doc": ""
-  },
-  {
-   "id": "ledger.Ledger",
-   "label": "Ledger",
-   "kind": "class",
-   "module": "ledger",
-   "doc": ""
-  },
-  {
-   "id": "ledger.Ledger.__init__",
-   "label": "Ledger.__init__",
+   "id": "mb_compare.Sim._pick",
+   "label": "Sim._pick",
    "kind": "function",
-   "module": "ledger",
-   "doc": ""
+   "module": "mb_compare",
+   "doc": "Best selection among events [(exchange, books, release day)]. Returns"
   },
   {
-   "id": "ledger.Ledger.new_trade",
-   "label": "Ledger.new_trade",
+   "id": "mb_compare.Sim._tie",
+   "label": "Sim._tie",
    "kind": "function",
-   "module": "ledger",
-   "doc": ""
+   "module": "mb_compare",
+   "doc": "Tie up amount until day index `release` (the day after the match)."
   },
   {
-   "id": "ledger.Ledger.place",
-   "label": "Ledger.place",
+   "id": "mb_compare.Sim._release",
+   "label": "Sim._release",
    "kind": "function",
-   "module": "ledger",
+   "module": "mb_compare",
    "doc": ""
   },
   {
-   "id": "ledger.Ledger.void",
-   "label": "Ledger.void",
+   "id": "mb_compare.Sim._qualifier",
+   "label": "Sim._qualifier",
    "kind": "function",
-   "module": "ledger",
-   "doc": "Bookmaker cancels a bet: its stake comes back, it pays nothing."
+   "module": "mb_compare",
+   "doc": "Book a qualifier. Returns the day its free bet becomes usable, or None."
   },
   {
-   "id": "ledger.Ledger.settle",
-   "label": "Ledger.settle",
+   "id": "mb_compare.Sim._use_free_bets",
+   "label": "Sim._use_free_bets",
    "kind": "function",
-   "module": "ledger",
+   "module": "mb_compare",
    "doc": ""
   },
   {
-   "id": "ledger.Ledger.record_equity",
-   "label": "Ledger.record_equity",
+   "id": "mb_compare.Sim._events",
+   "label": "Sim._events",
    "kind": "function",
-   "module": "ledger",
-   "doc": ""
+   "module": "mb_compare",
+   "doc": "Matches the agent could book on day d: those 1 to book_ahead_days days ahead,"
   },
   {
-   "id": "ledger.Ledger.equity",
-   "label": "Ledger.equity",
+   "id": "mb_compare.Sim.run",
+   "label": "Sim.run",
    "kind": "function",
-   "module": "ledger",
+   "module": "mb_compare",
    "doc": ""
   },
   {
-   "id": "mod:models",
-   "label": "models.py",
-   "kind": "module",
-   "doc": "Plain data types shared by feeds, strategies and the ledger."
-  },
-  {
-   "id": "models.VenueKind",
-   "label": "VenueKind",
-   "kind": "class",
-   "module": "models",
-   "doc": ""
-  },
-  {
-   "id": "models.Venue",
-   "label": "Venue",
-   "kind": "class",
-   "module": "models",
-   "doc": ""
-  },
-  {
-   "id": "models.Venue.is_exchange",
-   "label": "Venue.is_exchange",
+   "id": "mb_compare.run",
+   "label": "run",
    "kind": "function",
-   "module": "models",
+   "module": "mb_compare",
    "doc": ""
   },
   {
-   "id": "models.Quote",
-   "label": "Quote",
-   "kind": "class",
-   "module": "models",
-   "doc": "Best prices at one venue for one selection."
+   "id": "mb_compare._pct",
+   "label": "_pct",
+   "kind": "function",
+   "module": "mb_compare",
+   "doc": ""
   },
   {
-   "id": "models.Event",
-   "label": "Event",
-   "kind": "class",
-   "module": "models",
-   "doc": "One market (e.g. a football match result) with 2+ selections."
+   "id": "mb_compare.summarise",
+   "label": "summarise",
+   "kind": "function",
+   "module": "mb_compare",
+   "doc": ""
+  },
+  {
+   "id": "mb_compare.format_table",
+   "label": "format_table",
+   "kind": "function",
+   "module": "mb_compare",
+   "doc": ""
+  },
+  {
+   "id": "mb_compare.main",
+   "label": "main",
+   "kind": "function",
+   "module": "mb_compare",
+   "doc": ""
   },
   {
    "id": "mod:odds",
@@ -735,273 +675,218 @@
    "doc": "Share of a stake-not-returned free bet's face value that is locked in."
   },
   {
-   "id": "mod:scan",
-   "label": "scan.py",
+   "id": "mod:quant",
+   "label": "quant.py",
    "kind": "module",
-   "doc": "Scan live prices once and log every arb found. Paper only: nothing is bet."
+   "doc": "Quant maths for betting: fair probabilities, expected value, Kelly sizing, ruin,"
   },
   {
-   "id": "scan.find_arbs",
-   "label": "find_arbs",
+   "id": "quant.overround",
+   "label": "overround",
    "kind": "function",
-   "module": "scan",
+   "module": "quant",
+   "doc": "Bookmaker margin: sum of implied probabilities minus 1 (0.05 = 5%)."
+  },
+  {
+   "id": "quant.fair_probs",
+   "label": "fair_probs",
+   "kind": "function",
+   "module": "quant",
+   "doc": "Implied probabilities with the margin removed."
+  },
+  {
+   "id": "quant.back_ev",
+   "label": "back_ev",
+   "kind": "function",
+   "module": "quant",
+   "doc": "Expected profit per 1 staked on a back bet: p*(odds-1)*(1-c) - (1-p)."
+  },
+  {
+   "id": "quant.lay_ev",
+   "label": "lay_ev",
+   "kind": "function",
+   "module": "quant",
+   "doc": "Expected profit per 1 of lay stake: (1-p)*(1-c) - p*(odds-1)."
+  },
+  {
+   "id": "quant.clv",
+   "label": "clv",
+   "kind": "function",
+   "module": "quant",
+   "doc": "Closing line value: expected return per 1 staked if the closing fair"
+  },
+  {
+   "id": "quant.kelly",
+   "label": "kelly",
+   "kind": "function",
+   "module": "quant",
+   "doc": "Kelly fraction of bankroll for a back bet: f = (b p - (1-p)) / b with"
+  },
+  {
+   "id": "quant.kelly_growth",
+   "label": "kelly_growth",
+   "kind": "function",
+   "module": "quant",
+   "doc": "Expected log growth per bet at fraction f: p ln(1+f b) + (1-p) ln(1-f)."
+  },
+  {
+   "id": "quant.ruin_probability",
+   "label": "ruin_probability",
+   "kind": "function",
+   "module": "quant",
+   "doc": "Gambler's ruin with unit bets: chance of hitting 0 before `target`,"
+  },
+  {
+   "id": "quant.simulate_bankroll",
+   "label": "simulate_bankroll",
+   "kind": "function",
+   "module": "quant",
+   "doc": "Monte Carlo of staking a fixed fraction on independent bets. Ruined"
+  },
+  {
+   "id": "quant.drawdown",
+   "label": "drawdown",
+   "kind": "function",
+   "module": "quant",
+   "doc": "Largest fall from a previous high (fraction) and longest spell below it."
+  },
+  {
+   "id": "quant.var_es",
+   "label": "var_es",
+   "kind": "function",
+   "module": "quant",
+   "doc": "Historical VaR and expected shortfall, as positive losses."
+  },
+  {
+   "id": "quant.t_stat",
+   "label": "t_stat",
+   "kind": "function",
+   "module": "quant",
+   "doc": "Mean over its standard error: mean / (sd / sqrt(n))."
+  },
+  {
+   "id": "quant.p_value_one_sided",
+   "label": "p_value_one_sided",
+   "kind": "function",
+   "module": "quant",
    "doc": ""
   },
   {
-   "id": "scan.main",
+   "id": "quant.bets_needed",
+   "label": "bets_needed",
+   "kind": "function",
+   "module": "quant",
+   "doc": "Bets before an edge of `edge` per bet, with per-bet sd `sd`, reaches"
+  },
+  {
+   "id": "quant.prob_false_win",
+   "label": "prob_false_win",
+   "kind": "function",
+   "module": "quant",
+   "doc": "Chance at least one of `tests` worthless ideas passes at `alpha`."
+  },
+  {
+   "id": "quant.expected_max_sharpe",
+   "label": "expected_max_sharpe",
+   "kind": "function",
+   "module": "quant",
+   "doc": "Sharpe the luckiest of `trials` worthless ideas is expected to show."
+  },
+  {
+   "id": "quant.psr",
+   "label": "psr",
+   "kind": "function",
+   "module": "quant",
+   "doc": "Probabilistic Sharpe: chance the true per-bet Sharpe is above benchmark,"
+  },
+  {
+   "id": "quant.dsr",
+   "label": "dsr",
+   "kind": "function",
+   "module": "quant",
+   "doc": "Deflated Sharpe: PSR against the luckiest of `trials` worthless ideas."
+  },
+  {
+   "id": "mod:study",
+   "label": "study.py",
+   "kind": "module",
+   "doc": "Quant study on real football odds (football-data.co.uk). Paper only."
+  },
+  {
+   "id": "study.load",
+   "label": "load",
+   "kind": "function",
+   "module": "study",
+   "doc": ""
+  },
+  {
+   "id": "study.prices",
+   "label": "prices",
+   "kind": "function",
+   "module": "study",
+   "doc": ""
+  },
+  {
+   "id": "study.calibration",
+   "label": "calibration",
+   "kind": "function",
+   "module": "study",
+   "doc": "Log loss and Brier score of each margin-removal method, on the closing"
+  },
+  {
+   "id": "study.longshot_bias",
+   "label": "longshot_bias",
+   "kind": "function",
+   "module": "study",
+   "doc": "Group selections by closing market-average fair probability and compare"
+  },
+  {
+   "id": "study.value_bets",
+   "label": "value_bets",
+   "kind": "function",
+   "module": "study",
+   "doc": "Bets the rule would have placed. venue 'bookmaker' = best UK bookmaker"
+  },
+  {
+   "id": "study.grade",
+   "label": "grade",
+   "kind": "function",
+   "module": "study",
+   "doc": ""
+  },
+  {
+   "id": "study.staking",
+   "label": "staking",
+   "kind": "function",
+   "module": "study",
+   "doc": "Replay the bets in date order with different staking plans."
+  },
+  {
+   "id": "study.run",
+   "label": "run",
+   "kind": "function",
+   "module": "study",
+   "doc": ""
+  },
+  {
+   "id": "study._p",
+   "label": "_p",
+   "kind": "function",
+   "module": "study",
+   "doc": ""
+  },
+  {
+   "id": "study.render",
+   "label": "render",
+   "kind": "function",
+   "module": "study",
+   "doc": ""
+  },
+  {
+   "id": "study.main",
    "label": "main",
    "kind": "function",
-   "module": "scan",
-   "doc": ""
-  },
-  {
-   "id": "mod:simulate",
-   "label": "simulate.py",
-   "kind": "module",
-   "doc": "Run the paper simulation."
-  },
-  {
-   "id": "simulate.SimConfig",
-   "label": "SimConfig",
-   "kind": "class",
-   "module": "simulate",
-   "doc": ""
-  },
-  {
-   "id": "simulate.RunResult",
-   "label": "RunResult",
-   "kind": "class",
-   "module": "simulate",
-   "doc": ""
-  },
-  {
-   "id": "simulate.RunResult.pnl",
-   "label": "RunResult.pnl",
-   "kind": "function",
-   "module": "simulate",
-   "doc": ""
-  },
-  {
-   "id": "simulate.run_once",
-   "label": "run_once",
-   "kind": "function",
-   "module": "simulate",
-   "doc": "One run. With no feed, prices are simulated; pass a HistoricalFeed to"
-  },
-  {
-   "id": "simulate._pct",
-   "label": "_pct",
-   "kind": "function",
-   "module": "simulate",
-   "doc": ""
-  },
-  {
-   "id": "simulate.summarise",
-   "label": "summarise",
-   "kind": "function",
-   "module": "simulate",
-   "doc": ""
-  },
-  {
-   "id": "simulate.format_report",
-   "label": "format_report",
-   "kind": "function",
-   "module": "simulate",
-   "doc": ""
-  },
-  {
-   "id": "simulate.write_outputs",
-   "label": "write_outputs",
-   "kind": "function",
-   "module": "simulate",
-   "doc": ""
-  },
-  {
-   "id": "simulate.main",
-   "label": "main",
-   "kind": "function",
-   "module": "simulate",
-   "doc": ""
-  },
-  {
-   "id": "mod:strategies",
-   "label": "strategies.py",
-   "kind": "module",
-   "doc": "Strategies: matched betting, bookmaker-vs-exchange arbs, cross-exchange arbs."
-  },
-  {
-   "id": "strategies.ExecConfig",
-   "label": "ExecConfig",
-   "kind": "class",
-   "module": "strategies",
-   "doc": ""
-  },
-  {
-   "id": "strategies.ExecConfig.stale_prob",
-   "label": "ExecConfig.stale_prob",
-   "kind": "function",
-   "module": "strategies",
-   "doc": ""
-  },
-  {
-   "id": "strategies.Stats",
-   "label": "Stats",
-   "kind": "class",
-   "module": "strategies",
-   "doc": ""
-  },
-  {
-   "id": "strategies.Offer",
-   "label": "Offer",
-   "kind": "class",
-   "module": "strategies",
-   "doc": ""
-  },
-  {
-   "id": "strategies.MatchedBettingConfig",
-   "label": "MatchedBettingConfig",
-   "kind": "class",
-   "module": "strategies",
-   "doc": ""
-  },
-  {
-   "id": "strategies.Executor",
-   "label": "Executor",
-   "kind": "class",
-   "module": "strategies",
-   "doc": "Turns a planned hedge into ledger bets, applying the fill model."
-  },
-  {
-   "id": "strategies.Executor.__init__",
-   "label": "Executor.__init__",
-   "kind": "function",
-   "module": "strategies",
-   "doc": ""
-  },
-  {
-   "id": "strategies.Executor.slipped_lay",
-   "label": "Executor.slipped_lay",
-   "kind": "function",
-   "module": "strategies",
-   "doc": ""
-  },
-  {
-   "id": "strategies._best_lay",
-   "label": "_best_lay",
-   "kind": "function",
-   "module": "strategies",
-   "doc": "Best exchange lay after commission: lowest (lay - commission)."
-  },
-  {
-   "id": "strategies.MatchedBetting",
-   "label": "MatchedBetting",
-   "kind": "class",
-   "module": "strategies",
-   "doc": ""
-  },
-  {
-   "id": "strategies.MatchedBetting.__init__",
-   "label": "MatchedBetting.__init__",
-   "kind": "function",
-   "module": "strategies",
-   "doc": ""
-  },
-  {
-   "id": "strategies.MatchedBetting._new_offers",
-   "label": "MatchedBetting._new_offers",
-   "kind": "function",
-   "module": "strategies",
-   "doc": ""
-  },
-  {
-   "id": "strategies.MatchedBetting.run_day",
-   "label": "MatchedBetting.run_day",
-   "kind": "function",
-   "module": "strategies",
-   "doc": ""
-  },
-  {
-   "id": "strategies.MatchedBetting._candidates",
-   "label": "MatchedBetting._candidates",
-   "kind": "function",
-   "module": "strategies",
-   "doc": ""
-  },
-  {
-   "id": "strategies.MatchedBetting._place_qualifier",
-   "label": "MatchedBetting._place_qualifier",
-   "kind": "function",
-   "module": "strategies",
-   "doc": ""
-  },
-  {
-   "id": "strategies.MatchedBetting._place_free_bet",
-   "label": "MatchedBetting._place_free_bet",
-   "kind": "function",
-   "module": "strategies",
-   "doc": ""
-  },
-  {
-   "id": "strategies._ArbBase",
-   "label": "_ArbBase",
-   "kind": "class",
-   "module": "strategies",
-   "doc": ""
-  },
-  {
-   "id": "strategies._ArbBase.__init__",
-   "label": "_ArbBase.__init__",
-   "kind": "function",
-   "module": "strategies",
-   "doc": ""
-  },
-  {
-   "id": "strategies._ArbBase._size",
-   "label": "_ArbBase._size",
-   "kind": "function",
-   "module": "strategies",
-   "doc": ""
-  },
-  {
-   "id": "strategies._ArbBase._execute",
-   "label": "_ArbBase._execute",
-   "kind": "function",
-   "module": "strategies",
-   "doc": ""
-  },
-  {
-   "id": "strategies.BookieArb",
-   "label": "BookieArb",
-   "kind": "class",
-   "module": "strategies",
-   "doc": ""
-  },
-  {
-   "id": "strategies.BookieArb.__init__",
-   "label": "BookieArb.__init__",
-   "kind": "function",
-   "module": "strategies",
-   "doc": ""
-  },
-  {
-   "id": "strategies.BookieArb.run_day",
-   "label": "BookieArb.run_day",
-   "kind": "function",
-   "module": "strategies",
-   "doc": ""
-  },
-  {
-   "id": "strategies.CrossExchangeArb",
-   "label": "CrossExchangeArb",
-   "kind": "class",
-   "module": "strategies",
-   "doc": ""
-  },
-  {
-   "id": "strategies.CrossExchangeArb.run_day",
-   "label": "CrossExchangeArb.run_day",
-   "kind": "function",
-   "module": "strategies",
+   "module": "study",
    "doc": ""
   },
   {
@@ -1073,72 +958,6 @@
  ],
  "edges": [
   {
-   "source": "mod:accounts",
-   "target": "accounts.RestrictionConfig",
-   "kind": "defines",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "mod:accounts",
-   "target": "accounts.Account",
-   "kind": "defines",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "mod:accounts",
-   "target": "accounts.BookmakerAccounts",
-   "kind": "defines",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "mod:accounts",
-   "target": "accounts.BookmakerAccounts.from_limits",
-   "kind": "defines",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "mod:accounts",
-   "target": "accounts.BookmakerAccounts.max_stake",
-   "kind": "defines",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "mod:accounts",
-   "target": "accounts.BookmakerAccounts.is_open",
-   "kind": "defines",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "mod:accounts",
-   "target": "accounts.BookmakerAccounts._maybe_restrict",
-   "kind": "defines",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "mod:accounts",
-   "target": "accounts.BookmakerAccounts.record_arb",
-   "kind": "defines",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "mod:accounts",
-   "target": "accounts.BookmakerAccounts.record_signup",
-   "kind": "defines",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "mod:accounts",
-   "target": "accounts.BookmakerAccounts.record_reload",
-   "kind": "defines",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "mod:accounts",
-   "target": "accounts.BookmakerAccounts.restricted_count",
-   "kind": "defines",
-   "provenance": "EXTRACTED"
-  },
-  {
    "source": "mod:agent",
    "target": "mod:feeds.footballdata",
    "kind": "imports",
@@ -1177,6 +996,12 @@
   {
    "source": "mod:agent",
    "target": "agent.State",
+   "kind": "defines",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "mod:agent",
+   "target": "agent.State.last_run",
    "kind": "defines",
    "provenance": "EXTRACTED"
   },
@@ -1284,6 +1109,18 @@
   },
   {
    "source": "mod:agent",
+   "target": "agent.Agent._chance",
+   "kind": "defines",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "mod:agent",
+   "target": "agent.Agent._days_since_last_run",
+   "kind": "defines",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "mod:agent",
    "target": "agent.Agent.use_free_bets",
    "kind": "defines",
    "provenance": "EXTRACTED"
@@ -1291,6 +1128,12 @@
   {
    "source": "mod:agent",
    "target": "agent.Agent.take_offers",
+   "kind": "defines",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "mod:agent",
+   "target": "agent.Agent.phase_over",
    "kind": "defines",
    "provenance": "EXTRACTED"
   },
@@ -1314,20 +1157,134 @@
   },
   {
    "source": "mod:agent",
+   "target": "agent.demo",
+   "kind": "defines",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "mod:agent",
+   "target": "agent.returns_row",
+   "kind": "defines",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "mod:agent",
+   "target": "agent.append_returns",
+   "kind": "defines",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "mod:agent",
+   "target": "agent.returns_table",
+   "kind": "defines",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "mod:agent",
    "target": "agent.main",
    "kind": "defines",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "mod:feeds.footballdata",
-   "target": "mod:models",
+   "source": "mod:edges",
+   "target": "mod:feeds.footballdata",
    "kind": "imports",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "mod:feeds.footballdata",
+   "source": "mod:edges",
    "target": "mod:odds",
    "kind": "imports",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "mod:edges",
+   "target": "mod:study",
+   "kind": "imports",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "mod:edges",
+   "target": "edges.season",
+   "kind": "defines",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "mod:edges",
+   "target": "edges.back",
+   "kind": "defines",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "mod:edges",
+   "target": "edges.lay",
+   "kind": "defines",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "mod:edges",
+   "target": "edges.b1_favourites",
+   "kind": "defines",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "mod:edges",
+   "target": "edges.b2_lay_longshots",
+   "kind": "defines",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "mod:edges",
+   "target": "edges.b3_kaunitz",
+   "kind": "defines",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "mod:edges",
+   "target": "edges.goals",
+   "kind": "defines",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "mod:edges",
+   "target": "edges.b4_overunder",
+   "kind": "defines",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "mod:edges",
+   "target": "edges.side",
+   "kind": "defines",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "mod:edges",
+   "target": "edges.b14_two_up",
+   "kind": "defines",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "mod:edges",
+   "target": "edges.grade",
+   "kind": "defines",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "mod:edges",
+   "target": "edges.run",
+   "kind": "defines",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "mod:edges",
+   "target": "edges.render",
+   "kind": "defines",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "mod:edges",
+   "target": "edges.main",
+   "kind": "defines",
    "provenance": "EXTRACTED"
   },
   {
@@ -1349,260 +1306,152 @@
    "provenance": "EXTRACTED"
   },
   {
-   "source": "mod:feeds.footballdata",
-   "target": "feeds.footballdata.rows_to_events",
-   "kind": "defines",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "mod:feeds.footballdata",
-   "target": "feeds.footballdata.HistoricalFeed",
-   "kind": "defines",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "mod:feeds.footballdata",
-   "target": "feeds.footballdata.HistoricalFeed.__init__",
-   "kind": "defines",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "mod:feeds.footballdata",
-   "target": "feeds.footballdata.HistoricalFeed.events_for_day",
-   "kind": "defines",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "mod:feeds.oddsapi",
-   "target": "mod:models",
+   "source": "mod:mb_compare",
+   "target": "mod:feeds.footballdata",
    "kind": "imports",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "mod:feeds.oddsapi",
-   "target": "feeds.oddsapi.OddsApiError",
-   "kind": "defines",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "mod:feeds.oddsapi",
-   "target": "feeds.oddsapi._get",
-   "kind": "defines",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "mod:feeds.oddsapi",
-   "target": "feeds.oddsapi.parse_events",
-   "kind": "defines",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "mod:feeds.oddsapi",
-   "target": "feeds.oddsapi.OddsApiFeed",
-   "kind": "defines",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "mod:feeds.oddsapi",
-   "target": "feeds.oddsapi.OddsApiFeed.__init__",
-   "kind": "defines",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "mod:feeds.oddsapi",
-   "target": "feeds.oddsapi.OddsApiFeed.snapshot",
-   "kind": "defines",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "mod:feeds.oddsapi",
-   "target": "feeds.oddsapi.OddsApiFeed.events_for_day",
-   "kind": "defines",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "mod:feeds.oddsapi",
-   "target": "feeds.oddsapi.now_utc",
-   "kind": "defines",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "mod:feeds.simulated",
-   "target": "mod:models",
-   "kind": "imports",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "mod:feeds.simulated",
+   "source": "mod:mb_compare",
    "target": "mod:odds",
    "kind": "imports",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "mod:feeds.simulated",
-   "target": "feeds.simulated.SimMarketConfig",
-   "kind": "defines",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "mod:feeds.simulated",
-   "target": "feeds.simulated.SimulatedFeed",
-   "kind": "defines",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "mod:feeds.simulated",
-   "target": "feeds.simulated.SimulatedFeed.__init__",
-   "kind": "defines",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "mod:feeds.simulated",
-   "target": "feeds.simulated.SimulatedFeed._size",
-   "kind": "defines",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "mod:feeds.simulated",
-   "target": "feeds.simulated.SimulatedFeed._probs",
-   "kind": "defines",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "mod:feeds.simulated",
-   "target": "feeds.simulated.SimulatedFeed._exchange_quote",
-   "kind": "defines",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "mod:feeds.simulated",
-   "target": "feeds.simulated.SimulatedFeed.events_for_day",
-   "kind": "defines",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "mod:ledger",
-   "target": "mod:models",
+   "source": "mod:mb_compare",
+   "target": "mod:study",
    "kind": "imports",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "mod:ledger",
-   "target": "ledger.Bet",
+   "source": "mod:mb_compare",
+   "target": "mb_compare.Strategy",
    "kind": "defines",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "mod:ledger",
-   "target": "ledger.Bet.capital",
+   "source": "mod:mb_compare",
+   "target": "mb_compare.World",
    "kind": "defines",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "mod:ledger",
-   "target": "ledger.Bet.pnl_for",
+   "source": "mod:mb_compare",
+   "target": "mb_compare.Account",
    "kind": "defines",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "mod:ledger",
-   "target": "ledger.Trade",
+   "source": "mod:mb_compare",
+   "target": "mb_compare.Result",
    "kind": "defines",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "mod:ledger",
-   "target": "ledger.Trade.pnl",
+   "source": "mod:mb_compare",
+   "target": "mb_compare._by_day",
    "kind": "defines",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "mod:ledger",
-   "target": "ledger.Trade.commission",
+   "source": "mod:mb_compare",
+   "target": "mb_compare.Sim",
    "kind": "defines",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "mod:ledger",
-   "target": "ledger.InsufficientFunds",
+   "source": "mod:mb_compare",
+   "target": "mb_compare.Sim.__init__",
    "kind": "defines",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "mod:ledger",
-   "target": "ledger.Ledger",
+   "source": "mod:mb_compare",
+   "target": "mb_compare.Sim._account",
    "kind": "defines",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "mod:ledger",
-   "target": "ledger.Ledger.__init__",
+   "source": "mod:mb_compare",
+   "target": "mb_compare.Sim._lay",
    "kind": "defines",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "mod:ledger",
-   "target": "ledger.Ledger.new_trade",
+   "source": "mod:mb_compare",
+   "target": "mb_compare.Sim._slip",
    "kind": "defines",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "mod:ledger",
-   "target": "ledger.Ledger.place",
+   "source": "mod:mb_compare",
+   "target": "mb_compare.Sim._pick",
    "kind": "defines",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "mod:ledger",
-   "target": "ledger.Ledger.void",
+   "source": "mod:mb_compare",
+   "target": "mb_compare.Sim._tie",
    "kind": "defines",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "mod:ledger",
-   "target": "ledger.Ledger.settle",
+   "source": "mod:mb_compare",
+   "target": "mb_compare.Sim._release",
    "kind": "defines",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "mod:ledger",
-   "target": "ledger.Ledger.record_equity",
+   "source": "mod:mb_compare",
+   "target": "mb_compare.Sim._qualifier",
    "kind": "defines",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "mod:ledger",
-   "target": "ledger.Ledger.equity",
+   "source": "mod:mb_compare",
+   "target": "mb_compare.Sim._use_free_bets",
    "kind": "defines",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "mod:models",
-   "target": "models.VenueKind",
+   "source": "mod:mb_compare",
+   "target": "mb_compare.Sim._events",
    "kind": "defines",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "mod:models",
-   "target": "models.Venue",
+   "source": "mod:mb_compare",
+   "target": "mb_compare.Sim.run",
    "kind": "defines",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "mod:models",
-   "target": "models.Venue.is_exchange",
+   "source": "mod:mb_compare",
+   "target": "mb_compare.run",
    "kind": "defines",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "mod:models",
-   "target": "models.Quote",
+   "source": "mod:mb_compare",
+   "target": "mb_compare._pct",
    "kind": "defines",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "mod:models",
-   "target": "models.Event",
+   "source": "mod:mb_compare",
+   "target": "mb_compare.summarise",
+   "kind": "defines",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "mod:mb_compare",
+   "target": "mb_compare.format_table",
+   "kind": "defines",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "mod:mb_compare",
+   "target": "mb_compare.main",
    "kind": "defines",
    "provenance": "EXTRACTED"
   },
@@ -1709,309 +1558,183 @@
    "provenance": "EXTRACTED"
   },
   {
-   "source": "mod:scan",
-   "target": "mod:feeds.oddsapi",
+   "source": "mod:quant",
+   "target": "quant.overround",
+   "kind": "defines",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "mod:quant",
+   "target": "quant.fair_probs",
+   "kind": "defines",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "mod:quant",
+   "target": "quant.back_ev",
+   "kind": "defines",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "mod:quant",
+   "target": "quant.lay_ev",
+   "kind": "defines",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "mod:quant",
+   "target": "quant.clv",
+   "kind": "defines",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "mod:quant",
+   "target": "quant.kelly",
+   "kind": "defines",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "mod:quant",
+   "target": "quant.kelly_growth",
+   "kind": "defines",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "mod:quant",
+   "target": "quant.ruin_probability",
+   "kind": "defines",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "mod:quant",
+   "target": "quant.simulate_bankroll",
+   "kind": "defines",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "mod:quant",
+   "target": "quant.drawdown",
+   "kind": "defines",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "mod:quant",
+   "target": "quant.var_es",
+   "kind": "defines",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "mod:quant",
+   "target": "quant.t_stat",
+   "kind": "defines",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "mod:quant",
+   "target": "quant.p_value_one_sided",
+   "kind": "defines",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "mod:quant",
+   "target": "quant.bets_needed",
+   "kind": "defines",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "mod:quant",
+   "target": "quant.prob_false_win",
+   "kind": "defines",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "mod:quant",
+   "target": "quant.expected_max_sharpe",
+   "kind": "defines",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "mod:quant",
+   "target": "quant.psr",
+   "kind": "defines",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "mod:quant",
+   "target": "quant.dsr",
+   "kind": "defines",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "mod:study",
+   "target": "mod:feeds.footballdata",
    "kind": "imports",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "mod:scan",
-   "target": "mod:models",
-   "kind": "imports",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "mod:scan",
-   "target": "mod:odds",
-   "kind": "imports",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "mod:scan",
-   "target": "scan.find_arbs",
+   "source": "mod:study",
+   "target": "study.load",
    "kind": "defines",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "mod:scan",
-   "target": "scan.main",
+   "source": "mod:study",
+   "target": "study.prices",
    "kind": "defines",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "mod:simulate",
-   "target": "mod:accounts",
-   "kind": "imports",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "mod:simulate",
-   "target": "mod:feeds.simulated",
-   "kind": "imports",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "mod:simulate",
-   "target": "mod:ledger",
-   "kind": "imports",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "mod:simulate",
-   "target": "mod:strategies",
-   "kind": "imports",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "mod:simulate",
-   "target": "simulate.SimConfig",
+   "source": "mod:study",
+   "target": "study.calibration",
    "kind": "defines",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "mod:simulate",
-   "target": "simulate.RunResult",
+   "source": "mod:study",
+   "target": "study.longshot_bias",
    "kind": "defines",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "mod:simulate",
-   "target": "simulate.RunResult.pnl",
+   "source": "mod:study",
+   "target": "study.value_bets",
    "kind": "defines",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "mod:simulate",
-   "target": "simulate.run_once",
+   "source": "mod:study",
+   "target": "study.grade",
    "kind": "defines",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "mod:simulate",
-   "target": "simulate._pct",
+   "source": "mod:study",
+   "target": "study.staking",
    "kind": "defines",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "mod:simulate",
-   "target": "simulate.summarise",
+   "source": "mod:study",
+   "target": "study.run",
    "kind": "defines",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "mod:simulate",
-   "target": "simulate.format_report",
+   "source": "mod:study",
+   "target": "study._p",
    "kind": "defines",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "mod:simulate",
-   "target": "simulate.write_outputs",
+   "source": "mod:study",
+   "target": "study.render",
    "kind": "defines",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "mod:simulate",
-   "target": "simulate.main",
+   "source": "mod:study",
+   "target": "study.main",
    "kind": "defines",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "mod:strategies",
-   "target": "mod:accounts",
-   "kind": "imports",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "mod:strategies",
-   "target": "mod:ledger",
-   "kind": "imports",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "mod:strategies",
-   "target": "mod:models",
-   "kind": "imports",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "mod:strategies",
-   "target": "mod:odds",
-   "kind": "imports",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "mod:strategies",
-   "target": "strategies.ExecConfig",
-   "kind": "defines",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "mod:strategies",
-   "target": "strategies.ExecConfig.stale_prob",
-   "kind": "defines",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "mod:strategies",
-   "target": "strategies.Stats",
-   "kind": "defines",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "mod:strategies",
-   "target": "strategies.Offer",
-   "kind": "defines",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "mod:strategies",
-   "target": "strategies.MatchedBettingConfig",
-   "kind": "defines",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "mod:strategies",
-   "target": "strategies.Executor",
-   "kind": "defines",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "mod:strategies",
-   "target": "strategies.Executor.__init__",
-   "kind": "defines",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "mod:strategies",
-   "target": "strategies.Executor.slipped_lay",
-   "kind": "defines",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "mod:strategies",
-   "target": "strategies._best_lay",
-   "kind": "defines",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "mod:strategies",
-   "target": "strategies.MatchedBetting",
-   "kind": "defines",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "mod:strategies",
-   "target": "strategies.MatchedBetting.__init__",
-   "kind": "defines",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "mod:strategies",
-   "target": "strategies.MatchedBetting._new_offers",
-   "kind": "defines",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "mod:strategies",
-   "target": "strategies.MatchedBetting.run_day",
-   "kind": "defines",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "mod:strategies",
-   "target": "strategies.MatchedBetting._candidates",
-   "kind": "defines",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "mod:strategies",
-   "target": "strategies.MatchedBetting._place_qualifier",
-   "kind": "defines",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "mod:strategies",
-   "target": "strategies.MatchedBetting._place_free_bet",
-   "kind": "defines",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "mod:strategies",
-   "target": "strategies._ArbBase",
-   "kind": "defines",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "mod:strategies",
-   "target": "strategies._ArbBase.__init__",
-   "kind": "defines",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "mod:strategies",
-   "target": "strategies._ArbBase._size",
-   "kind": "defines",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "mod:strategies",
-   "target": "strategies._ArbBase._execute",
-   "kind": "defines",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "mod:strategies",
-   "target": "strategies.BookieArb",
-   "kind": "defines",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "mod:strategies",
-   "target": "strategies.BookieArb.__init__",
-   "kind": "defines",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "mod:strategies",
-   "target": "strategies.BookieArb.run_day",
-   "kind": "defines",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "mod:strategies",
-   "target": "strategies.CrossExchangeArb",
-   "kind": "defines",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "mod:strategies",
-   "target": "strategies.CrossExchangeArb.run_day",
-   "kind": "defines",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "accounts.BookmakerAccounts",
-   "target": "accounts.BookmakerAccounts._maybe_restrict",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "accounts.BookmakerAccounts.record_arb",
-   "target": "accounts.BookmakerAccounts._maybe_restrict",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "accounts.BookmakerAccounts.record_signup",
-   "target": "accounts.BookmakerAccounts._maybe_restrict",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "accounts.BookmakerAccounts.record_reload",
-   "target": "accounts.BookmakerAccounts._maybe_restrict",
-   "kind": "calls",
    "provenance": "EXTRACTED"
   },
   {
@@ -2094,7 +1817,13 @@
   },
   {
    "source": "agent.Agent",
-   "target": "agent.Agent.take_offers",
+   "target": "odds.free_bet_snr",
+   "kind": "calls",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "agent.Agent",
+   "target": "agent.Agent._book",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
@@ -2106,7 +1835,7 @@
   },
   {
    "source": "agent.Agent",
-   "target": "agent.Agent._book",
+   "target": "agent.Agent.take_offers",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
@@ -2124,7 +1853,7 @@
   },
   {
    "source": "agent.Agent",
-   "target": "odds.free_bet_snr",
+   "target": "agent.Agent._days_since_last_run",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
@@ -2135,8 +1864,26 @@
    "provenance": "EXTRACTED"
   },
   {
+   "source": "agent.Agent",
+   "target": "agent.Agent._chance",
+   "kind": "calls",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "agent.Agent",
+   "target": "odds.Hedge.liability",
+   "kind": "calls",
+   "provenance": "EXTRACTED"
+  },
+  {
    "source": "agent.Agent.settle",
    "target": "agent._key",
+   "kind": "calls",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "agent.Agent.settle",
+   "target": "agent.PaperBet.settle",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
@@ -2154,12 +1901,6 @@
   },
   {
    "source": "agent.Agent.use_free_bets",
-   "target": "agent.Agent._best",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "agent.Agent.use_free_bets",
    "target": "odds.free_bet_snr",
    "kind": "calls",
    "provenance": "EXTRACTED"
@@ -2171,6 +1912,18 @@
    "provenance": "EXTRACTED"
   },
   {
+   "source": "agent.Agent.use_free_bets",
+   "target": "agent.Agent._best",
+   "kind": "calls",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "agent.Agent.use_free_bets",
+   "target": "odds.Hedge.liability",
+   "kind": "calls",
+   "provenance": "EXTRACTED"
+  },
+  {
    "source": "agent.Agent.take_offers",
    "target": "agent.Agent._best",
    "kind": "calls",
@@ -2184,7 +1937,19 @@
   },
   {
    "source": "agent.Agent.take_offers",
+   "target": "agent.Agent._days_since_last_run",
+   "kind": "calls",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "agent.Agent.take_offers",
    "target": "odds.hedge",
+   "kind": "calls",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "agent.Agent.take_offers",
+   "target": "agent.Agent._chance",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
@@ -2207,14 +1972,68 @@
    "provenance": "EXTRACTED"
   },
   {
-   "source": "agent.main",
+   "source": "agent.report",
+   "target": "quant.t_stat",
+   "kind": "calls",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "agent.demo",
    "target": "agent.AgentConfig",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
   {
+   "source": "agent.demo",
+   "target": "agent.State.new",
+   "kind": "calls",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "agent.demo",
+   "target": "agent.State.save",
+   "kind": "calls",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "agent.demo",
+   "target": "agent.Agent",
+   "kind": "calls",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "agent.demo",
+   "target": "agent._key",
+   "kind": "calls",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "agent.demo",
+   "target": "feeds.footballdata._parse_date",
+   "kind": "calls",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "agent.demo",
+   "target": "agent.parse_fixtures",
+   "kind": "calls",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "agent.demo",
+   "target": "agent.season_code",
+   "kind": "calls",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "agent.demo",
+   "target": "agent.report",
+   "kind": "calls",
+   "provenance": "EXTRACTED"
+  },
+  {
    "source": "agent.main",
-   "target": "agent.State.load",
+   "target": "agent.AgentConfig",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
@@ -2232,19 +2051,19 @@
   },
   {
    "source": "agent.main",
-   "target": "agent.Agent.run",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "agent.main",
    "target": "agent.State.save",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
   {
    "source": "agent.main",
-   "target": "agent.report",
+   "target": "agent.append_returns",
+   "kind": "calls",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "agent.main",
+   "target": "agent.demo",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
@@ -2267,284 +2086,368 @@
    "provenance": "EXTRACTED"
   },
   {
-   "source": "feeds.footballdata.rows_to_events",
+   "source": "agent.main",
+   "target": "agent.returns_row",
+   "kind": "calls",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "agent.main",
+   "target": "agent.returns_table",
+   "kind": "calls",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "agent.main",
+   "target": "agent.report",
+   "kind": "calls",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "edges.b1_favourites",
+   "target": "study.prices",
+   "kind": "calls",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "edges.b1_favourites",
+   "target": "quant.fair_probs",
+   "kind": "calls",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "edges.b1_favourites",
+   "target": "edges.back",
+   "kind": "calls",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "edges.b2_lay_longshots",
+   "target": "study.prices",
+   "kind": "calls",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "edges.b2_lay_longshots",
+   "target": "quant.fair_probs",
+   "kind": "calls",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "edges.b2_lay_longshots",
+   "target": "edges.lay",
+   "kind": "calls",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "edges.b2_lay_longshots",
+   "target": "odds.move_ticks",
+   "kind": "calls",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "edges.b3_kaunitz",
+   "target": "study.prices",
+   "kind": "calls",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "edges.b3_kaunitz",
+   "target": "edges.back",
+   "kind": "calls",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "edges.b3_kaunitz",
    "target": "feeds.footballdata._f",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "feeds.footballdata.rows_to_events",
-   "target": "models.Quote",
+   "source": "edges.b4_overunder",
+   "target": "edges.goals",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "feeds.footballdata.rows_to_events",
-   "target": "feeds.footballdata._parse_date",
+   "source": "edges.b4_overunder",
+   "target": "quant.fair_probs",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "feeds.footballdata.rows_to_events",
-   "target": "models.Event",
+   "source": "edges.b4_overunder",
+   "target": "feeds.footballdata._f",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "feeds.footballdata.rows_to_events",
+   "source": "edges.b4_overunder",
+   "target": "edges.back",
+   "kind": "calls",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "edges.b4_overunder",
+   "target": "quant.back_ev",
+   "kind": "calls",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "edges.side",
+   "target": "study.prices",
+   "kind": "calls",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "edges.side",
+   "target": "edges.back",
+   "kind": "calls",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "edges.b14_two_up",
    "target": "odds.move_ticks",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "feeds.footballdata.HistoricalFeed",
-   "target": "models.Venue",
+   "source": "edges.b14_two_up",
+   "target": "study.prices",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "feeds.footballdata.HistoricalFeed",
-   "target": "feeds.footballdata.rows_to_events",
+   "source": "edges.grade",
+   "target": "quant.t_stat",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "feeds.footballdata.HistoricalFeed",
-   "target": "models.Event",
+   "source": "edges.run",
+   "target": "edges.season",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "feeds.footballdata.HistoricalFeed.__init__",
-   "target": "models.Venue",
+   "source": "edges.run",
+   "target": "quant.dsr",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "feeds.footballdata.HistoricalFeed.__init__",
-   "target": "feeds.footballdata.rows_to_events",
+   "source": "mb_compare._by_day",
+   "target": "study.prices",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "feeds.footballdata.HistoricalFeed.events_for_day",
-   "target": "models.Event",
+   "source": "mb_compare.Sim",
+   "target": "mb_compare.Result",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "feeds.oddsapi._get",
-   "target": "agent.State.load",
+   "source": "mb_compare.Sim",
+   "target": "mb_compare.Sim._pick",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "feeds.oddsapi._get",
-   "target": "feeds.oddsapi.OddsApiError",
+   "source": "mb_compare.Sim",
+   "target": "odds.hedge",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "feeds.oddsapi.parse_events",
-   "target": "models.Event",
+   "source": "mb_compare.Sim",
+   "target": "mb_compare.Sim._release",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "feeds.oddsapi.parse_events",
-   "target": "models.Venue",
+   "source": "mb_compare.Sim",
+   "target": "mb_compare.Sim._account",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "feeds.oddsapi.parse_events",
-   "target": "models.Quote",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "feeds.oddsapi.OddsApiFeed",
-   "target": "feeds.oddsapi.OddsApiFeed.snapshot",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "feeds.oddsapi.OddsApiFeed",
-   "target": "feeds.oddsapi._get",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "feeds.oddsapi.OddsApiFeed",
-   "target": "feeds.oddsapi.parse_events",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "feeds.oddsapi.OddsApiFeed.snapshot",
-   "target": "feeds.oddsapi._get",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "feeds.oddsapi.OddsApiFeed.snapshot",
-   "target": "feeds.oddsapi.parse_events",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "feeds.oddsapi.OddsApiFeed.events_for_day",
-   "target": "feeds.oddsapi.OddsApiFeed.snapshot",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "feeds.simulated.SimulatedFeed",
-   "target": "odds.snap_to_tick",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "feeds.simulated.SimulatedFeed",
+   "source": "mb_compare.Sim",
    "target": "odds.move_ticks",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "feeds.simulated.SimulatedFeed",
-   "target": "models.Quote",
+   "source": "mb_compare.Sim",
+   "target": "mb_compare.Sim._slip",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "feeds.simulated.SimulatedFeed",
-   "target": "feeds.simulated.SimMarketConfig",
+   "source": "mb_compare.Sim",
+   "target": "mb_compare.Sim._tie",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "feeds.simulated.SimulatedFeed",
-   "target": "models.Venue",
+   "source": "mb_compare.Sim",
+   "target": "mb_compare.Sim._events",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "feeds.simulated.SimulatedFeed",
-   "target": "feeds.simulated.SimulatedFeed._probs",
+   "source": "mb_compare.Sim",
+   "target": "mb_compare.Sim._use_free_bets",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "feeds.simulated.SimulatedFeed",
-   "target": "feeds.simulated.SimulatedFeed._exchange_quote",
+   "source": "mb_compare.Sim",
+   "target": "mb_compare.Sim._lay",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "feeds.simulated.SimulatedFeed",
-   "target": "models.Event",
+   "source": "mb_compare.Sim",
+   "target": "odds.free_bet_snr",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "feeds.simulated.SimulatedFeed.__init__",
-   "target": "feeds.simulated.SimMarketConfig",
+   "source": "mb_compare.Sim",
+   "target": "mb_compare.Sim._qualifier",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "feeds.simulated.SimulatedFeed.__init__",
-   "target": "models.Venue",
+   "source": "mb_compare.Sim.__init__",
+   "target": "mb_compare.Result",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "feeds.simulated.SimulatedFeed._exchange_quote",
-   "target": "odds.snap_to_tick",
+   "source": "mb_compare.Sim.__init__",
+   "target": "mb_compare.Sim._account",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "feeds.simulated.SimulatedFeed._exchange_quote",
+   "source": "mb_compare.Sim._lay",
    "target": "odds.move_ticks",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "feeds.simulated.SimulatedFeed._exchange_quote",
-   "target": "models.Quote",
+   "source": "mb_compare.Sim._slip",
+   "target": "odds.move_ticks",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "feeds.simulated.SimulatedFeed.events_for_day",
-   "target": "feeds.simulated.SimulatedFeed._probs",
+   "source": "mb_compare.Sim._pick",
+   "target": "mb_compare.Sim._slip",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "feeds.simulated.SimulatedFeed.events_for_day",
-   "target": "feeds.simulated.SimulatedFeed._exchange_quote",
+   "source": "mb_compare.Sim._pick",
+   "target": "mb_compare.Sim._lay",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "feeds.simulated.SimulatedFeed.events_for_day",
-   "target": "models.Event",
+   "source": "mb_compare.Sim._qualifier",
+   "target": "mb_compare.Sim._pick",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "feeds.simulated.SimulatedFeed.events_for_day",
-   "target": "models.Quote",
+   "source": "mb_compare.Sim._qualifier",
+   "target": "odds.hedge",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "ledger.Ledger",
-   "target": "ledger.Trade",
+   "source": "mb_compare.Sim._qualifier",
+   "target": "mb_compare.Sim._tie",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "ledger.Ledger",
-   "target": "ledger.Bet",
+   "source": "mb_compare.Sim._use_free_bets",
+   "target": "mb_compare.Sim._pick",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "ledger.Ledger",
-   "target": "ledger.InsufficientFunds",
+   "source": "mb_compare.Sim._use_free_bets",
+   "target": "odds.free_bet_snr",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "ledger.Ledger",
-   "target": "ledger.Bet.pnl_for",
+   "source": "mb_compare.Sim._use_free_bets",
+   "target": "mb_compare.Sim._tie",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "ledger.Ledger.new_trade",
-   "target": "ledger.Trade",
+   "source": "mb_compare.Sim.run",
+   "target": "mb_compare.Sim._release",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "ledger.Ledger.place",
-   "target": "ledger.Bet",
+   "source": "mb_compare.Sim.run",
+   "target": "mb_compare.Sim._events",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "ledger.Ledger.place",
-   "target": "ledger.InsufficientFunds",
+   "source": "mb_compare.Sim.run",
+   "target": "mb_compare.Sim._use_free_bets",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "ledger.Ledger.settle",
-   "target": "ledger.Bet.pnl_for",
+   "source": "mb_compare.Sim.run",
+   "target": "mb_compare.Sim._qualifier",
+   "kind": "calls",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "mb_compare.run",
+   "target": "mb_compare._by_day",
+   "kind": "calls",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "mb_compare.run",
+   "target": "mb_compare.World",
+   "kind": "calls",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "mb_compare.run",
+   "target": "mb_compare.Sim",
+   "kind": "calls",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "mb_compare.summarise",
+   "target": "mb_compare._pct",
+   "kind": "calls",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "mb_compare.main",
+   "target": "mb_compare.summarise",
+   "kind": "calls",
+   "provenance": "EXTRACTED"
+  },
+  {
+   "source": "mb_compare.main",
+   "target": "mb_compare.format_table",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
@@ -2597,518 +2500,158 @@
    "provenance": "EXTRACTED"
   },
   {
-   "source": "scan.find_arbs",
-   "target": "odds.hedge",
+   "source": "quant.dsr",
+   "target": "quant.psr",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "scan.main",
-   "target": "feeds.oddsapi.OddsApiFeed",
+   "source": "quant.dsr",
+   "target": "quant.expected_max_sharpe",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "scan.main",
-   "target": "scan.find_arbs",
+   "source": "study.load",
+   "target": "feeds.footballdata._parse_date",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "scan.main",
-   "target": "feeds.oddsapi.now_utc",
+   "source": "study.prices",
+   "target": "feeds.footballdata._f",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "scan.main",
-   "target": "feeds.oddsapi.OddsApiFeed.snapshot",
+   "source": "study.calibration",
+   "target": "study.prices",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "simulate.run_once",
-   "target": "ledger.Ledger",
+   "source": "study.calibration",
+   "target": "quant.fair_probs",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "simulate.run_once",
-   "target": "accounts.BookmakerAccounts.from_limits",
+   "source": "study.calibration",
+   "target": "quant.overround",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "simulate.run_once",
-   "target": "strategies.Executor",
+   "source": "study.longshot_bias",
+   "target": "study.prices",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "simulate.run_once",
-   "target": "simulate.RunResult",
+   "source": "study.longshot_bias",
+   "target": "quant.fair_probs",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "simulate.run_once",
-   "target": "feeds.simulated.SimulatedFeed",
+   "source": "study.longshot_bias",
+   "target": "quant.t_stat",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "simulate.run_once",
-   "target": "ledger.Ledger.record_equity",
+   "source": "study.value_bets",
+   "target": "quant.fair_probs",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "simulate.run_once",
-   "target": "strategies.MatchedBetting",
+   "source": "study.value_bets",
+   "target": "study.prices",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "simulate.run_once",
-   "target": "strategies.BookieArb",
+   "source": "study.value_bets",
+   "target": "quant.back_ev",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "simulate.run_once",
-   "target": "strategies.CrossExchangeArb",
+   "source": "study.value_bets",
+   "target": "feeds.footballdata._f",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "simulate.summarise",
-   "target": "simulate._pct",
+   "source": "study.grade",
+   "target": "quant.t_stat",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "simulate.write_outputs",
-   "target": "simulate.format_report",
+   "source": "study.grade",
+   "target": "quant.psr",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "simulate.main",
-   "target": "simulate.SimConfig",
+   "source": "study.grade",
+   "target": "quant.dsr",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "simulate.main",
-   "target": "simulate.summarise",
+   "source": "study.grade",
+   "target": "quant.bets_needed",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "simulate.main",
-   "target": "feeds.footballdata.HistoricalFeed",
+   "source": "study.staking",
+   "target": "quant.drawdown",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "simulate.main",
-   "target": "simulate.run_once",
+   "source": "study.staking",
+   "target": "quant.kelly",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "simulate.main",
-   "target": "simulate.format_report",
+   "source": "study.run",
+   "target": "study.staking",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "simulate.main",
-   "target": "simulate.write_outputs",
+   "source": "study.run",
+   "target": "study.calibration",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "simulate.main",
-   "target": "strategies.ExecConfig",
+   "source": "study.run",
+   "target": "study.longshot_bias",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "strategies.Executor",
-   "target": "odds.move_ticks",
+   "source": "study.run",
+   "target": "quant.prob_false_win",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "strategies.Executor.slipped_lay",
-   "target": "odds.move_ticks",
+   "source": "study.run",
+   "target": "study.value_bets",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },
   {
-   "source": "strategies.MatchedBetting",
-   "target": "strategies.Stats",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "strategies.MatchedBetting",
-   "target": "strategies.MatchedBetting._new_offers",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "strategies.MatchedBetting",
-   "target": "strategies.MatchedBetting._candidates",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "strategies.MatchedBetting",
-   "target": "strategies.Executor.slipped_lay",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "strategies.MatchedBetting",
-   "target": "odds.hedge",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "strategies.MatchedBetting",
-   "target": "ledger.Ledger.new_trade",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "strategies.MatchedBetting",
-   "target": "ledger.Ledger.place",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "strategies.MatchedBetting",
-   "target": "odds.free_bet_snr",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "strategies.MatchedBetting",
-   "target": "strategies.MatchedBetting._place_qualifier",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "strategies.MatchedBetting",
-   "target": "strategies.Offer",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "strategies.MatchedBetting",
-   "target": "strategies.MatchedBetting._place_free_bet",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "strategies.MatchedBetting",
-   "target": "strategies._best_lay",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "strategies.MatchedBetting",
-   "target": "accounts.BookmakerAccounts.record_signup",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "strategies.MatchedBetting",
-   "target": "accounts.BookmakerAccounts.record_reload",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "strategies.MatchedBetting.__init__",
-   "target": "strategies.Stats",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "strategies.MatchedBetting._new_offers",
-   "target": "strategies.Offer",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "strategies.MatchedBetting.run_day",
-   "target": "strategies.MatchedBetting._new_offers",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "strategies.MatchedBetting.run_day",
-   "target": "strategies.MatchedBetting._place_qualifier",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "strategies.MatchedBetting.run_day",
-   "target": "strategies.MatchedBetting._place_free_bet",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "strategies.MatchedBetting.run_day",
-   "target": "accounts.BookmakerAccounts.record_signup",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "strategies.MatchedBetting.run_day",
-   "target": "accounts.BookmakerAccounts.record_reload",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "strategies.MatchedBetting._candidates",
-   "target": "strategies._best_lay",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "strategies.MatchedBetting._place_qualifier",
-   "target": "strategies.MatchedBetting._candidates",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "strategies.MatchedBetting._place_qualifier",
-   "target": "strategies.Executor.slipped_lay",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "strategies.MatchedBetting._place_qualifier",
-   "target": "odds.hedge",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "strategies.MatchedBetting._place_qualifier",
-   "target": "ledger.Ledger.new_trade",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "strategies.MatchedBetting._place_qualifier",
-   "target": "ledger.Ledger.place",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "strategies.MatchedBetting._place_free_bet",
-   "target": "strategies.MatchedBetting._candidates",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "strategies.MatchedBetting._place_free_bet",
-   "target": "strategies.Executor.slipped_lay",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "strategies.MatchedBetting._place_free_bet",
-   "target": "odds.free_bet_snr",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "strategies.MatchedBetting._place_free_bet",
-   "target": "ledger.Ledger.new_trade",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "strategies.MatchedBetting._place_free_bet",
-   "target": "ledger.Ledger.place",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "strategies._ArbBase",
-   "target": "strategies.Stats",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "strategies._ArbBase",
-   "target": "odds.hedge",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "strategies._ArbBase",
-   "target": "strategies.Executor.slipped_lay",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "strategies._ArbBase",
-   "target": "odds.equal_lay_stake",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "strategies._ArbBase",
-   "target": "ledger.Ledger.new_trade",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "strategies._ArbBase",
-   "target": "ledger.Ledger.place",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "strategies._ArbBase",
-   "target": "ledger.Ledger.void",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "strategies._ArbBase.__init__",
-   "target": "strategies.Stats",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "strategies._ArbBase._size",
-   "target": "odds.hedge",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "strategies._ArbBase._execute",
-   "target": "strategies.Executor.slipped_lay",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "strategies._ArbBase._execute",
-   "target": "odds.equal_lay_stake",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "strategies._ArbBase._execute",
-   "target": "odds.hedge",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "strategies._ArbBase._execute",
-   "target": "ledger.Ledger.new_trade",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "strategies._ArbBase._execute",
-   "target": "ledger.Ledger.place",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "strategies._ArbBase._execute",
-   "target": "ledger.Ledger.void",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "strategies.BookieArb",
-   "target": "accounts.BookmakerAccounts.max_stake",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "strategies.BookieArb",
-   "target": "strategies._ArbBase._execute",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "strategies.BookieArb",
-   "target": "strategies._best_lay",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "strategies.BookieArb",
-   "target": "accounts.BookmakerAccounts.record_arb",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "strategies.BookieArb",
-   "target": "odds.hedge",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "strategies.BookieArb.run_day",
-   "target": "accounts.BookmakerAccounts.max_stake",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "strategies.BookieArb.run_day",
-   "target": "strategies._ArbBase._execute",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "strategies.BookieArb.run_day",
-   "target": "strategies._best_lay",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "strategies.BookieArb.run_day",
-   "target": "accounts.BookmakerAccounts.record_arb",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "strategies.BookieArb.run_day",
-   "target": "odds.hedge",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "strategies.CrossExchangeArb",
-   "target": "strategies._ArbBase._execute",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "strategies.CrossExchangeArb",
-   "target": "odds.hedge",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "strategies.CrossExchangeArb.run_day",
-   "target": "strategies._ArbBase._execute",
-   "kind": "calls",
-   "provenance": "EXTRACTED"
-  },
-  {
-   "source": "strategies.CrossExchangeArb.run_day",
-   "target": "odds.hedge",
+   "source": "study.render",
+   "target": "study._p",
    "kind": "calls",
    "provenance": "EXTRACTED"
   },

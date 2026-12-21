@@ -2,20 +2,20 @@
 
 | Strategy | Median profit | 5th-95th pct | vs baseline | £/hour | Hours | Restricted accounts | Offers skipped (no cash) |
 |---|---|---|---|---|---|---|---|
-| smarkets | £797 | £686 to £937 | +39 | £26.8 | 30 | 3.5 | 3.5 |
-| combined | £787 | £656 to £925 | +31 | £23.3 | 34 | 2.0 | 10.7 |
-| biggest_first | £764 | £651 to £887 | +1 | £25.2 | 30 | 3.5 | 7.3 |
-| fast_4_a_day | £763 | £650 to £896 | +3 | £25.0 | 31 | 3.6 | 20.6 |
-| baseline | £760 | £656 to £893 | +0 | £25.5 | 30 | 3.4 | 3.5 |
-| reloads_with_mug_bets | £759 | £647 to £902 | -1 | £22.1 | 35 | 1.9 | 3.6 |
-| slow_1_a_day | £724 | £617 to £842 | -39 | £28.1 | 26 | 2.8 | 0.3 |
-| high_odds_free_bets | £718 | £597 to £858 | -42 | £26.4 | 27 | 3.1 | 35.2 |
-| low_odds_free_bets | £712 | £611 to £823 | -51 | £23.4 | 30 | 3.5 | 0.1 |
-| signups_only | £599 | £520 to £674 | -166 | £51.1 | 12 | 0.4 | 2.5 |
+| smarkets | £703 | £554 to £810 | +35 | £35.1 | 20 | 1.9 | 127.6 |
+| low_odds_free_bets | £697 | £604 to £795 | +39 | £26.4 | 26 | 3.0 | 45.9 |
+| baseline | £671 | £528 to £770 | +0 | £33.3 | 20 | 1.9 | 129.5 |
+| slow_1_a_day | £654 | £471 to £760 | -22 | £33.2 | 19 | 1.9 | 65.3 |
+| reloads_with_mug_bets | £654 | £506 to £753 | -13 | £27.6 | 24 | 1.1 | 132.0 |
+| fast_4_a_day | £654 | £507 to £766 | -12 | £32.7 | 20 | 2.1 | 210.2 |
+| combined | £647 | £457 to £793 | -24 | £25.8 | 25 | 1.2 | 142.0 |
+| biggest_first | £608 | £436 to £742 | -58 | £29.5 | 20 | 2.1 | 149.6 |
+| signups_only | £591 | £474 to £675 | -74 | £51.5 | 11 | 0.3 | 98.8 |
+| high_odds_free_bets | £482 | £326 to £635 | -179 | £32.0 | 15 | 1.3 | 211.8 |
 
 ## Strategies
 
-- **baseline**: What the paper agent does now: Betfair, 2 sign-ups a day, reloads, free bets at odds 3-10
+- **baseline**: The paper agent's original set-up: Betfair, 2 sign-ups a day, reloads, free bets at odds 3-10
 - **smarkets**: Same, but lay at Smarkets (2% commission)
 - **biggest_first**: Same as baseline, biggest sign-up offers first
 - **high_odds_free_bets**: Free bets at odds 6-15: keep more of each, but tie up more cash

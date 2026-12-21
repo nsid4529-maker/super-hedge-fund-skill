@@ -2,20 +2,20 @@
 
 | Strategy | Median profit | 5th-95th pct | vs baseline | £/hour | Hours | Restricted accounts | Offers skipped (no cash) |
 |---|---|---|---|---|---|---|---|
-| combined | £1254 | £979 to £1575 | +119 | £13.8 | 92 | 6.0 | 10.4 |
-| smarkets | £1207 | £981 to £1500 | +70 | £17.0 | 72 | 10.7 | 3.6 |
-| reloads_with_mug_bets | £1179 | £936 to £1466 | +32 | £13.0 | 91 | 6.0 | 3.5 |
-| biggest_first | £1149 | £939 to £1414 | +7 | £15.8 | 73 | 10.6 | 7.1 |
-| fast_4_a_day | £1145 | £927 to £1433 | +6 | £15.8 | 73 | 10.6 | 20.0 |
-| baseline | £1140 | £932 to £1419 | +0 | £16.0 | 72 | 10.6 | 3.5 |
-| slow_1_a_day | £1112 | £904 to £1382 | -27 | £16.3 | 69 | 10.0 | 0.3 |
-| high_odds_free_bets | £1094 | £884 to £1351 | -43 | £15.8 | 70 | 10.3 | 36.2 |
-| low_odds_free_bets | £1064 | £858 to £1328 | -76 | £14.7 | 73 | 10.5 | 0.1 |
-| signups_only | £600 | £519 to £671 | -553 | £51.0 | 12 | 0.4 | 2.5 |
+| combined | £1258 | £938 to £1595 | +84 | £13.7 | 92 | 6.1 | 135.5 |
+| smarkets | £1252 | £999 to £1573 | +87 | £17.7 | 72 | 10.5 | 122.0 |
+| reloads_with_mug_bets | £1205 | £933 to £1553 | +34 | £13.4 | 90 | 5.9 | 128.6 |
+| slow_1_a_day | £1188 | £956 to £1487 | +15 | £16.8 | 71 | 10.4 | 62.3 |
+| baseline | £1171 | £928 to £1482 | +0 | £16.6 | 71 | 10.6 | 126.4 |
+| fast_4_a_day | £1152 | £919 to £1454 | -14 | £16.4 | 71 | 10.5 | 205.3 |
+| low_odds_free_bets | £1139 | £918 to £1420 | -29 | £15.1 | 76 | 11.3 | 45.5 |
+| biggest_first | £1127 | £867 to £1425 | -44 | £15.7 | 73 | 10.7 | 140.3 |
+| high_odds_free_bets | £978 | £760 to £1240 | -201 | £14.8 | 66 | 10.0 | 220.6 |
+| signups_only | £592 | £493 to £674 | -591 | £51.4 | 12 | 0.3 | 94.4 |
 
 ## Strategies
 
-- **baseline**: What the paper agent does now: Betfair, 2 sign-ups a day, reloads, free bets at odds 3-10
+- **baseline**: The paper agent's original set-up: Betfair, 2 sign-ups a day, reloads, free bets at odds 3-10
 - **smarkets**: Same, but lay at Smarkets (2% commission)
 - **biggest_first**: Same as baseline, biggest sign-up offers first
 - **high_odds_free_bets**: Free bets at odds 6-15: keep more of each, but tie up more cash

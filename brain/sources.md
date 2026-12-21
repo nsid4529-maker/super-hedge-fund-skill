@@ -8,6 +8,6 @@
 
 ## Data sources
 - football-data.co.uk: free historical and upcoming odds (fixtures.csv published ~Tue/Fri), no key. Hosts www. and apex allowlisted.
-- The Odds API (api.the-odds-api.com): `paperbet.scan` feed; key is a network secret injected by the proxy, never stored in files.
+- The Odds API (api.the-odds-api.com): no longer used (scanner deleted 21 Dec 2026); key is a network secret injected by the proxy, never stored in files.
 - tennis-data.co.uk: blocks cloud, site terms forbid bot downloads; Siddarth downloaded ATP files to ~/Downloads by hand.
 - Betfair BSP files (promo.betfair.com): refused from the cloud.

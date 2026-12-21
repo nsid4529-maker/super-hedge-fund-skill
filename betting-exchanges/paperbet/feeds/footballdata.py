@@ -18,14 +18,10 @@ Limits, stated plainly:
 
 from __future__ import annotations
 
-import csv
-import io
 import urllib.request
 from datetime import date, datetime
 from pathlib import Path
 
-from ..models import Event, Quote, Venue, VenueKind
-from ..odds import move_ticks
 
 BASE_URL = "https://www.football-data.co.uk/mmz4281/{season}/{league}.csv"
 UK_BOOKMAKERS = {
@@ -69,76 +65,6 @@ def _parse_date(s: str) -> date:
         except ValueError:
             continue
     raise ValueError(f"bad date {s!r}")
-
-
-def rows_to_events(rows, league: str, closing: bool, exchange_commission: float,
-                   lay_ticks: int, max_exchange_gap: float):
-    """Yield (match_date, Event) for usable rows."""
-    c = "C" if closing else ""
-    for i, row in enumerate(rows):
-        if not row.get("Date") or row.get("FTR") not in OUTCOMES:
-            continue
-        avg = [_f(row, f"Avg{c}{o}") for o in OUTCOMES]
-        bfe = [_f(row, f"BFE{c}{o}") for o in OUTCOMES]
-        if None in avg or None in bfe:
-            continue
-        inv = [1 / a for a in avg]
-        total = sum(inv)
-        probs = [x / total for x in inv]                # no-margin consensus
-        if any(abs(b * p - 1) > max_exchange_gap for b, p in zip(bfe, probs)):
-            continue                                     # exchange price looks stale
-        quotes = []
-        for k, o in enumerate(OUTCOMES):
-            q = {"Betfair": Quote(back=bfe[k], back_size=float("inf"),
-                                  lay=move_ticks(bfe[k], lay_ticks), lay_size=float("inf"))}
-            for code, name in UK_BOOKMAKERS.items():
-                price = _f(row, f"{code}{c}{o}")
-                if price:
-                    q[name] = Quote(back=price, back_size=float("inf"))
-            quotes.append(q)
-        yield _parse_date(row["Date"]), Event(
-            event_id=f"{league}-{row['Date']}-{row.get('HomeTeam')}-{row.get('AwayTeam')}",
-            day=0, name=f"{row.get('HomeTeam')} v {row.get('AwayTeam')} ({LEAGUES.get(league, league)})",
-            selections=["Home", "Draw", "Away"], true_probs=probs, quotes=quotes,
-            actual_winner=OUTCOMES.index(row["FTR"]))
-
-
-class HistoricalFeed:
-    """Replays real matches day by day. Day 0 is the first match date."""
-
-    def __init__(self, files: list[Path], closing: bool = False,
-                 exchange_commission: float = 0.05, lay_ticks: int = 1,
-                 max_exchange_gap: float = 0.05, bookie_max_stake: float = 200.0):
-        self.venues = {"Betfair": Venue("Betfair", VenueKind.EXCHANGE, exchange_commission)}
-        for name in UK_BOOKMAKERS.values():
-            self.venues[name] = Venue(name, VenueKind.BOOKMAKER, 0.0)
-        self.bookie_max_stake = {n: bookie_max_stake for n in UK_BOOKMAKERS.values()}
-        dated: list[tuple[date, Event]] = []
-        for path in files:
-            league = Path(path).stem.split("_")[0]
-            text = Path(path).read_text(encoding="latin-1")
-            rows = csv.DictReader(io.StringIO(text))
-            dated.extend(rows_to_events(rows, league, closing, exchange_commission,
-                                        lay_ticks, max_exchange_gap))
-        if not dated:
-            raise ValueError("no usable matches with Betfair Exchange prices")
-        self.start = min(d for d, _ in dated)
-        self.end = max(d for d, _ in dated)
-        self.num_days = (self.end - self.start).days + 1
-        self._by_day: dict[int, list[Event]] = {}
-        for d, ev in dated:
-            idx = (d - self.start).days
-            ev.day = idx
-            self._by_day.setdefault(idx, []).append(ev)
-        self.num_matches = len(dated)
-
-    def events_for_day(self, day: int) -> list[Event]:
-        # Fresh copies so repeated runs don't share settlement state.
-        out = []
-        for ev in self._by_day.get(day, []):
-            out.append(Event(ev.event_id, ev.day, ev.name, list(ev.selections),
-                             list(ev.true_probs), ev.quotes, None, ev.actual_winner))
-        return out
 
 
 if __name__ == "__main__":
