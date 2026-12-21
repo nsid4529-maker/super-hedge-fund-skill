@@ -61,7 +61,10 @@ class AgentConfig:
     signup_qualifying_stake: float = 10.0
     signup_free_bet: float = 20.0
     signups_per_run: int = 2
-    reload_prob_per_run: float = 0.3     # per open account; runs ~2x a week
+    # Rates are per day/week, not per run, so the run schedule (twice a week,
+    # daily since 21 Dec 2026) doesn't change how many offers turn up.
+    signups_per_week: int = 4            # the old pace: 2 per run, 2 runs a week
+    reload_prob_per_day: float = 0.097   # = 0.3 per run at 2 runs a week
     reload_qualifying_stake: float = 10.0
     reload_free_bet: float = 5.0
     hazard_per_signup: float = 0.01
@@ -130,6 +133,16 @@ class State:
     next_id: int = 1
     runs: int = 0
     log: list[str] = field(default_factory=list)
+
+    @property
+    def last_run(self) -> datetime | None:
+        """When the agent last ran, from the newest log line ("2026-12-21T14:53 run 2: ...")."""
+        for line in reversed(self.log):
+            try:
+                return datetime.fromisoformat(line[:16]).replace(tzinfo=timezone.utc)
+            except ValueError:
+                continue
+        return None
 
     @classmethod
     def new(cls, cfg: AgentConfig) -> "State":
@@ -246,7 +259,8 @@ def parse_fixtures(rows: list[dict], cfg: AgentConfig, now: datetime) -> list[Fi
 # -- the agent --------------------------------------------------------------
 
 class Agent:
-    def __init__(self, cfg: AgentConfig, state: State, rng: random.Random, now: datetime):
+    def __init__(self, cfg: AgentConfig, state: State, rng: random.Random | None, now: datetime):
+        # rng is kept for callers but no longer drawn from: see _chance.
         self.cfg, self.state, self.rng, self.now = cfg, state, rng, now
         self.picks: list[PaperBet] = []
         self.settled_now: list[PaperBet] = []
@@ -309,19 +323,39 @@ class Agent:
         self.picks.append(bet)
         return bet
 
+    def _chance(self, *key: str) -> float:
+        """A uniform draw fixed by the UK date and what it is for (bookmaker,
+        offer kind). Two agents running on the same day get the same reload
+        offers and restrictions, so their gap measures commission, not luck."""
+        day = self.now.astimezone(UK_TZ).date().isoformat()
+        return random.Random("|".join((day, *key))).random()
+
+    def _days_since_last_run(self) -> float:
+        last = self.state.last_run
+        if last is None:
+            return 1.0
+        return min(max((self.now - last).total_seconds() / 86400, 0.0), 7.0)
+
     def use_free_bets(self, fixtures: list[Fixture]) -> None:
         c, cfg = self.cfg.commission, self.cfg
-        waiting = [(acc, fb) for acc in self.state.accounts.values() for fb in acc.free_bets]
         keep = lambda b, l: free_bet_snr(1, b, l, c).locked_profit
+        # Only free bets with a usable match this run take a share of the cash.
+        waiting = [(acc, fb) for acc in self.state.accounts.values() for fb in acc.free_bets
+                   if self._best(acc.name, fixtures, cfg.free_bet_odds, keep) is not None]
         for i, (acc, fb) in enumerate(waiting):
+            liability = lambda b, l, amt=fb["amount"]: free_bet_snr(amt, b, l, c).liability
             pick = None
             if cfg.share_cash_across_free_bets:
                 share = self.state.cash / (len(waiting) - i)
                 pick = self._best(acc.name, fixtures, cfg.free_bet_odds, keep,
-                                  fits=lambda b, l: free_bet_snr(fb["amount"], b, l, c).liability <= share)
-            if pick is None:  # nothing fits the share: best that fits all free cash
+                                  fits=lambda b, l: liability(b, l) <= share)
+                if pick is None:  # nothing fits the share: the smallest lay that fits, to leave cash for the rest
+                    pick = self._best(acc.name, fixtures, cfg.free_bet_odds,
+                                      lambda b, l: -liability(b, l),
+                                      fits=lambda b, l: liability(b, l) <= self.state.cash)
+            else:
                 pick = self._best(acc.name, fixtures, cfg.free_bet_odds, keep,
-                                  fits=lambda b, l: free_bet_snr(fb["amount"], b, l, c).liability <= self.state.cash)
+                                  fits=lambda b, l: liability(b, l) <= self.state.cash)
             if pick is None:
                 continue
             _, fx, sel, back, lay = pick
@@ -335,10 +369,15 @@ class Agent:
         priced = {b for fx in fixtures for b in fx.back}
         todo = [a for a in self.state.accounts.values()
                 if not a.signup_done and a.name in priced]
-        for a in todo[: cfg.signups_per_run]:
+        week_ago = (self.now - timedelta(days=7)).isoformat()[:16]
+        recent = sum(b.kind == "signup_qualifier" and b.created >= week_ago for b in self.state.bets)
+        allowed = max(0, min(cfg.signups_per_run, cfg.signups_per_week - recent))
+        for a in todo[:allowed]:
             offers.append(("signup_qualifier", a, cfg.signup_qualifying_stake, cfg.hazard_per_signup))
+        # Chance of at least one reload since the last run, at a fixed daily rate.
+        p_reload = 1 - (1 - cfg.reload_prob_per_day) ** self._days_since_last_run()
         for a in self.state.accounts.values():
-            if a.signup_done and not a.restricted and self.rng.random() < cfg.reload_prob_per_run:
+            if a.signup_done and not a.restricted and self._chance(a.name, "reload") < p_reload:
                 offers.append(("reload_qualifier", a, cfg.reload_qualifying_stake, cfg.hazard_per_reload))
         for kind, acc, stake, hazard in offers:
             pick = self._best(acc.name, fixtures, cfg.qualifying_odds,
@@ -352,7 +391,7 @@ class Agent:
                     acc.signup_done = True
                 else:
                     acc.reloads += 1
-                if self.rng.random() < hazard:
+                if self._chance(acc.name, kind, "restrict") < hazard:
                     acc.restricted = True
                     self.notes.append(f"Assumed restriction: {acc.name} now gubbed (no more reloads)")
 
@@ -380,7 +419,9 @@ def report(state: State, cfg: AgentConfig, agent: Agent | None = None) -> str:
         "# Paper matched-betting agent",
         "",
         "Pretend money only. Real prices and results from football-data.co.uk; "
-        "offers and account restrictions are assumed.",
+        "offers and account restrictions are assumed. Prices are football-data's "
+        "Tuesday/Friday snapshot, so on other days they can be up to 4 days old: "
+        "real prices will have moved.",
         "",
         f"- Started with: £{cfg.start_bankroll:.2f}",
         f"- Equity now: **£{state.equity:.2f}** (free cash £{state.cash:.2f}, "
@@ -532,6 +573,10 @@ def main(argv=None) -> None:
     if a.state_dir is None:  # never let a demo touch a live agent's state
         a.state_dir = (STATE_DIR.parent / f"demo_state_{a.profile}" if a.command == "demo"
                        else prof["state_dir"])
+    if a.command == "demo":
+        live = {Path(v["state_dir"]).resolve() for v in PROFILES.values()}
+        if a.state_dir.resolve() in live:
+            p.error(f"demo would overwrite a live agent's state in {a.state_dir}; pick another --state-dir")
     cfg = AgentConfig(commission=prof["commission"])
     path = a.state_dir / "state.json"
     state = State.load(path, cfg)
@@ -545,8 +590,9 @@ def main(argv=None) -> None:
     if a.command == "report":
         print(report(state, cfg))
         return
-    now = (datetime.fromisoformat(a.now).replace(tzinfo=timezone.utc) if a.now
-           else datetime.now(timezone.utc))
+    now = datetime.fromisoformat(a.now) if a.now else datetime.now(timezone.utc)
+    if now.tzinfo is None:  # a bare --now is UTC; one with an offset keeps it
+        now = now.replace(tzinfo=timezone.utc)
     if a.fixtures:
         text = _decode(a.fixtures.read_bytes())
         fx_rows = list(csv.DictReader(io.StringIO(text)))
