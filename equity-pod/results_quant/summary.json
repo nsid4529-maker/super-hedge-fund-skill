@@ -1,0 +1,215 @@
+{
+  "trials_assumed": 25,
+  "edge": [
+    {
+      "series": "pod over cash = overlay minus S&P 500, base costs",
+      "months": 70,
+      "mean_a_year": 0.007957042423892145,
+      "vol_a_year": 0.07552206323586792,
+      "sharpe_a_year": 0.10536050106365581,
+      "t": 0.25446978584678825,
+      "t_autocorr_adjusted": 0.3590129400063224,
+      "psr": 0.5981838154011886,
+      "dsr_10_trials": 0.09662234005863896,
+      "dsr_25_trials": 0.04299805253168154,
+      "dsr_50_trials": 0.023205037957924834,
+      "skew": -1.025735003619687,
+      "kurtosis": 6.2231962228015565,
+      "years_needed_one_trial": 251.7056912189471,
+      "years_needed_after_trials": null,
+      "chance_of_a_false_winner_at_5pct": 0.7226104268781662
+    },
+    {
+      "series": "overlay minus S&P 500, dear borrowing",
+      "months": 70,
+      "mean_a_year": -0.02546314544331337,
+      "vol_a_year": 0.0755865668047104,
+      "sharpe_a_year": -0.3368739515461966,
+      "t": -0.8136278913055836,
+      "t_autocorr_adjusted": -1.1523191733833877,
+      "psr": 0.19877301572671258,
+      "dsr_10_trials": 0.006296004865345983,
+      "dsr_25_trials": 0.0016535679136072123,
+      "dsr_50_trials": 0.0006189366319163114,
+      "skew": -1.0365682130221592,
+      "kurtosis": 6.286408678009522,
+      "years_needed_one_trial": null,
+      "years_needed_after_trials": null,
+      "chance_of_a_false_winner_at_5pct": 0.7226104268781662
+    },
+    {
+      "series": "S&P 500 over cash (not a tried strategy)",
+      "months": 70,
+      "mean_a_year": 0.11341001373331067,
+      "vol_a_year": 0.1255848592856375,
+      "sharpe_a_year": 0.9030548298450876,
+      "t": 2.181084626958527,
+      "t_autocorr_adjusted": 2.550066453162309,
+      "psr": 0.9816235040989141,
+      "dsr_10_trials": null,
+      "dsr_25_trials": null,
+      "dsr_50_trials": null,
+      "skew": -0.18340372725833773,
+      "kurtosis": 2.603170736182369,
+      "years_needed_one_trial": 3.6499340304944976,
+      "years_needed_after_trials": 3.6499340304944976,
+      "chance_of_a_false_winner_at_5pct": 0.050000000000000044
+    }
+  ],
+  "capm": [
+    {
+      "series": "pod alone",
+      "alpha_a_year": 0.0028220043046011424,
+      "alpha_t": 0.11935919865053793,
+      "beta": 0.04527852479910896,
+      "beta_t": 0.6622448516855775,
+      "r2": 0.005669064678008762
+    },
+    {
+      "series": "overlay, base costs",
+      "alpha_a_year": 0.0028220043046010917,
+      "alpha_t": 0.11935919865053578,
+      "beta": 1.0452785247991079,
+      "beta_t": 15.288270205290058,
+      "r2": 0.7523836272555874
+    },
+    {
+      "series": "overlay, dear borrowing",
+      "alpha_a_year": -0.030547352695973647,
+      "alpha_t": -1.2921224807019358,
+      "beta": 1.0448303204037699,
+      "beta_t": 15.285071891825519,
+      "r2": 0.7518826778265122
+    }
+  ],
+  "risk": [
+    {
+      "series": "overlay, base costs",
+      "var_hist": 0.06983151295860772,
+      "es_hist": 0.07989414341979087,
+      "var_normal": 0.05893997567897666,
+      "es_normal": 0.07716363278163231,
+      "var_cornish_fisher": 0.06284664859394058,
+      "max_drawdown": -0.15326535066755553,
+      "longest_months_under_water": 11,
+      "worst_month": -0.0856487198860258
+    },
+    {
+      "series": "overlay, dear borrowing",
+      "var_hist": 0.0725323263365281,
+      "es_hist": 0.08269649531392903,
+      "var_normal": 0.061718981094198266,
+      "es_normal": 0.079941111353323,
+      "var_cornish_fisher": 0.0656380627271043,
+      "max_drawdown": -0.16072441341627952,
+      "longest_months_under_water": 24,
+      "worst_month": -0.0884269122190594
+    },
+    {
+      "series": "S&P 500",
+      "var_hist": 0.044934860488756126,
+      "es_hist": 0.06132671674001247,
+      "var_normal": 0.0474209451162354,
+      "es_normal": 0.06254985292089106,
+      "var_cornish_fisher": 0.049765669758312855,
+      "max_drawdown": -0.14380179565914986,
+      "longest_months_under_water": 17,
+      "worst_month": -0.08048853347630147
+    },
+    {
+      "series": "pod alone",
+      "var_hist": 0.024385950764047003,
+      "es_hist": 0.04775563343818873,
+      "var_normal": 0.03249027247267747,
+      "es_normal": 0.04159374464678784,
+      "var_cornish_fisher": 0.03731923596152008,
+      "max_drawdown": -0.09219274886473128,
+      "longest_months_under_water": 13,
+      "worst_month": -0.09219274886473126
+    }
+  ],
+  "kelly": [
+    {
+      "series": "S&P 500",
+      "kelly": 7.209661934983075,
+      "half_kelly": 3.6048309674915373,
+      "kelly_if_mean_one_se_lower": 3.9084504151414876,
+      "growth_a_year_at_1x": 0.13772155940077752,
+      "growth_a_year_at_kelly": 0.4410006160839973
+    },
+    {
+      "series": "overlay, base costs",
+      "kelly": 5.317511015128503,
+      "half_kelly": 2.6587555075642517,
+      "kelly_if_mean_one_se_lower": 2.576912657399719,
+      "growth_a_year_at_1x": 0.14213172534006832,
+      "growth_a_year_at_kelly": 0.3548620155493406
+    },
+    {
+      "series": "overlay, dear borrowing",
+      "kelly": 3.8539026136871803,
+      "half_kelly": 1.9269513068435902,
+      "kelly_if_mean_one_se_lower": 1.113074619532035,
+      "growth_a_year_at_1x": 0.10871344967246854,
+      "growth_a_year_at_kelly": 0.20164601933872991
+    }
+  ],
+  "vol_forecasts": {
+    "trailing 24 months (what the pod sizes with)": {
+      "months": 69,
+      "sd_of_z": 0.9398480078329309,
+      "share_beyond_2sd": 0.028985507246376812,
+      "qlike": -6.4578625623433075
+    },
+    "sample covariance, 252 days": {
+      "months": 70,
+      "sd_of_z": 1.0371488020957682,
+      "share_beyond_2sd": 0.04285714285714286,
+      "qlike": -6.492591995863434
+    },
+    "Ledoit-Wolf covariance, 252 days": {
+      "months": 70,
+      "sd_of_z": 1.074111056628842,
+      "share_beyond_2sd": 0.05714285714285714,
+      "qlike": -6.478016095357003
+    },
+    "EWMA daily, lambda 0.94": {
+      "months": 70,
+      "sd_of_z": 1.1156372711263054,
+      "share_beyond_2sd": 0.07142857142857142,
+      "qlike": -6.398060284632088
+    }
+  },
+  "book": {
+    "names": 237.42857142857142,
+    "vol_sample": 0.08221035536024517,
+    "vol_ledoit_wolf": 0.07970237540848309,
+    "shrinkage": 0.0810859434164676,
+    "pc1_share_of_stock_variance": 0.29725550123824984,
+    "pc1_share_of_book_variance": 0.026319139685412,
+    "condition_sample": 4.999352199641864e+297,
+    "condition_ledoit_wolf": 1303.8340296149154
+  },
+  "garch_daily_unit_book": {
+    "alpha": 0.04568359375,
+    "beta": 0.9394140625000003,
+    "persistence": 0.9850976562500002,
+    "half_life_days": 46.16518777146256
+  },
+  "regimes": {
+    "calm_daily_vol_a_year": 0.09973400391088741,
+    "rough_daily_vol_a_year": 0.2984780984062663,
+    "stay_calm": 0.9816192955755065,
+    "stay_rough": 0.955891357783311,
+    "months_calm": 46,
+    "months_rough": 24,
+    "pod_excess_calm_a_year": 0.01597292594951548,
+    "pod_excess_rough_a_year": -0.0074067343335525795,
+    "t_of_difference": 0.3043236568692274
+  },
+  "squeeze_bonferroni": {
+    "groups": 7,
+    "t_needed": 2.690109527158866,
+    "groups_passing": []
+  }
+}
