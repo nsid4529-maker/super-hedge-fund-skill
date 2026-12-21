@@ -81,7 +81,13 @@ beyond minimum odds, each-way and accumulator offers, Betfair's Expert Fee
 ```bash
 python3 -m paperbet.agent run      # one cycle: settle, pick, book, report
 python3 -m paperbet.agent report
+python3 -m paperbet.agent demo --start 2026-11-06 --weeks 6 --state-dir /tmp/demo
 ```
+
+`demo` replays past weeks of this season with a fresh £100: at each Tuesday
+and Friday it only sees the next few days' matches and results already played.
+A 6-week replay from 6 Nov 2026 is saved in
+[`agent_state/demo/DEMO.md`](agent_state/demo/DEMO.md).
 
 Twice a week (after football-data.co.uk publishes Tuesday and Friday
 fixtures) the agent settles finished paper bets against real results, then

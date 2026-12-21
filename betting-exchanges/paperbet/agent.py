@@ -312,7 +312,9 @@ class Agent:
     def take_offers(self, fixtures: list[Fixture]) -> None:
         c, cfg = self.cfg.commission, self.cfg
         offers = []
-        todo = [a for a in self.state.accounts.values() if not a.signup_done]
+        priced = {b for fx in fixtures for b in fx.back}
+        todo = [a for a in self.state.accounts.values()
+                if not a.signup_done and a.name in priced]
         for a in todo[: cfg.signups_per_run]:
             offers.append(("signup_qualifier", a, cfg.signup_qualifying_stake, cfg.hazard_per_signup))
         for a in self.state.accounts.values():
@@ -398,9 +400,50 @@ def report(state: State, cfg: AgentConfig, agent: Agent | None = None) -> str:
     return "\n".join(lines)
 
 
+def demo(start: date, weeks: int, state_dir: Path, fetch=_fetch_csv) -> str:
+    """Replay the agent over past weeks of this season: at each Tuesday and
+    Friday 7:23 PM it sees only matches due in the next few days (with the
+    pre-match prices football-data.co.uk recorded) and only results already
+    played. A fresh £100 paper bankroll; the real agent's state is untouched."""
+    cfg = AgentConfig()
+    rows: list[dict] = []
+    for div in cfg.leagues:
+        try:
+            got = fetch(RESULTS_URL.format(season=season_code(start), div=div))
+        except Exception:
+            continue
+        for r in got:
+            r["Div"] = div
+        rows.extend(got)
+    results = {}
+    for r in rows:
+        if r.get("FTR") in OUTCOMES and r.get("Date"):
+            results[(_key(div=r["Div"], d=_parse_date(r["Date"]).isoformat(),
+                          home=r["HomeTeam"], away=r["AwayTeam"]))] = (_parse_date(r["Date"]), r["FTR"])
+    state = State.new(cfg)
+    runs = []
+    day = start
+    while day < start + timedelta(weeks=weeks):
+        if day.weekday() in (1, 4):
+            now = datetime(day.year, day.month, day.day, 19, 23, tzinfo=UK_TZ)
+            horizon = day + timedelta(days=4)
+            upcoming = [r for r in rows if r.get("Date")
+                        and day <= _parse_date(r["Date"]) <= horizon]
+            known = {k: v for k, (d, v) in results.items() if d < day}
+            agent = Agent(cfg, state, random.Random(f"demo-{day}"), now)
+            agent.run(parse_fixtures(upcoming, cfg, now), known)
+            runs.append(report(state, cfg, agent).split("## Open bets")[0]
+                        .replace("# Paper matched-betting agent", f"# Run {state.runs}: {day:%a %d %b}"))
+        day += timedelta(days=1)
+    state.save(state_dir / "state.json")
+    return "\n\n".join(runs)
+
+
 def main(argv=None) -> None:
     p = argparse.ArgumentParser(description="Paper matched-betting agent")
-    p.add_argument("command", choices=["run", "report"])
+    p.add_argument("command", choices=["run", "report", "demo"])
+    p.add_argument("--start", help="demo: first day, e.g. 2026-11-03")
+    p.add_argument("--weeks", type=int, default=6, help="demo: how many weeks to replay")
     p.add_argument("--state-dir", type=Path, default=STATE_DIR)
     p.add_argument("--fixtures", type=Path, help="local fixtures.csv instead of downloading")
     p.add_argument("--now", help="pretend the time is this ISO datetime (testing)")
@@ -408,6 +451,13 @@ def main(argv=None) -> None:
     cfg = AgentConfig()
     path = a.state_dir / "state.json"
     state = State.load(path, cfg)
+    if a.command == "demo":
+        start = date.fromisoformat(a.start) if a.start else date.today() - timedelta(weeks=a.weeks)
+        text = demo(start, a.weeks, a.state_dir)
+        (a.state_dir).mkdir(parents=True, exist_ok=True)
+        (a.state_dir / "DEMO.md").write_text(text + "\n")
+        print(text)
+        return
     if a.command == "report":
         print(report(state, cfg))
         return

@@ -71,3 +71,23 @@ def test_state_round_trip(tmp_path):
     again = State.load(tmp_path / "s.json", cfg)
     assert again.cash == pytest.approx(state.cash, abs=0.01)
     assert [b.bet_id for b in again.bets] == [b.bet_id for b in state.bets]
+
+
+def test_demo_replays_without_peeking(tmp_path):
+    from datetime import date
+
+    from paperbet.agent import demo
+
+    def fake_fetch(url):
+        if "/E0.csv" not in url:
+            return []
+        r1 = _row("A", "B", "06/11/2026") | {"FTR": "H"}
+        r2 = _row("C", "D", "13/11/2026") | {"FTR": "A"}
+        return [r1, r2]
+
+    text = demo(date(2026, 11, 3), 2, tmp_path, fetch=fake_fetch)
+    assert "Run 1: Tue 03 Nov" in text
+    state = State.load(tmp_path / "state.json", AgentConfig())
+    first = [b for b in state.bets if b.home == "A"]
+    # booked before kick-off on 6 Nov, settled only after it was played
+    assert first and first[0].created < "2026-11-06" and first[0].status == "settled"
