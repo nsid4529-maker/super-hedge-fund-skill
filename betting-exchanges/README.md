@@ -113,4 +113,14 @@ It is wired in two places:
 
 Runs ten matched betting strategies side by side on real closing odds (UK bookmaker prices and Betfair Exchange), 500 runs each, with every strategy facing the same start date and offer list in a given run. It books like the paper agent: each day it picks among matches 1 to 4 days ahead, and a bet's stake and lay liability stay tied up until the day after the match. The offer list (35 UK bookmakers, £10-£50 sign-up free bets), reload frequency, restriction risk and slippage are assumptions, drawn afresh each run. Results are in `results/mb_compare/` for 8 weeks and 6 months, with £100 and £250 banks.
 
-Findings (21 Dec 2026, nine leagues 2024/25 to 2026/27): see the reports in `results/mb_compare/` and the brain's facts.md.
+Findings (21 Dec 2026, 500 runs, nine leagues 2024/25 to 2026/27). With £100 over 8 weeks the bank is the binding limit: the baseline (Betfair, free bets at odds 3-10) makes a median £288 and lets about 6 free bets expire for lack of cash, while free bets at odds 2-4 make £606 and beat the baseline in every paired run. Laying at Smarkets (2%) instead of Betfair adds about £27 over 8 weeks and £85 over 6 months (wins 71% and 89% of paired runs). Free bets at odds 6-15 and biggest-offers-first lose. With £250 or over 6 months cash matters less: Smarkets and low-odds free bets end up close (about £1,050-1,250 over 6 months). Sign-ups alone are worth about £500-600. Reload numbers depend most on the assumptions.
+
+## Risk checks (`paperbet/risk.py`, `RISKS.md`), 21 Dec 2026
+
+Pre-bet checks for the things that break a matched bet: palpable-error prices, rule mismatches between bookmaker and
+exchange, thin lay liquidity, stale prices and suspension near the start, exchange minimum stakes, restricted accounts,
+and money left at operators whose funds are not protected. Also a gate that rejects web pages saved as odds files.
+`python3 -m paperbet.risk agent_state agent_state_betfair` audits the live paper agents read-only. Since 21 Dec the agent
+runs `check_matched_bet` before booking every bet (a failed check skips the bet and is noted in the report) and runs the
+data gate on every download (a bad fixtures file stops the run before any state is saved). On the 12-month replay the
+checks blocked nothing, so past results are unchanged.
