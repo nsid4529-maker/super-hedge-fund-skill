@@ -10,3 +10,4 @@
 - 2026-12-21: Free-bet picker made cash-aware (shares free cash across waiting free bets); PR into `pod/betting`.
 - 2026-12-21: Per-strategy replay of last week (6 variants, £100 each); see facts.md.
 - 2026-12-21: PR 3 merged. Added parallel Betfair 5% agent; Betfair run 1: 2 qualifiers (Chelsea v Villa), equity £100, exposure £60.49.
+- 2026-12-21: 12-month replay (both agents) + bookmaker-price sanity filter; see facts.md.

@@ -141,3 +141,11 @@ def test_profiles_keep_separate_state(tmp_path, monkeypatch):
     A.main(["run", "--profile", "betfair", "--fixtures", str(fx), "--now", "2026-12-18T12:00"])
     state = A.State.load(tmp_path / "bf" / "state.json", A.AgentConfig())
     assert state.bets and all(b.commission == 0.05 for b in state.bets)
+
+
+def test_drops_bookmaker_price_far_above_market():
+    # Real case: Paddy Power 5.0 on PSG away when the market average was ~1.6
+    r = _row("A", "B")
+    r["PPA"] = "9.0"
+    fx = parse_fixtures([r], AgentConfig(), NOW)
+    assert "Paddy Power" not in fx[0].back and "Bet365" in fx[0].back
