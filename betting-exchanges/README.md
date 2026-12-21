@@ -180,3 +180,34 @@ functions that carry them out and the data they use. Code links are read from
 the source; role links are declared, and drawn dashed. Re-run it after
 changing the code: it fails if a role step points at a function that no
 longer exists.
+
+## Quant maths and the real-odds study
+
+`paperbet/quant.py` (no dependencies, tested in `tests/test_quant.py`) holds the
+probability and risk maths: margin removal (multiplicative, power, Shin),
+expected value, closing line value, Kelly and its growth rate, gambler's ruin,
+a bankroll Monte Carlo, drawdowns, VaR and expected shortfall, t-stats, bets
+needed to prove an edge, probabilistic and deflated Sharpe, exchange spread
+in ticks, a weighted-mid fair price, and the expected value of an arb once
+stale prices and voided bets are counted.
+
+It is wired in three places:
+- The simulator now skips a bookmaker arb unless its *expected* profit, after
+  the chance the price has gone and the chance the bookmaker voids the back
+  bet, is at least 20p (it used to look at the headline margin only). Reports
+  add value at risk and the average of the worst 5% of runs.
+- The paper agent's report checks realised profit against what was locked in,
+  and profit per £1 of capital tied up.
+- `python3 -m paperbet.study data/*.csv --out results/study` runs four tests on
+  real odds: which margin-removal method is most accurate, the
+  favourite-longshot bias, value betting against Pinnacle's margin-free price
+  (graded by deflated Sharpe and closing line value), and Kelly vs flat staking.
+  Results from 14,618 matches (2022/23 to 2025/26) are in `results/study/`.
+
+## Comparing matched betting strategies (`paperbet.mb_compare`)
+
+`python3 -m paperbet.mb_compare data/*_2425.csv data/*_2526.csv data/*_2627.csv --runs 500 --days 56 --bank 100`
+
+Runs ten matched betting strategies side by side on real closing odds (bookmaker prices and Betfair Exchange), 500 runs each, with every strategy facing the same start date and offer list in a given run. The offer list (35 UK bookmakers, £10-£50 sign-up free bets), reload frequency, restriction risk and slippage are assumptions, drawn afresh each run. Results are in `results/mb_compare/` for 8 weeks and 6 months, with £100 and £250 banks.
+
+Findings (Dec 2026): laying at Smarkets (2%) beats Betfair (5%) in about 85-90% of paired runs (+£35 over 8 weeks, +£70 over 6 months). Free bets at odds 6-15 lose because a £100 bank can't cover the lay liability. Biggest-offers-first only helps with a bigger bank. Sign-ups alone are worth about £600 at about £50 an hour; reloads roughly double the total over 6 months but at about £13-16 an hour, and depend most on the assumptions.

@@ -1,0 +1,189 @@
+{
+  "B1 back 70%+ favourites at Betfair close (2%)": {
+    "earlier": {
+      "bets": 369,
+      "return_per_1": -0.0016281842818428199,
+      "t": -0.05835308702782645
+    },
+    "held_out": {
+      "bets": 379,
+      "return_per_1": 0.019207387862796826,
+      "t": 0.712086723981384
+    },
+    "deflated_sharpe": 0.07714110792114015,
+    "passes": false
+  },
+  "B2 lay sub-10% longshots at Betfair close +1 tick (2%)": {
+    "earlier": {
+      "bets": 339,
+      "return_per_1": 0.07404129793510322,
+      "t": 0.3467540258130439
+    },
+    "held_out": {
+      "bets": 335,
+      "return_per_1": 0.216955223880597,
+      "t": 1.2292798659025885
+    },
+    "deflated_sharpe": 0.2170332590622679,
+    "passes": false
+  },
+  "B3 Kaunitz consensus rule, best UK bookmaker": {
+    "earlier": {
+      "bets": 2
+    },
+    "held_out": {
+      "bets": 0
+    },
+    "passes": false
+  },
+  "B4 over/under 2.5 at Bet365 vs Pinnacle, EV > 2%": {
+    "earlier": {
+      "bets": 25
+    },
+    "held_out": {
+      "bets": 10
+    },
+    "deflated_sharpe": 0.019745677853206245,
+    "passes": false
+  },
+  "B5 back every home team at Betfair close (2%)": {
+    "earlier": {
+      "bets": 3635,
+      "return_per_1": -0.03924693259972491,
+      "t": -1.7889304395031045
+    },
+    "held_out": {
+      "bets": 4925,
+      "return_per_1": -0.011172467005076151,
+      "t": -0.6067989546366481
+    },
+    "deflated_sharpe": 0.0002543806138921578,
+    "passes": false
+  },
+  "B6 back every away team": {
+    "earlier": {
+      "bets": 3635,
+      "return_per_1": 0.0002644291609353387,
+      "t": 0.00847223546221913
+    },
+    "held_out": {
+      "bets": 4925,
+      "return_per_1": -0.04507959390862945,
+      "t": -1.8408219622181503
+    },
+    "deflated_sharpe": 0.0007784196465092652,
+    "passes": false
+  },
+  "B7 back every draw": {
+    "earlier": {
+      "bets": 3635,
+      "return_per_1": -0.02845210453920221,
+      "t": -1.0025044742843927
+    },
+    "held_out": {
+      "bets": 4925,
+      "return_per_1": -0.020808852791878184,
+      "t": -0.8480416478799434
+    },
+    "deflated_sharpe": 0.0007778477256374927,
+    "passes": false
+  },
+  "B8 home, English Championship to League Two": {
+    "earlier": {
+      "bets": 1656,
+      "return_per_1": 0.010497826086956517,
+      "t": 0.3319803190116285
+    },
+    "held_out": {
+      "bets": 2258,
+      "return_per_1": -0.009522409211691773,
+      "t": -0.3712266346596398
+    },
+    "deflated_sharpe": 0.02543199950525199,
+    "passes": false
+  },
+  "B9 away, English Championship to League Two": {
+    "earlier": {
+      "bets": 1656,
+      "return_per_1": -0.06064468599033818,
+      "t": -1.5282827383538895
+    },
+    "held_out": {
+      "bets": 2258,
+      "return_per_1": -0.05512294065544731,
+      "t": -1.6227987375630872
+    },
+    "deflated_sharpe": 3.108935035206484e-05,
+    "passes": false
+  },
+  "B10 draw, English Championship to League Two": {
+    "earlier": {
+      "bets": 1656,
+      "return_per_1": -0.012139855072463776,
+      "t": -0.29882924386024035
+    },
+    "held_out": {
+      "bets": 2258,
+      "return_per_1": 0.002536758193091221,
+      "t": 0.07167202013101914
+    },
+    "deflated_sharpe": 0.020890450352720857,
+    "passes": false
+  },
+  "B11 home, top leagues": {
+    "earlier": {
+      "bets": 1979,
+      "return_per_1": -0.08087266296109147,
+      "t": -2.663131699064127
+    },
+    "held_out": {
+      "bets": 2667,
+      "return_per_1": -0.012569478815148116,
+      "t": -0.48038569343794885
+    },
+    "deflated_sharpe": 6.11505248823696e-05,
+    "passes": false
+  },
+  "B12 away, top leagues": {
+    "earlier": {
+      "bets": 1979,
+      "return_per_1": 0.051232339565437074,
+      "t": 1.0967837737127932
+    },
+    "held_out": {
+      "bets": 2667,
+      "return_per_1": -0.03657645294338208,
+      "t": -1.0478968950052072
+    },
+    "deflated_sharpe": 0.03053781571645453,
+    "passes": false
+  },
+  "B13 draw, top leagues": {
+    "earlier": {
+      "bets": 1979,
+      "return_per_1": -0.04210197069226883,
+      "t": -1.0651217214784192
+    },
+    "held_out": {
+      "bets": 2667,
+      "return_per_1": -0.04057427821522311,
+      "t": -1.1937158371974197
+    },
+    "deflated_sharpe": 0.0002990503741312489,
+    "passes": false
+  },
+  "B14 Bet365 2 Up on the favourite, half-time lower bound": {
+    "earlier": {
+      "bets": 380,
+      "return_per_1": -0.040956449823576616,
+      "t": -3.4246275659202925
+    },
+    "held_out": {
+      "bets": 508,
+      "return_per_1": -0.06496640011005303,
+      "t": -18.887316838146717
+    },
+    "deflated_sharpe": 0.00012666815427403444,
+    "passes": false
+  }
+}

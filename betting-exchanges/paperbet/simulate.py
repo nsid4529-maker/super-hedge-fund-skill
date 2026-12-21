@@ -16,6 +16,7 @@ import statistics
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
+from . import quant
 from .accounts import BookmakerAccounts, RestrictionConfig
 from .feeds.simulated import SimMarketConfig, SimulatedFeed
 from .ledger import Ledger
@@ -129,7 +130,10 @@ def summarise(results: list[RunResult], cfg: SimConfig) -> dict:
         "total_pnl": {"median": round(statistics.median(pnls), 2),
                       "p5": round(_pct(pnls, 0.05), 2),
                       "p95": round(_pct(pnls, 0.95), 2),
-                      "share_losing": round(sum(p < 0 for p in pnls) / len(pnls), 3)},
+                      "share_losing": round(sum(p < 0 for p in pnls) / len(pnls), 3),
+                      # Loss not exceeded in 95% of runs, and the average of the worst 5%.
+                      "var95": round(quant.var_es(pnls)[0], 2),
+                      "es95": round(quant.var_es(pnls)[1], 2)},
         "by_strategy": {},
         "median_commission_paid": round(statistics.median(r.commission_paid for r in results), 2),
         "median_max_drawdown": round(statistics.median(r.max_drawdown for r in results), 2),
@@ -146,6 +150,8 @@ def summarise(results: list[RunResult], cfg: SimConfig) -> dict:
             "p5": round(_pct(vals, 0.05), 2),
             "p95": round(_pct(vals, 0.95), 2),
             "median_trades": statistics.median(trades),
+            "share_losing": round(sum(v < 0 for v in vals) / len(vals), 3),
+            "es95": round(quant.var_es(vals)[1], 2),
             "median_stats": stats,
         }
     return out
@@ -162,16 +168,22 @@ def format_report(summary: dict) -> str:
         f"Total profit, median: £{t['median']:.2f}  (5th-95th percentile: "
         f"£{t['p5']:.2f} to £{t['p95']:.2f}); runs ending down: {t['share_losing']:.0%}",
         f"Median per week: £{t['median'] / weeks:.2f}",
+        ("" if "var95" not in t else
+         f"Value at risk (95%): £{t['var95']:.2f}; average loss in the worst 5% of runs: £{t['es95']:.2f}"
+         if t["var95"] > 0 else
+         f"Even the worst 5% of runs made money: £{-t['es95']:.2f} on average"),
         f"Median exchange commission paid: £{s['median_commission_paid']:.2f}",
         f"Median worst drawdown: £{s['median_max_drawdown']:.2f}",
         f"Bookmaker accounts restricted (median): {s['median_accounts_restricted']:.0f} "
         f"of {s['accounts_total']}",
         "",
-        f"{'Strategy':<22}{'Median £':>10}{'5th pct':>10}{'95th pct':>10}{'Trades':>8}",
+        f"{'Strategy':<22}{'Median £':>10}{'5th pct':>10}{'95th pct':>10}{'Trades':>8}"
+        f"{'Runs down':>11}",
     ]
     for name, v in s["by_strategy"].items():
         lines.append(f"{name:<22}{v['median_pnl']:>10.2f}{v['p5']:>10.2f}"
-                     f"{v['p95']:>10.2f}{v['median_trades']:>8.0f}")
+                     f"{v['p95']:>10.2f}{v['median_trades']:>8.0f}"
+                     f"{v.get('share_losing', 0):>11.0%}")
     lines.append("")
     for name, v in s["by_strategy"].items():
         st = v["median_stats"]

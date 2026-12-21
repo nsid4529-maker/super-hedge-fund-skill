@@ -1,0 +1,302 @@
+{
+  "matches": 14618,
+  "from": "2022-07-29",
+  "to": "2026-05-24",
+  "calibration": {
+    "AvgC": {
+      "matches": 14618,
+      "multiplicative": {
+        "log_loss": 0.9934616207806554,
+        "brier": 0.5933559920122324
+      },
+      "power": {
+        "log_loss": 0.9928728634049608,
+        "brier": 0.5930528570850547
+      },
+      "shin": {
+        "log_loss": 0.9929264823210903,
+        "brier": 0.5930844414018336
+      },
+      "avg_overround": 0.05617949815026973
+    },
+    "PSC": {
+      "matches": 12537,
+      "multiplicative": {
+        "log_loss": 0.9922085939641885,
+        "brier": 0.5925759505417165
+      },
+      "power": {
+        "log_loss": 0.9919406969208678,
+        "brier": 0.5924462687205632
+      },
+      "shin": {
+        "log_loss": 0.9919589329482362,
+        "brier": 0.5924582287659836
+      },
+      "avg_overround": 0.032183099889197576
+    }
+  },
+  "longshot_bias": [
+    {
+      "fair_prob_range": "0%-10%",
+      "selections": 875,
+      "implied": 0.07577264144755003,
+      "won": 0.053714285714285714,
+      "t_won_vs_implied": -2.8941505475614155,
+      "betfair_bets": 391,
+      "betfair_return": -0.10294117647058829,
+      "betfair_t": -0.5433315021887858
+    },
+    {
+      "fair_prob_range": "10%-20%",
+      "selections": 5004,
+      "implied": 0.16011070022830998,
+      "won": 0.14708233413269384,
+      "t_won_vs_implied": -2.602044938042666,
+      "betfair_bets": 2385,
+      "betfair_return": -0.09223270440251577,
+      "betfair_t": -2.018781691918713
+    },
+    {
+      "fair_prob_range": "20%-30%",
+      "selections": 17969,
+      "implied": 0.26008102414194445,
+      "won": 0.25443819912070786,
+      "t_won_vs_implied": -1.7367030095947182,
+      "betfair_bets": 8715,
+      "betfair_return": -0.053512048192771125,
+      "betfair_t": -3.0527521586396853
+    },
+    {
+      "fair_prob_range": "30%-40%",
+      "selections": 8362,
+      "implied": 0.3419995290739167,
+      "won": 0.34345850275053813,
+      "t_won_vs_implied": 0.2809534122398591,
+      "betfair_bets": 4053,
+      "betfair_return": -0.03471551936836915,
+      "betfair_t": -1.6476019182996895
+    },
+    {
+      "fair_prob_range": "40%-50%",
+      "selections": 5492,
+      "implied": 0.4461706157849992,
+      "won": 0.45611798980335033,
+      "t_won_vs_implied": 1.4800717318482424,
+      "betfair_bets": 2661,
+      "betfair_return": -0.017001503194287882,
+      "betfair_t": -0.817256811368905
+    },
+    {
+      "fair_prob_range": "50%-60%",
+      "selections": 3358,
+      "implied": 0.5454394412066443,
+      "won": 0.5598570577724836,
+      "t_won_vs_implied": 1.6830552287169371,
+      "betfair_bets": 1636,
+      "betfair_return": -0.02473899755501225,
+      "betfair_t": -1.14317545083765
+    },
+    {
+      "fair_prob_range": "60%-70%",
+      "selections": 1686,
+      "implied": 0.6444380985541409,
+      "won": 0.66429418742586,
+      "t_won_vs_implied": 1.726485107327936,
+      "betfair_bets": 807,
+      "betfair_return": -0.024328376703841408,
+      "betfair_t": -0.978799053778277
+    },
+    {
+      "fair_prob_range": "70%-100%",
+      "selections": 1108,
+      "implied": 0.7660936013021938,
+      "won": 0.7996389891696751,
+      "t_won_vs_implied": 2.7896460926923234,
+      "betfair_bets": 511,
+      "betfair_return": 0.005468688845401177,
+      "betfair_t": 0.24354086167300984
+    }
+  ],
+  "value_betting": {
+    "trials": 10,
+    "chance_of_a_false_winner": 0.4012630607616213,
+    "rules": [
+      {
+        "venue": "bookmaker",
+        "min_ev": 0.0,
+        "bets": 1942,
+        "avg_odds": 4.351040164778579,
+        "expected_ev": 0.017831835973833622,
+        "roi": -0.040880535530381054,
+        "t": -1.0460805721990465,
+        "psr": 0.1541830814875339,
+        "dsr": 0.005349648499843818,
+        "clv": 0.0017680545754974514,
+        "clv_t": 0.81255406303987,
+        "share_beating_close": 0.5381050463439753,
+        "bets_needed_at_this_roi": null,
+        "bets_needed_at_this_clv": 11294
+      },
+      {
+        "venue": "bookmaker",
+        "min_ev": 0.02,
+        "bets": 574,
+        "avg_odds": 6.0598606271777005,
+        "expected_ev": 0.04241259926213416,
+        "roi": -0.02219512195121951,
+        "t": -0.25100270877749836,
+        "psr": 0.402335396091361,
+        "dsr": 0.03592455441609327,
+        "clv": 0.010787396197226212,
+        "clv_t": 2.126065561018479,
+        "share_beating_close": 0.5853658536585366,
+        "bets_needed_at_this_roi": null,
+        "bets_needed_at_this_clv": 487
+      },
+      {
+        "venue": "bookmaker",
+        "min_ev": 0.04,
+        "bets": 213,
+        "avg_odds": 7.64112676056338,
+        "expected_ev": 0.06747989392522408,
+        "roi": -0.07399061032863849,
+        "t": -0.47900498158638727,
+        "psr": 0.32340864364816446,
+        "dsr": 0.02453949564557034,
+        "clv": 0.011781413648031024,
+        "clv_t": 1.2342796657659332,
+        "share_beating_close": 0.5633802816901409,
+        "bets_needed_at_this_roi": null,
+        "bets_needed_at_this_clv": 535
+      },
+      {
+        "venue": "bookmaker",
+        "min_ev": 0.06,
+        "bets": 95,
+        "avg_odds": 9.101684210526315,
+        "expected_ev": 0.0910905040952498,
+        "roi": -0.25315789473684214,
+        "t": -1.1418648337809063,
+        "psr": 0.16696458363485778,
+        "dsr": 0.010563667331105142,
+        "clv": 0.034065452270319076,
+        "clv_t": 2.0614498203792015,
+        "share_beating_close": 0.6210526315789474,
+        "bets_needed_at_this_roi": null,
+        "bets_needed_at_this_clv": 85
+      },
+      {
+        "venue": "bookmaker",
+        "min_ev": 0.08,
+        "bets": 44,
+        "avg_odds": 10.178409090909092,
+        "expected_ev": 0.11669126908796845,
+        "roi": -0.6022727272727273,
+        "t": -2.252274292831939,
+        "psr": 0.11788279727194123,
+        "dsr": 0.021479072827634393,
+        "clv": 0.031033425443356168,
+        "clv_t": 1.1680703141711488,
+        "share_beating_close": 0.6136363636363636,
+        "bets_needed_at_this_roi": null,
+        "bets_needed_at_this_clv": 122
+      },
+      {
+        "venue": "betfair",
+        "min_ev": 0.0,
+        "bets": 644,
+        "avg_odds": 6.903757763975156,
+        "expected_ev": 0.02411418398429521,
+        "roi": -0.044460403726708106,
+        "t": -0.5041330584677353,
+        "psr": 0.31369359355174004,
+        "dsr": 0.02260485635481041,
+        "clv": -0.016925889039966835,
+        "clv_t": -3.1513622486723083,
+        "share_beating_close": 0.42857142857142855,
+        "bets_needed_at_this_roi": null,
+        "bets_needed_at_this_clv": null
+      },
+      {
+        "venue": "betfair",
+        "min_ev": 0.02,
+        "bets": 252,
+        "avg_odds": 9.142182539682539,
+        "expected_ev": 0.04977012441208634,
+        "roi": -0.15883531746031748,
+        "t": -1.0784363832770443,
+        "psr": 0.16707780968385955,
+        "dsr": 0.008687114385700967,
+        "clv": -0.0006079163596002537,
+        "clv_t": -0.057495391148492295,
+        "share_beating_close": 0.4880952380952381,
+        "bets_needed_at_this_roi": null,
+        "bets_needed_at_this_clv": null
+      },
+      {
+        "venue": "betfair",
+        "min_ev": 0.04,
+        "bets": 126,
+        "avg_odds": 10.238095238095237,
+        "expected_ev": 0.0705070720517247,
+        "roi": -0.4350952380952381,
+        "t": -2.520653600261205,
+        "psr": 0.04190213413779603,
+        "dsr": 0.002450842377612006,
+        "clv": -0.002444213587971307,
+        "clv_t": -0.1396031215960483,
+        "share_beating_close": 0.47619047619047616,
+        "bets_needed_at_this_roi": null,
+        "bets_needed_at_this_clv": null
+      },
+      {
+        "venue": "betfair",
+        "min_ev": 0.06,
+        "bets": 68,
+        "avg_odds": 12.101029411764706,
+        "expected_ev": 0.08899640591091013,
+        "roi": -0.4221323529411765,
+        "t": -1.5516586537608792,
+        "psr": 0.13138477186610087,
+        "dsr": 0.011764206537649813,
+        "clv": -0.006266806708028355,
+        "clv_t": -0.22086385027844002,
+        "share_beating_close": 0.4117647058823529,
+        "bets_needed_at_this_roi": null,
+        "bets_needed_at_this_clv": null
+      },
+      {
+        "venue": "betfair",
+        "min_ev": 0.08,
+        "bets": 28
+      }
+    ]
+  },
+  "staking_bookmaker_4pct": {
+    "flat \u00a32": {
+      "final": 68.47999999999998,
+      "bets_placed": 213,
+      "max_drawdown": -0.48285757438453425,
+      "longest_bets_under_water": 119
+    },
+    "quarter Kelly": {
+      "final": 98.57610724826732,
+      "bets_placed": 7,
+      "max_drawdown": -0.08914281400680668,
+      "longest_bets_under_water": 7
+    },
+    "half Kelly": {
+      "final": 86.13549449544331,
+      "bets_placed": 27,
+      "max_drawdown": -0.23466168446357405,
+      "longest_bets_under_water": 27
+    },
+    "full Kelly": {
+      "final": 81.99212616161991,
+      "bets_placed": 136,
+      "max_drawdown": -0.5020043463361763,
+      "longest_bets_under_water": 98
+    }
+  }
+}
