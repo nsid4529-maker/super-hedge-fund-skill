@@ -10,6 +10,8 @@ Exact decisions by Siddarth, with dates.
 - 2026-12-21 2:52 PM: "Manage this strategy completely by yourself - track returns etc", "start with today". Returns ledger added.
 - 2026-12-21: "create two branches for each pod - make sure each has its own brain" -> this branch (`pod/betting`) with `brain/`.
 - 2026-12-21: Memory rules (apply to this brain): read memory before acting; keep facts, decisions, open loops and synthesis separate and indexed; save exact decisions, constraints and sources; never store secrets; update at the end of each task; flag conflicts and ask before overwriting.
+- 2026-12-21: Chose "Move both to pod/betting" (scheduled agent and PR 2 move to this branch).
+- 2026-12-21: "run daily": paper agent schedule changed from Tue + Fri to every day at 7:23 PM UK.
 
 ## Constraints
 - Paper only. Real betting is never done (not allowed).

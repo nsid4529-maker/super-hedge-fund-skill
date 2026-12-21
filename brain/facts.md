@@ -18,6 +18,7 @@ Raw facts and measured results. Each item: date, fact, source. Interpretation go
 
 ## Paper agent (`paperbet/agent.py`)
 - Paper matched betting on real fixtures.csv prices, £100 start, state in `betting-exchanges/agent_state/` (state.json, bets.csv, returns.csv, REPORT.md).
+- Schedule: scheduled task "Paper matched-betting agent", daily 7:23 PM UK (since 21 Dec 2026), runs on branch `pod/betting`. football-data.co.uk publishes fixtures.csv ~Tue/Fri, so most days only settle bets.
 - Bookmakers priced in 2026/27 data: Bet365, Bwin, Betfred, BetVictor, Paddy Power, Sky Bet (not William Hill or Betfair Sportsbook).
 - Demo replay 6 Nov - 15 Dec 2026: £100 -> £182.69 (sign-up free bets +£75).
 - Offers and account restrictions (gubbing) are assumptions, not data.

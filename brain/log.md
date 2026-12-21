@@ -6,3 +6,4 @@
 
 ## Tasks
 - 2026-12-21: Branch `pod/betting` created from `claude/project-thread-4v1jtq` at 066dfc1. Brain seeded from project notes, results and agent state.
+- 2026-12-21: Scheduled agent moved to `pod/betting` and set to daily; PR 2 retargeted here.
