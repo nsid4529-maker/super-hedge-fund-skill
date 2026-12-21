@@ -87,8 +87,8 @@ Twice a week (after football-data.co.uk publishes Tuesday and Friday
 fixtures) the agent settles finished paper bets against real results, then
 works through its offers: one £10-bet-get-£20 sign-up per UK bookmaker in the
 data, free bets once their qualifier settles, and occasional assumed £5
-reloads. For each it picks the real upcoming UK match that loses least (or
-keeps most), sizes the Betfair lay, and books it on paper from a £100
+reloads. For each it picks the real upcoming match that loses least (or
+keeps most) across UK and European leagues, sizes the Betfair lay, and books it on paper from a £100
 bankroll. State, a bet log and `REPORT.md` live in `agent_state/`.
 
 Prices and results are real; the offers and account restrictions are

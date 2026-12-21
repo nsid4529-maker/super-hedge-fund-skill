@@ -36,6 +36,10 @@ from .odds import free_bet_snr, hedge, move_ticks
 FIXTURES_URL = "https://www.football-data.co.uk/fixtures.csv"
 RESULTS_URL = "https://www.football-data.co.uk/mmz4281/{season}/{div}.csv"
 UK_DIVS = ("E0", "E1", "E2", "E3", "EC", "SC0", "SC1", "SC2", "SC3")
+# Every league in fixtures.csv. Matched betting is pure maths: any match a UK
+# bookmaker prices and Betfair Exchange lays at a sane price will do.
+ALL_DIVS = UK_DIVS + ("B1", "D1", "D2", "F1", "F2", "G1", "I1", "I2", "N1", "P1",
+                      "SP1", "SP2", "T1")
 OUTCOMES = ("H", "D", "A")
 UK_TZ = ZoneInfo("Europe/London")
 STATE_DIR = Path(__file__).resolve().parent.parent / "agent_state"
@@ -58,6 +62,7 @@ class AgentConfig:
     qualifying_odds: tuple[float, float] = (2.0, 5.0)
     free_bet_odds: tuple[float, float] = (3.0, 10.0)
     min_hours_ahead: float = 2.0         # don't pick matches about to start
+    leagues: tuple[str, ...] = ALL_DIVS  # set to UK_DIVS for UK football only
 
 
 @dataclass
@@ -201,7 +206,7 @@ def parse_fixtures(rows: list[dict], cfg: AgentConfig, now: datetime) -> list[Fi
     out = []
     for r in rows:
         div = (r.get("Div") or "").lstrip("\ufeff")
-        if div not in UK_DIVS or not r.get("Date"):
+        if div not in cfg.leagues or not r.get("Date"):
             continue
         d = _parse_date(r["Date"])
         hh, _, mm = (r.get("Time") or "15:00").partition(":")
@@ -427,7 +432,7 @@ def main(argv=None) -> None:
         for b in state.bets:
             w.writerow(asdict(b))
     print(text)
-    print(f"\n{len(fixtures)} usable upcoming UK fixtures.")
+    print(f"\n{len(fixtures)} usable upcoming fixtures.")
 
 
 if __name__ == "__main__":
