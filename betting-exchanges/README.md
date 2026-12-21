@@ -81,6 +81,7 @@ beyond minimum odds, each-way and accumulator offers, Betfair's Expert Fee
 ```bash
 python3 -m paperbet.agent run      # one cycle: settle, pick, book, report
 python3 -m paperbet.agent report
+python3 -m paperbet.agent run --profile betfair   # parallel agent laying at Betfair 5%
 python3 -m paperbet.agent demo --start 2026-11-06 --weeks 6 --state-dir /tmp/demo
 ```
 

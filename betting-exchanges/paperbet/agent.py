@@ -44,6 +44,12 @@ ALL_DIVS = UK_DIVS + ("B1", "D1", "D2", "F1", "F2", "G1", "I1", "I2", "N1", "P1"
 OUTCOMES = ("H", "D", "A")
 UK_TZ = ZoneInfo("Europe/London")
 STATE_DIR = Path(__file__).resolve().parent.parent / "agent_state"
+# Parallel paper agents (Siddarth, 21 Dec 2026: "commit both models").
+PROFILES = {
+    "smarkets": {"state_dir": STATE_DIR, "commission": 0.02, "exchange": "Smarkets"},
+    "betfair": {"state_dir": STATE_DIR.parent / "agent_state_betfair", "commission": 0.05,
+                "exchange": "Betfair"},
+}
 
 
 @dataclass
@@ -405,7 +411,8 @@ def report(state: State, cfg: AgentConfig, agent: Agent | None = None) -> str:
         lines.append("")
     if agent and agent.picks:
         lines += ["## New paper bets this run", "",
-                  "| Bet | Match (UK kick-off) | Back | Lay (Smarkets, at Betfair price) | Locked in |",
+                  f"| Bet | Match (UK kick-off) | Back | Lay ({'Betfair' if cfg.commission >= 0.05 else 'Smarkets'} "
+                  f"{cfg.commission:.0%}, at Betfair price) | Locked in |",
                   "|---|---|---|---|---|"]
         for b in agent.picks:
             fb = " free bet" if b.free_bet else ""
@@ -515,11 +522,17 @@ def main(argv=None) -> None:
     p.add_argument("command", choices=["run", "report", "demo"])
     p.add_argument("--start", help="demo: first day, e.g. 2026-11-03")
     p.add_argument("--weeks", type=int, default=6, help="demo: how many weeks to replay")
-    p.add_argument("--state-dir", type=Path, default=STATE_DIR)
+    p.add_argument("--profile", choices=sorted(PROFILES), default="smarkets",
+                   help="which paper agent: smarkets (main, 2%%) or betfair (parallel, 5%%)")
+    p.add_argument("--state-dir", type=Path, default=None, help="override the profile's state folder")
     p.add_argument("--fixtures", type=Path, help="local fixtures.csv instead of downloading")
     p.add_argument("--now", help="pretend the time is this ISO datetime (testing)")
     a = p.parse_args(argv)
-    cfg = AgentConfig()
+    prof = PROFILES[a.profile]
+    if a.state_dir is None:  # never let a demo touch a live agent's state
+        a.state_dir = (STATE_DIR.parent / f"demo_state_{a.profile}" if a.command == "demo"
+                       else prof["state_dir"])
+    cfg = AgentConfig(commission=prof["commission"])
     path = a.state_dir / "state.json"
     state = State.load(path, cfg)
     if a.command == "demo":
