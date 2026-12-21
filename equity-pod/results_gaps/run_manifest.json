@@ -1,0 +1,37 @@
+{
+ "time_utc": "2026-12-21T17:40:01+00:00",
+ "commit": "run on a staged copy outside git (branch code identical to this commit)",
+ "tree_clean": null,
+ "config": {
+  "target_vol": 0.1,
+  "max_leg": 2.0,
+  "stress_limit": 0.08,
+  "circuit_breaker": 0.12,
+  "hard_stop": 0.2,
+  "entry": 0.2,
+  "keep": 0.4,
+  "min_names": 20,
+  "warmup_months": 24,
+  "borrow": {
+   "IG": 0.005,
+   "HY": 0.015,
+   "US": 0.005
+  },
+  "financing_margin": 0.005,
+  "min_half_spread": {
+   "IG": 0.001,
+   "HY": 0.001,
+   "US": 0.0005
+  },
+  "vol_model": "trailing",
+  "ewma_halflife": 2.0,
+  "trade_fraction": 1.0,
+  "broker": null
+ },
+ "data": {
+  "adjusted.parquet": "ebcbeb267b215fed",
+  "fundamentals.parquet": "a511c8ff7ee74dc0",
+  "squeeze.parquet": "76b6dee25d7446a0"
+ },
+ "note": "gap_report: measurement only, frozen pod"
+}

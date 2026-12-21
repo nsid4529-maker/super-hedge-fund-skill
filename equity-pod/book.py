@@ -10,7 +10,14 @@ import numpy as np,pandas as pd
 
 CONFIG={'target_vol':.10,'max_leg':2.0,'stress_limit':.08,'circuit_breaker':.12,'hard_stop':.20,'entry':.20,'keep':.40,'min_names':20,'warmup_months':24,
         # Assumptions, not quotes: yearly fee to borrow a shorted name, and the margin paid over cash on borrowed money.
-        'borrow':{'IG':.005,'HY':.015,'US':.005},'financing_margin':.005,'min_half_spread':{'IG':.001,'HY':.001,'US':.0005}}
+        'borrow':{'IG':.005,'HY':.015,'US':.005},'financing_margin':.005,'min_half_spread':{'IG':.001,'HY':.001,'US':.0005},
+        # Options added 21 Dec 2026 from the fundamentals gap analysis. The defaults reproduce the frozen pod exactly; any other
+        # value is a pre-registered trial (results_edges/PREREGISTRATION.md) and must not be used for decisions until it passes.
+        'vol_model':'trailing',        # 'trailing' (24 months, equal weight) or 'ewma' (Moreira-Muir / Harvey et al. volatility targeting)
+        'ewma_halflife':2.,            # months, for vol_model='ewma'
+        'trade_fraction':1.,           # Garleanu-Pedersen: move only this share of the way to the target each month (1 = all the way)
+        'broker':None}                 # None, or {'capital':GBP,'per_share':0.0035,'min_order':0.35,'avg_price':150,'gbpusd':1.27}
+                                       # to add Interactive Brokers' per-order minimum commission (tiered pricing)
 # Written in advance and not tuned. 'stop' is the loss on one position since it was opened.
 RULES={'bar_months':3,'playbook':[(.05,.75),(.08,.50)]}
 
@@ -29,6 +36,20 @@ def legs(now,held,config):
     book=pd.concat([pd.Series(1/len(long),long),pd.Series(-scale/len(short),short)])
     return book/max(1,scale)
 
+def forecast_vol(past,config):
+    """Annualised volatility forecast of the unit book from its past monthly paper returns."""
+    if config.get('vol_model','trailing')=='ewma':
+        h=config.get('ewma_halflife',2.);x=past[-config['warmup_months']:];wts=.5**(np.arange(len(x))[::-1]/h)
+        m=(wts*x).sum()/wts.sum();return float(np.sqrt((wts*(x-m)**2).sum()/wts.sum()*len(x)/(len(x)-1))*12**.5)
+    return float(past[-config['warmup_months']:].std(ddof=1)*12**.5)
+
+def commission(trade,config):
+    """Broker commission as a share of capital per name traded: max(per-share fee, per-order minimum). Zero unless config['broker'] is set."""
+    b=config.get('broker')
+    if not b:return trade*0.
+    usd=trade*b['capital']*b.get('gbpusd',1.27);fee=np.maximum(usd/b.get('avg_price',150.)*b.get('per_share',.0035),b.get('min_order',.35))
+    return (fee*(trade>0))/(b['capital']*b.get('gbpusd',1.27))
+
 def simulate(d,cash,start,end,config=CONFIG,cost_multiplier=1.,stop=None):
     """cash: monthly cash return by month number. stop: per-position loss limit, which also turns on the discipline rules."""
     months={m:g.set_index('name') for m,g in d.groupby('month')}
@@ -40,7 +61,7 @@ def simulate(d,cash,start,end,config=CONFIG,cost_multiplier=1.,stop=None):
         unit=legs(now,unit,config)
         paper_now=float((unit*nxt.excess.reindex(unit.index).fillna(0)).sum())
         if m>=start-1:
-            past=np.array(paper);vol=past[-config['warmup_months']:].std(ddof=1)*12**.5;worst=-min(0,past.min())
+            past=np.array(paper);vol=forecast_vol(past,config);worst=-min(0,past.min())
             size=min(config['target_vol']/vol,config['max_leg'],config['stress_limit']/worst if worst else np.inf)
             drawdown=1-nav/high;stopped=stopped or drawdown>=config['hard_stop']
             cut=.5 if drawdown>=config['circuit_breaker'] else 1.;exits={}
@@ -60,11 +81,15 @@ def simulate(d,cash,start,end,config=CONFIG,cost_multiplier=1.,stop=None):
             if stop is not None:
                 losing=open_.index[open_.gain<0].intersection(target.index);same=losing[np.sign(target[losing])==np.sign(w[losing])]
                 target[same]=np.sign(target[same])*np.minimum(target[same].abs(),w[same].abs())  # never add to a loser
+            if config.get('trade_fraction',1.)<1:
+                allnames=w.index.union(target.index);f=config['trade_fraction']
+                target=w.reindex(allnames,fill_value=0)+f*(target.reindex(allnames,fill_value=0)-w.reindex(allnames,fill_value=0))
+                target=target[target.abs()>1e-6]
             target=target[target!=0]
             names=w.index.union(target.index);trade=(target.reindex(names,fill_value=0)-w.reindex(names,fill_value=0)).abs()
             info=now.reindex(names);floor=info.bucket.map(config['min_half_spread']).astype(float).fillna(max(config['min_half_spread'].values()))
             half=np.maximum(info.half_spread.astype(float).fillna(now.half_spread.median()),floor)
-            paid=trade*half*cost_multiplier
+            paid=(trade*half+commission(trade,config))*cost_multiplier
             got=nxt.excess.reindex(target.index);pnl=target*got.fillna(0)
             shorts=-target[target<0];longs=target[target>0]
             rate=now.bucket.map(config['borrow']).astype(float)

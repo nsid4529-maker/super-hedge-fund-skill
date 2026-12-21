@@ -45,3 +45,25 @@ square-root market impact. The report assumes 25 strategy versions were tried on
 `results_quant/`.
 
     python3 -B quant_report.py
+
+## Fundamentals gap checks (`gap_report.py`, `diagnostics.py`, `dataqa.py`, `runlog.py`), 21 Dec 2026
+
+Added after a review of what algorithmic trading books treat as fundamentals. Measurement only: the frozen pod is unchanged.
+
+- `dataqa.py`: gates that stop a run on bad inputs (HTML saved as data, stale prices, one-day spikes that reverse, filings
+  used before their filing date).
+- `diagnostics.py`: information coefficient and the fundamental law (IR ~ TC x IC x sqrt(breadth)); White's Reality Check,
+  Hansen's SPA and probability of backtest overfitting across all versions tried; factor attribution; a stop-rule check
+  (Kaminski and Lo); Barroso and Santa-Clara momentum scaling; a capacity table.
+- `runlog.py`: a manifest (commit, data hashes, config) beside each result; target and fill logging with implementation
+  shortfall for paper incubation; pre-declared kill rules.
+- `book.py` options (off by default): EWMA volatility targeting, partial trading toward the target, and Interactive Brokers'
+  per-order minimum commission. Any non-default value is a pre-registered trial (results_edges/PREREGISTRATION.md, round 5).
+
+Results (`results_gaps/`): the composite's monthly IC is 0.008 (t 0.35), well under the 0.019 needed just to pay 1.5% a
+year of costs, so no sizing or construction change can make the current signals pay. Reality Check p 0.09 and SPA p 0.17
+across the five versions tried. Pod returns are not positively autocorrelated, so stops have no theoretical support.
+With Interactive Brokers' $0.35 minimum, trading costs rise to 3.0% a year at £30k (Sharpe -0.27), 1.9% at £50k and
+1.0% at £100k.
+
+    python3 -B gap_report.py

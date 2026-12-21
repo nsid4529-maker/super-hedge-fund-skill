@@ -8,5 +8,11 @@
 - Data (`equity-pod/data/`, ~440 MB parquet/json) is not in git. It lives on Siddarth's Mac at ~/t212-research/pods/data. The Mac VM lacks pyarrow, so run the pod in a cloud container after staging data.
 - Earlier research outside pods/ (~/t212-research: backtest.py, risk_analysis.py, capital_scaling, equity_outperformance, etc.) not yet reviewed or brought into this branch.
 
+- Round 5 pre-registered options P1-P4 (EWMA vol targeting, momentum crash scaling, partial trading, no stops): test on forward paper incubation from Jan 2027.
+- Start paper incubation: log targets and fills with runlog.py each rebalance, rebalance on a fixed day away from month-end, kill rules in runlog.KILL_RULES. Not started.
+- Factor attribution against AQR factors (QMJ, BAB, HML-Devil, UMD) not yet run: AQR data library and jkpfactors.com not yet checked for reachability.
+- Delisting returns missing (Yahoo survivors only) and SEC first-reported vs restated values not checked.
+- Synthesis update of 21 Dec (pod can't pay costs below GBP 100k at IBKR) needs Siddarth's confirmation before the older synthesis text is replaced.
+
 ## Resolved
 - 2026-12-21: Net share issuance near miss: failed on 2013-2020 data; dropped.

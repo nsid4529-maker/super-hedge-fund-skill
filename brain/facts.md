@@ -28,3 +28,12 @@ Raw facts and measured results. Each item: date, fact, source. No interpretation
 ## Structural / arb-style (source `equity-pod/research/Structural edges and near misses.md`)
 - Small UK cash takeover deals: plausibly cash +2-5%/yr after stamp duty and occasional breaks; needs a disciplined rule set (written up in that file).
 - Low-coupon gilts (0.375% 2030, 0.25% 2031) outside an ISA: about +£145-170/yr per £10k vs cash for a 40% taxpayer. Not a pod trade, a personal-tax one.
+
+## Fundamentals gap checks, 21 Dec 2026 (source `equity-pod/results_gaps/`, `gap_report.py`)
+- Monthly information coefficient, Feb 2021 - Nov 2026 (69 months): composite 0.008 (t 0.35); momentum 0.007, low vol -0.005, value 0.015, quality -0.004, issuance 0.037 (t 2.35, but failed on 2013-2020).
+- IC needed just to pay 1.5%/yr costs at 10% vol, 20 independent bets a month, transfer coefficient 0.5: 0.019.
+- Across the five pod versions (base, E3-E6): White's Reality Check p 0.09, Hansen SPA p 0.17, probability of backtest overfitting 9%.
+- Pod monthly return autocorrelation -0.15 (se 0.12): no positive autocorrelation, so stop rules lack support (Kaminski and Lo 2014).
+- Interactive Brokers $0.35 per-order minimum (tiered): trading cost 3.0%/yr at GBP 30k (Sharpe -0.27), 1.9% at 50k (-0.12), 1.0% at 100k (-0.01), vs 0.19%/yr in the old spread-only model.
+- Data gates: 7 of 621 names flagged (4 one-day reversing jumps, 4 stale runs) in the 2017-2026 price table.
+- Edge-search trial count: 27 (tennis longshot test T1 added 21 Dec, failed). Round 5 options P1-P4 pre-registered, not run.
