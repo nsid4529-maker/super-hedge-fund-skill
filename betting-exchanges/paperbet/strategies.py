@@ -87,15 +87,27 @@ class Executor:
         return lay_odds, False
 
 
+def lay_value(lay_odds: float, commission: float) -> float:
+    """What a lay keeps per unit of back return: (1 - c) / (L - c).
+
+    A matched bet's profit (qualifier, free bet or arb) rises with this, so it
+    ranks exchanges correctly. Ranking by L - c alone does not: a Betfair lay at
+    3.0 with 5% (L - c = 2.95) looks better than Smarkets at 3.04 with 2%
+    (3.02), but on a £10 qualifier at 3.0 the first loses 34p and the second 26p.
+    """
+    return (1 - commission) / (lay_odds - commission)
+
+
 def _best_lay(quotes, venues) -> tuple[str, float, float] | None:
-    """Best exchange lay after commission: lowest (lay - commission)."""
-    best = None
+    """Exchange lay that keeps most after commission (highest lay_value)."""
+    best, best_v = None, None
     for name, q in quotes.items():
         v = venues[name]
         if not v.is_exchange or q.lay is None:
             continue
-        if best is None or q.lay - v.commission < best[1] - venues[best[0]].commission:
-            best = (name, q.lay, q.lay_size)
+        val = lay_value(q.lay, v.commission)
+        if best is None or val > best_v:
+            best, best_v = (name, q.lay, q.lay_size), val
     return best
 
 

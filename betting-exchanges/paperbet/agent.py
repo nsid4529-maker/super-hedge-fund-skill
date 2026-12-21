@@ -44,6 +44,7 @@ ALL_DIVS = UK_DIVS + ("B1", "D1", "D2", "F1", "F2", "G1", "I1", "I2", "N1", "P1"
 OUTCOMES = ("H", "D", "A")
 UK_TZ = ZoneInfo("Europe/London")
 STATE_DIR = Path(__file__).resolve().parent.parent / "agent_state"
+DEMO_DIR = STATE_DIR / "demo"
 
 
 @dataclass
@@ -502,20 +503,27 @@ def main(argv=None) -> None:
     p.add_argument("command", choices=["run", "report", "demo"])
     p.add_argument("--start", help="demo: first day, e.g. 2026-11-03")
     p.add_argument("--weeks", type=int, default=6, help="demo: how many weeks to replay")
-    p.add_argument("--state-dir", type=Path, default=STATE_DIR)
+    p.add_argument("--state-dir", type=Path,
+                   help=f"default {STATE_DIR} (demo: {DEMO_DIR}; demo refuses the live folder)")
     p.add_argument("--fixtures", type=Path, help="local fixtures.csv instead of downloading")
     p.add_argument("--now", help="pretend the time is this ISO datetime (testing)")
     a = p.parse_args(argv)
     cfg = AgentConfig()
-    path = a.state_dir / "state.json"
-    state = State.load(path, cfg)
     if a.command == "demo":
+        # The demo starts a fresh £100 replay and saves it: never over the live agent.
+        a.state_dir = a.state_dir or DEMO_DIR
+        if a.state_dir.resolve() == STATE_DIR.resolve():
+            p.error(f"demo would overwrite the live agent's state in {STATE_DIR}; "
+                    "pick another --state-dir")
         start = date.fromisoformat(a.start) if a.start else date.today() - timedelta(weeks=a.weeks)
         text = demo(start, a.weeks, a.state_dir)
         (a.state_dir).mkdir(parents=True, exist_ok=True)
         (a.state_dir / "DEMO.md").write_text(text + "\n")
         print(text)
         return
+    a.state_dir = a.state_dir or STATE_DIR
+    path = a.state_dir / "state.json"
+    state = State.load(path, cfg)
     if a.command == "report":
         print(report(state, cfg))
         return

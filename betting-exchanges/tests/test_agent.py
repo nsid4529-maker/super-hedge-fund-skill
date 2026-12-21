@@ -106,3 +106,18 @@ def test_returns_ledger_appends(tmp_path):
     assert len(rows) == 2 and rows[0]["equity"] == "100.0"
     assert float(rows[0]["open_exposure"]) > 0
     assert "Returns ledger" in returns_table(rows)
+
+
+def test_demo_never_writes_over_live_state(monkeypatch, tmp_path):
+    import paperbet.agent as ag
+    live = tmp_path / "agent_state"
+    monkeypatch.setattr(ag, "STATE_DIR", live)
+    monkeypatch.setattr(ag, "DEMO_DIR", live / "demo")
+    called = []
+    monkeypatch.setattr(ag, "demo", lambda start, weeks, d: called.append(d) or "demo")
+    with pytest.raises(SystemExit):
+        ag.main(["demo", "--state-dir", str(live)])
+    assert called == []
+    ag.main(["demo", "--start", "2026-11-03", "--weeks", "1"])
+    assert called == [live / "demo"]
+    assert not (live / "state.json").exists()
