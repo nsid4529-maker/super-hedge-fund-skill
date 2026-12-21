@@ -14,6 +14,7 @@ from .accounts import BookmakerAccounts
 from .ledger import InsufficientFunds, Ledger
 from .models import Event, Venue
 from .odds import equal_lay_stake, free_bet_snr, hedge, move_ticks
+from .quant import arb_ev, weighted_mid_prob
 
 
 @dataclass
@@ -28,7 +29,8 @@ class ExecConfig:
     mb_slip_prob: float = 0.1           # matched betting is less time-critical
     palp_prob: float = 0.02             # bookmaker voids an arb back bet
     min_margin: float = 0.005           # ignore arbs under 0.5%
-    min_expected_profit: float = 0.20   # ignore arbs worth less than 20p
+    min_expected_profit: float = 0.20   # ignore arbs worth less than 20p after
+                                        # stale prices and voids (quant.arb_ev)
     max_capital_fraction: float = 0.5   # most of free cash one arb can use
     min_exchange_stake: float = 1.0
     min_bookie_stake: float = 2.0
@@ -275,8 +277,17 @@ class BookieArb(_ArbBase):
             if (ev.event_id, sel) in used:
                 continue
             limit = self.accounts.max_stake(bookie)
-            stake = self._size(back, lay_odds, venues[exch].commission, 0.0, limit, lay_size)
-            if stake < cfg.min_bookie_stake or stake * m < cfg.min_expected_profit:
+            c = venues[exch].commission
+            stake = self._size(back, lay_odds, c, 0.0, limit, lay_size)
+            if stake < cfg.min_bookie_stake:
+                continue
+            # Expected value, not the headline margin: most arbs are gone by
+            # the time we act, and a voided back bet leaves the lay naked.
+            xq = ev.quotes[sel][exch]
+            p_win = weighted_mid_prob(xq.back, xq.lay, xq.back_size, xq.lay_size)
+            value, _ = arb_ev(m, stake, cfg.stale_prob, cfg.palp_prob,
+                              equal_lay_stake(stake, back, lay_odds, c), lay_odds, p_win, c)
+            if value < cfg.min_expected_profit:
                 continue
             used.add((ev.event_id, sel))
             before = self.stats.placed
@@ -312,7 +323,8 @@ class CrossExchangeArb(_ArbBase):
                 continue
             stake = self._size(back, lay, venues[y].commission, venues[x].commission,
                                back_size, lay_size)
-            if stake < cfg.min_exchange_stake or stake * m < cfg.min_expected_profit:
+            if (stake < cfg.min_exchange_stake
+                    or (1 - cfg.stale_prob) * stake * m < cfg.min_expected_profit):
                 continue
             used.add((ev.event_id, sel))
             self._execute(day, ev, sel, x, back, stake, y, lay, m, bookie=False)

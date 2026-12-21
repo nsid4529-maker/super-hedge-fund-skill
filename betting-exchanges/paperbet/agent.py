@@ -31,6 +31,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from .feeds.footballdata import UK_BOOKMAKERS, _f, _parse_date
+from . import quant
 from .odds import free_bet_snr, hedge, move_ticks
 
 FIXTURES_URL = "https://www.football-data.co.uk/fixtures.csv"
@@ -373,6 +374,16 @@ def report(state: State, cfg: AgentConfig, agent: Agent | None = None) -> str:
         f"{sum(len(a.free_bets) for a in state.accounts.values())}",
         "",
     ]
+    if settled:
+        # Hedged bets should pay what was locked in; any gap is slippage or a booking error.
+        gaps = [b.pnl - b.expected for b in settled]
+        lines += ["## Quant checks", "",
+                  f"- Locked in at placement: £{sum(b.expected for b in settled):.2f}; "
+                  f"realised: £{pnl:.2f} (gap £{sum(gaps):.2f}"
+                  + (f", t = {quant.t_stat(gaps):.1f}" if len(gaps) >= 5 and len(set(gaps)) > 1 else "")
+                  + ")",
+                  f"- Profit per £1 of capital tied up, all settled bets: {pnl / max(sum(b.capital for b in settled), 1e-9):.2%} "
+                  f"(cash is the binding limit with £{cfg.start_bankroll:.0f})", ""]
     if agent and agent.settled_now:
         lines += ["## Settled this run", "", "| Bet | Match | Pick | Result | P&L |", "|---|---|---|---|---|"]
         for b in agent.settled_now:

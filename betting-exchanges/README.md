@@ -180,3 +180,26 @@ functions that carry them out and the data they use. Code links are read from
 the source; role links are declared, and drawn dashed. Re-run it after
 changing the code: it fails if a role step points at a function that no
 longer exists.
+
+## Quant maths and the real-odds study
+
+`paperbet/quant.py` (no dependencies, tested in `tests/test_quant.py`) holds the
+probability and risk maths: margin removal (multiplicative, power, Shin),
+expected value, closing line value, Kelly and its growth rate, gambler's ruin,
+a bankroll Monte Carlo, drawdowns, VaR and expected shortfall, t-stats, bets
+needed to prove an edge, probabilistic and deflated Sharpe, exchange spread
+in ticks, a weighted-mid fair price, and the expected value of an arb once
+stale prices and voided bets are counted.
+
+It is wired in three places:
+- The simulator now skips a bookmaker arb unless its *expected* profit, after
+  the chance the price has gone and the chance the bookmaker voids the back
+  bet, is at least 20p (it used to look at the headline margin only). Reports
+  add value at risk and the average of the worst 5% of runs.
+- The paper agent's report checks realised profit against what was locked in,
+  and profit per £1 of capital tied up.
+- `python3 -m paperbet.study data/*.csv --out results/study` runs four tests on
+  real odds: which margin-removal method is most accurate, the
+  favourite-longshot bias, value betting against Pinnacle's margin-free price
+  (graded by deflated Sharpe and closing line value), and Kelly vs flat staking.
+  Results from 14,618 matches (2022/23 to 2025/26) are in `results/study/`.
