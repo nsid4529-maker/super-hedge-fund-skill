@@ -3,7 +3,6 @@ import math
 import pytest
 
 from paperbet import quant as q
-from paperbet.odds import LADDER
 
 
 def shin_prices(p, z):
@@ -70,16 +69,3 @@ def test_drawdown_and_var():
     assert q.drawdown([100, 110, 55, 60, 120]) == (pytest.approx(-0.5), 2)
     var, es = q.var_es([-10] * 5 + [1] * 95)
     assert var == 10 and es == 10
-
-
-def test_microstructure():
-    assert q.spread_ticks(2.0, 2.04, LADDER) == 2
-    assert q.weighted_mid_prob(2.0, 2.02, 100, 100) == pytest.approx((0.5 + 1 / 2.02) / 2)
-
-
-def test_arb_ev_counts_stale_prices_and_voids():
-    ev, sd = q.arb_ev(0.02, 50, 0.0, 0.0, 49, 2.0, 0.5, 0.05)
-    assert ev == pytest.approx(1.0) and sd == pytest.approx(0)
-    ev, sd = q.arb_ev(0.02, 50, 0.6, 0.02, 49, 2.0, 0.5, 0.05)
-    # 0.392 * £1 + 0.004 * £46.55 - 0.004 * £49: a 2% arb keeps well under half its value.
-    assert ev == pytest.approx(0.3822) and sd == pytest.approx(4.3032, abs=1e-4)

@@ -203,38 +203,3 @@ def psr(xs: list[float], benchmark: float = 0.0) -> float:
 def dsr(xs: list[float], trials: int) -> float:
     """Deflated Sharpe: PSR against the luckiest of `trials` worthless ideas."""
     return psr(xs, expected_max_sharpe(trials, 1 / math.sqrt(len(xs) - 1)))
-
-
-# -- Level 9: exchange microstructure -----------------------------------------
-
-def spread_ticks(back: float, lay: float, ladder: list[float]) -> int:
-    """Back-lay spread in Betfair ticks."""
-    import bisect
-    return bisect.bisect_left(ladder, lay - 1e-9) - bisect.bisect_left(ladder, back - 1e-9)
-
-
-def weighted_mid_prob(back: float, lay: float, back_size: float, lay_size: float) -> float:
-    """Exchange fair probability from the best prices, leaning toward the side
-    with more money waiting (as a weighted mid does in an order book)."""
-    pb, pl = 1 / back, 1 / lay
-    w = back_size / (back_size + lay_size) if back_size + lay_size > 0 else 0.5
-    return w * pl + (1 - w) * pb
-
-
-def arb_ev(margin: float, stake: float, p_stale: float, p_void: float,
-           lay_stake: float, lay_odds: float, p_win: float,
-           commission: float) -> tuple[float, float]:
-    """Expected profit and standard deviation of trying a bookmaker arb.
-
-    Both legs fill: +stake*margin. Price gone stale: 0. Bookmaker voids the
-    back bet (a "palpable error"): the lay is left unhedged, winning
-    lay_stake*(1-c) if the selection loses and costing lay_stake*(lay_odds-1)
-    if it wins (probability p_win).
-    """
-    p_ok = (1 - p_stale) * (1 - p_void)
-    p_naked = (1 - p_stale) * p_void
-    win, lose = lay_stake * (1 - commission), -lay_stake * (lay_odds - 1)
-    outcomes = [(p_ok, stake * margin), (p_naked * (1 - p_win), win), (p_naked * p_win, lose)]
-    ev = sum(p * x for p, x in outcomes)
-    var = sum(p * x * x for p, x in outcomes) - ev * ev
-    return ev, math.sqrt(max(var, 0.0))

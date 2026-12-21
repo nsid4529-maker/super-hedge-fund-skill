@@ -1,4 +1,4 @@
-"""paperbet: a paper-only simulator for UK betting exchange strategies.
+"""paperbet: paper-only UK matched betting agents and research on real odds.
 
 Nothing in this package places real bets or talks to a bookmaker or exchange
 account. All money is pretend.

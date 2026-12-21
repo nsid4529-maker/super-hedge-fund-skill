@@ -1,7 +1,7 @@
 [project]
 name = "paperbet"
 version = "0.1.0"
-description = "Paper-only simulator for UK betting exchange strategies"
+description = "Paper-only UK matched betting agents and research on real odds"
 requires-python = ">=3.11"
 
 [tool.pytest.ini_options]
