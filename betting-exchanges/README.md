@@ -203,3 +203,11 @@ It is wired in three places:
   favourite-longshot bias, value betting against Pinnacle's margin-free price
   (graded by deflated Sharpe and closing line value), and Kelly vs flat staking.
   Results from 14,618 matches (2022/23 to 2025/26) are in `results/study/`.
+
+## Comparing matched betting strategies (`paperbet.mb_compare`)
+
+`python3 -m paperbet.mb_compare data/*_2425.csv data/*_2526.csv data/*_2627.csv --runs 500 --days 56 --bank 100`
+
+Runs ten matched betting strategies side by side on real closing odds (bookmaker prices and Betfair Exchange), 500 runs each, with every strategy facing the same start date and offer list in a given run. The offer list (35 UK bookmakers, £10-£50 sign-up free bets), reload frequency, restriction risk and slippage are assumptions, drawn afresh each run. Results are in `results/mb_compare/` for 8 weeks and 6 months, with £100 and £250 banks.
+
+Findings (Dec 2026): laying at Smarkets (2%) beats Betfair (5%) in about 85-90% of paired runs (+£35 over 8 weeks, +£70 over 6 months). Free bets at odds 6-15 lose because a £100 bank can't cover the lay liability. Biggest-offers-first only helps with a bigger bank. Sign-ups alone are worth about £600 at about £50 an hour; reloads roughly double the total over 6 months but at about £13-16 an hour, and depend most on the assumptions.
