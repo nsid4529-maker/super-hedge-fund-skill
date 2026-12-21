@@ -26,7 +26,7 @@ def test_paper_bet_settles_to_locked_profit_both_ways():
         ag = Agent(cfg, state, random.Random(1), NOW)
         ag.take_offers(fixtures)
         bet = state.bets[0]
-        h = hedge(10, bet.back_odds, bet.lay_odds, 0.05)
+        h = hedge(10, bet.back_odds, bet.lay_odds, bet.commission)
         assert bet.expected == pytest.approx(h.locked_profit, abs=0.01)
         assert bet.settle(ftr) == pytest.approx(h.locked_profit, abs=0.02)
 
@@ -46,7 +46,7 @@ def test_full_cycle_qualifier_then_free_bet():
     assert all(b.status == "settled" for b in state.bets[:2])
     free = [b for b in state.bets if b.free_bet]
     assert len(free) == 2 and free[0].back_stake == cfg.signup_free_bet
-    snr = free_bet_snr(20, free[0].back_odds, free[0].lay_odds, 0.05)
+    snr = free_bet_snr(20, free[0].back_odds, free[0].lay_odds, free[0].commission)
     assert free[0].expected == pytest.approx(snr.locked_profit, abs=0.01)
     assert first.bookmaker in report(state, cfg, ag)
     # equity = start + settled pnl (open bets carry their reserved capital)

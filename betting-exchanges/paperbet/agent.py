@@ -49,7 +49,7 @@ STATE_DIR = Path(__file__).resolve().parent.parent / "agent_state"
 @dataclass
 class AgentConfig:
     start_bankroll: float = 100.0
-    commission: float = 0.05             # Betfair Exchange
+    commission: float = 0.02             # Smarkets (lays priced off Betfair Exchange, assumed to match); was Betfair 5% until 21 Dec 2026
     lay_ticks: int = 1                   # assumed lay = back + 1 tick
     max_exchange_gap: float = 0.05       # skip stale-looking exchange prices
     signup_qualifying_stake: float = 10.0
