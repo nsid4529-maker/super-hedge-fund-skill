@@ -128,12 +128,14 @@ class Sim:
         return Account(f"book{i}", self.rng.choice(BOOK_COLUMNS), size, 10.0 if size <= 30 else 20.0)
 
     def _lay(self, ex_back: float):
-        """Lay price one tick above the exchange back price, at the strategy's exchange."""
-        lay = move_ticks(ex_back, 1)
-        if self.rng.random() < self.w.slip_prob:
-            lay = move_ticks(lay, 1)
+        """Quoted lay price one tick above the exchange back price, at the strategy's exchange."""
         names = EXCHANGES if self.s.exchange == "best" else {self.s.exchange: EXCHANGES[self.s.exchange]}
-        return lay, min(names.values())
+        return move_ticks(ex_back, 1), min(names.values())
+
+    def _slip(self, lay: float) -> float:
+        """The lay may fill a tick worse. Drawn only for the match already chosen,
+        so the pick cannot dodge slippage by favouring candidates that didn't slip."""
+        return move_ticks(lay, 1) if self.rng.random() < self.w.slip_prob else lay
 
     def _pick(self, events, column, odds_range, score):
         best = None
@@ -148,7 +150,10 @@ class Sim:
                 v = score(back, lay, comm)
                 if best is None or v > best[0]:
                     best = (v, back, lay, comm)
-        return best
+        if best is None:
+            return None
+        v, back, lay, comm = best
+        return v, back, self._slip(lay), comm
 
     def _tie(self, d, amount):
         if amount > self.cash:
