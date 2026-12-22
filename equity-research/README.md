@@ -42,7 +42,7 @@ so the higher one is charged and `equity_at_low_financing` shows the result at t
 
 - **It has not been backtested.** Picks made today with today's knowledge can only be tested fairly from today.
 - An earlier rules-only fund on the same market failed: Sharpe over cash 0.11 before full costs.
-- Today's mix over the last 10 years moved about 0.55% for each 1% in world shares, with 13% volatility. It would have fallen about 13%
+- Today's mix over the last 10 years moved about 0.5% for each 1% in world shares, with 13% volatility. It would have fallen about 13%
   in the 2020 crash. These describe risk only: the past return of shares chosen today is hindsight.
 - A 50% market crash would cost about 27%, close to the 30% limit before any bad picks.
 - Even a real 3% a year edge would take decades to prove statistically. Judge the reasons as well as the profit.
@@ -55,3 +55,19 @@ so the higher one is charged and `equity_at_low_financing` shows the result at t
 - No current short interest or borrowing cost was found for TSCO, TRV or INTC. SKYD's EBITDA is an outside estimate.
 - ICE, V, CRM and TRV came from the separate [research round](https://claude.ai/artifact/W4gWDAXW88Zwk9k2pviB6x) and have no low/base/high values yet.
 - Alphabet was left out: it owns part of Anthropic, which makes the AI doing this research. Nvidia was left out over its financial-control problems.
+
+## Simulated year (added 22 December 2026)
+
+`python3 simulate.py --cache DIR` strings together random 21-day blocks from the last ten years, 20,000 times. World shares are assumed to earn 8% a year and cash 4%. Past average returns are not used, because the companies were chosen with hindsight.
+
+```
+20000 years, 2510 real days, seed 1. Betas: fund 0.50, small companies 1.18
+fund, no skill               avg £101.51  median £101.09  90% £86 to £119  lose money  46%  below cash  62%  below world  70%  lose 30%+  0.0%  30% fall on the way  0.1%
+world tracker                avg £107.80  median £107.84  90% £84 to £131  lose money  28%  below cash  39%  below world   0%  lose 30%+  0.5%  30% fall on the way  2.8%
+31 small companies           avg £107.71  median £105.89  90% £71 to £150  lose money  40%  below cash  47%  below world  56%  lose 30%+  4.5%  30% fall on the way 15.9%
+one small company (Monarch)  avg £107.95  median £103.64  90% £49 to £179  lose money  46%  below cash  50%  below world  56%  lose 30%+ 14.2%  30% fall on the way 40.8%
+fund, halfway                avg £104.68  median £104.20  90% £88 to £123  lose money  34%  below cash  49%  below world  60%  lose 30%+  0.0%  30% fall on the way  0.0%
+fund, our values             avg £107.85  median £107.39  90% £91 to £127  lose money  24%  below cash  37%  below world  47%  lose 30%+  0.0%  30% fall on the way  0.0%
+```
+
+The last ten years include 2020 but not a 2008-style crash, and only companies that survived, so large losses are likelier than shown, above all for small companies.
