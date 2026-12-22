@@ -45,6 +45,8 @@
     {"name": "Music royalties", "pod": "Alternatives", "status": "rejected",
      "branch": "claude/project-thread-sxzhxu", "path": "alternatives-pod",
      "note": "Returns depend on how fast songs fade, and the platforms are thin or unregulated."},
+    {"name": "Neural network crypto trading", "pod": "Crypto", "status": "rejected",
+     "note": "From a 2024 paper. Both pre-registered tests failed, and its headline accuracy of about 70% also shows up on random prices. Files are in the project folder, crypto-nn/."},
     {"name": "Net share issuance", "pod": "Equity", "status": "rejected",
      "branch": "pod/equity-long-short", "path": "equity-pod/research/round3",
      "note": "A near miss that failed on 2013-2020 data."},
