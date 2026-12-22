@@ -3,7 +3,7 @@
   python3 ledger.py            # fetch prices, replay every trade, rewrite state/
   python3 ledger.py --cache D  # reuse prices already saved in D
 
-Trades live in portfolio.csv. A trade decided on one day is filled at the first US close after it,
+Trades live in portfolio.csv, and crash cover (a put and a CDS index) in hedges.csv, priced by hedges.py. A trade decided on one day is filled at the first US close after it,
 so no pick is ever filled at a price that was already known. The whole history is replayed on every
 run, which keeps splits and dividends right; an earlier day whose equity moves is reported.
 Weights are a share of the fund's equity on the fill date. All values are in pounds.
@@ -20,6 +20,8 @@ from bisect import bisect_right
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+
+import hedges as H
 
 HERE = Path(__file__).parent
 START_CAPITAL = 100.0
@@ -109,7 +111,8 @@ def check(trades: list[Trade]) -> None:
             raise ValueError(f"{side} positions break the size limits")
 
 
-def replay(trades: list[Trade], prices: dict[str, Series], fx: Series, days: list[date]) -> list[dict]:
+def replay(trades: list[Trade], prices: dict[str, Series], fx: Series, days: list[date],
+           hedges: list[H.Hedge] = (), marks: dict | None = None) -> list[dict]:
     """Walk the market days in order, filling trades and marking the fund to each close."""
     cash, financing, rows, previous = START_CAPITAL, 0.0, [], None
     world = prices[WORLD]
@@ -119,7 +122,10 @@ def replay(trades: list[Trade], prices: dict[str, Series], fx: Series, days: lis
         rate = fx.on(day)
         held = [t for t in trades if t.open]
         return cash + sum(t.value(prices[t.ticker].on(day), rate) if t.side == "long"
-                          else t.gain(prices[t.ticker].on(day), rate) for t in held)
+                          else t.gain(prices[t.ticker].on(day), rate) for t in held) + hedge_value(day)
+
+    def hedge_value(day: date) -> float:
+        return sum(H.value(h, day, prices, marks) for h in hedges if h.open) / fx.on(day)
 
     for day in days:
         rate = fx.on(day)
@@ -159,11 +165,16 @@ def replay(trades: list[Trade], prices: dict[str, Series], fx: Series, days: lis
                 t.units, t.entry_date, t.entry_price, t.entry_value = amount * rate / price, day, price, amount
                 t.income -= cost
                 cash -= cost + (amount if t.side == "long" else 0)
+        size = equity(day) if hedges else 0.0
+        for h in hedges:
+            cash += H.step(h, day, previous, size, prices, marks, rate)
+        if fills or hedges:
             if cash < -1e-9:
                 raise ValueError(f"{day}: not enough cash for these trades")
 
         if start_day is None:
             if not any(t.open for t in trades):
+                previous = day
                 continue
             start_day, start_world, tracker_income = day, world.on(day) / rate, 0.0
         else:
@@ -181,7 +192,8 @@ def replay(trades: list[Trade], prices: dict[str, Series], fx: Series, days: lis
         longs, shorts, now = side_total("long"), side_total("short"), equity(day)
         rows.append({
             "date": day.isoformat(), "equity": now, "open_exposure": longs + shorts, "long_value": longs, "short_value": shorts,
-            "profit_longs": side_profit("long"), "profit_shorts": side_profit("short"), "short_financing_paid": financing,
+            "profit_longs": side_profit("long"), "profit_shorts": side_profit("short"),
+            "profit_hedges": sum(h.flows for h in hedges) + hedge_value(day), "short_financing_paid": financing,
             "equity_at_low_financing": now + financing * (1 - SHORT_FINANCING_LOW / SHORT_FINANCING),
             "gbpusd": rate, "world_tracker": tracker, "tracker_cash_mix": TRACKER_SHARE * tracker + (1 - TRACKER_SHARE) * deposit, "cash": deposit,
         })
@@ -263,11 +275,13 @@ def changed_history(path: Path, rows: list[dict]) -> list[str]:
             for d, v in old.items() if d not in new or abs(new[d] - v) > 0.011]
 
 
-def save(folder: Path, trades: list[Trade], prices: dict[str, Series], rows: list[dict], alerts: list[str]) -> None:
+def save(folder: Path, trades: list[Trade], prices: dict[str, Series], rows: list[dict], alerts: list[str],
+         hedges: list[H.Hedge] = (), marks: dict | None = None) -> None:
     folder.mkdir(exist_ok=True)
     waiting = [{"ticker": t.ticker, "side": t.side, "weight_pct": t.weight_pct} for t in trades if t.entry_date is None]
+    waiting += [{"ticker": h.id, "side": h.kind, "weight_pct": h.size_pct} for h in hedges if h.entry_date is None]
     state = {"start_capital": START_CAPITAL, "as_of": None, "equity": START_CAPITAL, "open_exposure": 0.0,
-             "positions": [], "waiting_to_fill": waiting, "alerts": alerts}
+             "positions": [], "hedges": [], "waiting_to_fill": waiting, "alerts": alerts}
     if rows:
         last = rows[-1]
         day, rate = date.fromisoformat(last["date"]), last["gbpusd"]
@@ -277,6 +291,11 @@ def save(folder: Path, trades: list[Trade], prices: dict[str, Series], rows: lis
             "entry_date": t.entry_date.isoformat(), "entry_price_usd": round(t.entry_price, 2),
             "price_usd": round(prices[t.ticker].on(day), 2),
             "profit": round(t.income + t.gain(prices[t.ticker].on(day), rate), 2)} for t in trades if t.open]
+        for h in (h for h in hedges if h.open):
+            worth = H.value(h, day, prices, marks) / rate
+            state["hedges"].append({"id": h.id, "kind": h.kind, "entry_date": h.entry_date.isoformat(), "covers": round(h.units * (
+                prices[h.underlying].on(day) if h.kind == "put" else 1) / rate, 2), "value": round(worth, 2),
+                "profit": round(h.flows + worth, 2)})
         with (folder / "returns.csv").open("w", newline="") as f:
             out = csv.DictWriter(f, list(last), lineterminator="\n")
             out.writeheader()
@@ -291,17 +310,21 @@ def main() -> None:
     if args.cache:
         args.cache.mkdir(parents=True, exist_ok=True)
     now, trades = datetime.now(timezone.utc), read_trades(HERE / "portfolio.csv")
-    prices = {t: fetch(t, args.cache, now) for t in sorted({WORLD, *(t.ticker for t in trades)})}
+    hedges, marks = H.read_hedges(HERE / "hedges.csv"), H.read_marks(HERE / "marks.csv")
+    wanted = {WORLD, *(t.ticker for t in trades), *(h.underlying for h in hedges if h.kind == "put")}
+    prices = {t: fetch(t, args.cache, now) for t in sorted(wanted)}
     fx = fetch(FX, args.cache, now)
     first = min(t.decided for t in trades)
-    rows = replay(trades, prices, fx, sorted(d for d in prices[WORLD].close if d > first))
+    rows = replay(trades, prices, fx, sorted(d for d in prices[WORLD].close if d > first), hedges, marks)
     alerts = changed_history(HERE / "state" / "returns.csv", rows) + warnings(trades, prices, rows)
-    save(HERE / "state", trades, prices, rows, alerts)
+    if rows:
+        alerts += H.alerts(hedges, marks, date.fromisoformat(rows[-1]["date"]))
+    save(HERE / "state", trades, prices, rows, alerts, hedges, marks)
     if not rows:
-        print(f"No US close since {first}. {len(trades)} trades will fill at the next one.")
+        print(f"No US close since {first}. {len(trades) + len(hedges)} trades will fill at the next one.")
         return
     r = rows[-1]
-    print(f"{r['date']}  fund £{r['equity']:.2f}  longs {r['profit_longs']:+.2f}  shorts {r['profit_shorts']:+.2f}  "
+    print(f"{r['date']}  fund £{r['equity']:.2f}  longs {r['profit_longs']:+.2f}  shorts {r['profit_shorts']:+.2f}  hedges {r['profit_hedges']:+.2f}  "
           f"(low short fee: £{r['equity_at_low_financing']:.2f})")
     print(f"compare  world tracker £{r['world_tracker']:.2f}  tracker/cash mix £{r['tracker_cash_mix']:.2f}  cash £{r['cash']:.2f}")
     for line in alerts:
