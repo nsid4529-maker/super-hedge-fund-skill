@@ -25,6 +25,7 @@ runs are unaffected. FUND.md is a snapshot: rerun `fund.py` after a pod run to r
 
 A strategy is `live paper`, `approved`, `awaiting decision`, `in research`, `shelved` or `rejected`. A `live paper` strategy
 needs a folder on its branch with a `returns.csv` (`ran_at`, `equity`, `open_exposure`) and a `state.json` (`bets`).
+A pod that pays money in over time adds `paid_in` and `index` columns, so payments don't count as profit.
 The register's `format` covers other layouts: `shares` for the Share Fund. For the takeover arb, set `"format": "deals"` and point `path` at `arb-pod/state` when it goes live.
 
 ## Decisions
@@ -39,3 +40,5 @@ The register's `format` covers other layouts: `shares` for the Share Fund. For t
   l/s equity - arb is limited so just focus on deep research on industry trends, financials, management, what historical
   data has showed us etc". Read as two funds under Sid Arb Fund, with matched betting carrying on past 21 January
   while real offers last.
+- 2026-12-22, Siddarth on the Share Fund: "Rebalancing should happen bimonthly. Total portfolio contribution is 500 per
+  month - assess on paper for a month". Read as £500 a month into the Share Fund and rebalancing twice a month.
