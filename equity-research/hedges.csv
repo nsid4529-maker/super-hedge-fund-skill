@@ -1,0 +1,3 @@
+id,kind,underlying,volatility,size_pct,strike_pct,expiry,decided,exit_decided,thesis
+SPY-put-Jun27,put,SPY,SPY_IV_JUN27,25,90,2027-06-17,2026-12-22,,"Crash cover. Pays once the S&P 500 is more than 10% below today's level"
+CDX-IG-Dec31,cds,CDX_IG_5Y,,50,,2031-12-20,2026-12-22,,"Crash cover. Gains when the market fears more defaults among 125 investment-grade US companies"
