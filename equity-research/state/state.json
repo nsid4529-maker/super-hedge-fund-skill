@@ -43,11 +43,6 @@
    "weight_pct": 7.0
   },
   {
-   "ticker": "CRM",
-   "side": "long",
-   "weight_pct": 7.0
-  },
-  {
    "ticker": "TPR",
    "side": "long",
    "weight_pct": 7.0
@@ -66,16 +61,6 @@
    "ticker": "MLM",
    "side": "short",
    "weight_pct": 5.0
-  },
-  {
-   "ticker": "TSCO",
-   "side": "short",
-   "weight_pct": 5.0
-  },
-  {
-   "ticker": "TRV",
-   "side": "short",
-   "weight_pct": 4.0
   },
   {
    "ticker": "INTC",
