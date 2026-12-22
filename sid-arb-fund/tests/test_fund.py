@@ -16,12 +16,11 @@ def strategy(name, **kw):
 
 
 def data(equity, exposure, bets):
-    return {"rows": [{"equity": str(equity), "open_exposure": str(exposure), "ran_at": "2026-12-22T19:23"}],
-            "open": bets}
+    return {"equity": equity, "exposure": exposure, "updated": "2026-12-22T19:23", "open": bets}
 
 
-def bet(capital, expected):
-    return {"home": "A", "away": "B", "match_date": "2026-12-26", "capital": capital, "expected": expected}
+def bet(capital, locked):
+    return {"label": "A v B (2026-12-26)", "capital": capital, "locked": locked}
 
 
 def test_register_is_complete():
@@ -50,8 +49,18 @@ def test_load_live_handles_missing_and_half_written_ledgers():
         fund.load_live(s, read=lambda b, p: "equity\n1\n" if p.endswith("csv") else None)
 
 
-def test_load_live_keeps_only_open_bets():
-    files = {"x/returns.csv": "ran_at,equity\nt1,100\nt2,101\n",
-             "x/state.json": json.dumps({"bets": [{"status": "open"}, {"status": "settled"}]})}
-    d = fund.load_live(strategy("x"), read=lambda b, p: files[p])
-    assert d["rows"][-1]["equity"] == "101" and len(d["open"]) == 1
+def test_load_live_reads_latest_row_and_open_bets():
+    b = {"home": "A", "away": "B", "match_date": "2026-12-26", "capital": 20, "expected": -0.5}
+    files = {"x/returns.csv": "ran_at,equity,open_exposure\nt1,100,0\nt2,101,20\n",
+             "x/state.json": json.dumps({"bets": [{**b, "status": "open"}, {**b, "status": "settled"}]})}
+    assert fund.load_live(strategy("x"), read=lambda _, p: files[p]) == {
+        "equity": 101, "exposure": 20, "updated": "t2",
+        "open": [{"label": "A v B (2026-12-26)", "capital": 20, "locked": -0.5}]}
+
+
+def test_load_live_reads_takeover_deals():
+    files = {"x/returns.csv": "date,equity,cash_only_benchmark,open,closed,bought\n2027-01-22,100.0,100.0,1,0,RFX.L\n",
+             "x/state.json": json.dumps({"cash": 90, "closed": [], "open": {
+                 "RFX.L": {"bought": "2027-01-22", "cost": 10.0, "shares": 1.5, "mark_p": 634}}})}
+    d = fund.load_live(strategy("x", format="deals"), read=lambda _, p: files[p])
+    assert d["exposure"] == 10 and d["open"][0]["label"] == "RFX.L (takeover)"
