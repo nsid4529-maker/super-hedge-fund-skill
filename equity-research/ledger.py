@@ -327,9 +327,7 @@ def warnings(trades: list[Trade], prices: dict[str, Series], rows: list[dict]) -
     peak = max(100.0, *(r["index"] for r in rows))      # the index ignores money paid in, which would hide a loss
     fall = 1 - rows[-1]["index"] / peak
     if fall >= 0.20:
-        out.append(f"Fund is {fall:.0%} below its peak. Close the shorts and move to a tracker or cash")
-    elif fall >= 0.12:
-        out.append(f"Fund is {fall:.0%} below its peak. Halve every position")
+        out.append(f"Fund is {fall:.0%} below its peak. Close any shorts and move to a tracker or cash")
     return out
 
 

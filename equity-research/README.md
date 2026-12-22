@@ -47,8 +47,9 @@ python3 -m pytest -q equity-research/tests
 - **Changes:** to close a trade, fill in `exit_decided`. To resize, close it and add a new row. Never edit an old row's date or size.
 - **Review a position** when a "what would prove it wrong" fact happens, a long falls 20%, or a short rises 15%. Halve or close a
   short that rises 30%. The ledger prints these; it never trades by itself.
-- **Fund losses:** halve positions at 12% below the peak. At 20%, close any shorts and move to a tracker or cash.
-  **With the tracker, the 12% line would be reached in about 4 years in 10 and the 20% line in about 1 in 10**, and the simulations below do not apply it.
+- **Fund losses:** at 20% below the peak, close any shorts and move to a tracker or cash. That line would be reached in about 1 year in 10,
+  and the simulations below do not apply it. Siddarth agreed on 22 December to drop an earlier rule that halved positions at 12%, which
+  would have triggered in about 4 years in 10.
 
 ## Crash cover (added 22 December 2026)
 

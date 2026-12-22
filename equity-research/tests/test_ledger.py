@@ -96,7 +96,9 @@ def test_warnings():
     assert "Halve or close" in out and "over the limit" in out
     t = trade(weight=80)
     a = series(100, 100, 100, 100, 70)
-    assert "Close the shorts" in " ".join(L.warnings([t], {"AAA": a}, run([t], a)))
+    assert "Close any shorts" in " ".join(L.warnings([t], {"AAA": a}, run([t], a)))
+    a = series(100, 100, 100, 100, 82)
+    assert not L.warnings([t := trade(weight=9)], {"AAA": a}, run([t], a))
 
 
 def test_todays_bar_is_ignored_until_the_close():
