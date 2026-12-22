@@ -49,6 +49,10 @@ PROFILES = {
     "smarkets": {"state_dir": STATE_DIR, "commission": 0.02, "exchange": "Smarkets"},
     "betfair": {"state_dir": STATE_DIR.parent / "agent_state_betfair", "commission": 0.05,
                 "exchange": "Betfair"},
+    # Two-week copyable trial (Siddarth, 22 Dec 2026): real offers only, no assumed
+    # reloads or restrictions, and every pick carries the worst odds at which it still works.
+    "trial": {"state_dir": STATE_DIR.parent / "agent_state_trial", "commission": 0.02,
+              "exchange": "Smarkets", "trial": True},
 }
 
 
@@ -83,6 +87,17 @@ class AgentConfig:
     # then it needs to change". After this date the agent takes no new offers;
     # it only uses free bets already earned and settles what is open.
     phase_end: str | None = "2027-01-21"
+    # Trial mode: real offers (name -> offers.Offer) instead of assumed ones, and the
+    # tolerances behind each pick's "worst odds that still work".
+    offers: dict | None = None
+    copy_slack_frac: float = 0.05        # a copied pick may lock in at most 5% of its stake
+                                         # (50p per £10) less than planned
+
+
+def trial_config(commission: float = 0.02) -> "AgentConfig":
+    from .offers import REAL_OFFERS
+    return AgentConfig(commission=commission, offers=REAL_OFFERS, reload_prob_per_day=0.0,
+                       hazard_per_signup=0.0, hazard_per_reload=0.0, phase_end="2027-01-05")
 
 
 @dataclass
@@ -290,7 +305,13 @@ class Agent:
             b.status, b.settled = "settled", self.now.isoformat()[:10]
             self.state.cash += b.capital + b.pnl
             self.settled_now.append(b)
-            if b.kind.endswith("qualifier"):
+            if b.kind.endswith("qualifier") and self.cfg.offers:
+                offer = self.cfg.offers[b.bookmaker]
+                expires = (self.now.date() + timedelta(days=offer.expiry_days)).isoformat()
+                for amt in offer.free_bets:
+                    self.state.accounts[b.bookmaker].free_bets.append(
+                        {"amount": amt, "kind": "signup", "from_bet": b.bet_id, "expires": expires})
+            elif b.kind.endswith("qualifier"):
                 acc = self.state.accounts[b.bookmaker]
                 amount = (self.cfg.signup_free_bet if b.kind.startswith("signup")
                           else self.cfg.reload_free_bet)
@@ -365,6 +386,10 @@ class Agent:
     def use_free_bets(self, fixtures: list[Fixture]) -> None:
         c, cfg = self.cfg.commission, self.cfg
         keep = lambda b, l: free_bet_snr(1, b, l, c).locked_profit
+        for acc in self.state.accounts.values():  # drop free bets that ran out before a match fitted
+            for fb in [f for f in acc.free_bets if f.get("expires", "9999") < self.now.date().isoformat()]:
+                acc.free_bets.remove(fb)
+                self.notes.append(f"Free bet £{fb['amount']:.0f} at {acc.name} expired unused ({fb['expires']})")
         # Only free bets with a usable match this run take a share of the cash.
         waiting = [(acc, fb) for acc in self.state.accounts.values() for fb in acc.free_bets
                    if self._best(acc.name, fixtures, cfg.free_bet_odds, keep) is not None]
@@ -394,19 +419,24 @@ class Agent:
         offers = []
         priced = {b for fx in fixtures for b in fx.back}
         todo = [a for a in self.state.accounts.values()
-                if not a.signup_done and a.name in priced]
+                if not a.signup_done and a.name in priced
+                and (cfg.offers is None or a.name in cfg.offers)]
         week_ago = (self.now - timedelta(days=7)).isoformat()[:16]
         recent = sum(b.kind == "signup_qualifier" and b.created >= week_ago for b in self.state.bets)
         allowed = max(0, min(cfg.signups_per_run, cfg.signups_per_week - recent))
         for a in todo[:allowed]:
-            offers.append(("signup_qualifier", a, cfg.signup_qualifying_stake, cfg.hazard_per_signup))
+            stake = cfg.offers[a.name].qual_stake if cfg.offers else cfg.signup_qualifying_stake
+            offers.append(("signup_qualifier", a, stake, cfg.hazard_per_signup))
         # Chance of at least one reload since the last run, at a fixed daily rate.
         p_reload = 1 - (1 - cfg.reload_prob_per_day) ** self._days_since_last_run()
         for a in self.state.accounts.values():
             if a.signup_done and not a.restricted and self._chance(a.name, "reload") < p_reload:
                 offers.append(("reload_qualifier", a, cfg.reload_qualifying_stake, cfg.hazard_per_reload))
         for kind, acc, stake, hazard in offers:
-            pick = self._best(acc.name, fixtures, cfg.qualifying_odds,
+            lo, hi = cfg.qualifying_odds
+            if cfg.offers and acc.name in cfg.offers:
+                lo = max(lo, cfg.offers[acc.name].qual_min_odds)
+            pick = self._best(acc.name, fixtures, (lo, hi),
                               lambda b, l: hedge(1, b, l, c).locked_profit)
             if pick is None:
                 self.notes.append(f"No suitable match for {kind} at {acc.name}")
@@ -451,7 +481,9 @@ def report(state: State, cfg: AgentConfig, agent: Agent | None = None) -> str:
         "# Paper matched-betting agent",
         "",
         "Pretend money only. Real prices and results from football-data.co.uk; "
-        "offers and account restrictions are assumed. Prices are football-data's "
+        + ("offers are real UK sign-ups checked 21 Dec 2026 (no assumed reloads or restrictions). "
+           if cfg.offers else "offers and account restrictions are assumed. ") +
+        "Prices are football-data's "
         "Tuesday/Friday snapshot, so on other days they can be up to 4 days old: "
         "real prices will have moved.",
         "",
@@ -504,6 +536,69 @@ def report(state: State, cfg: AgentConfig, agent: Agent | None = None) -> str:
     if agent and agent.notes:
         lines += ["## Notes", ""] + [f"- {n}" for n in agent.notes] + [""]
     return "\n".join(lines)
+
+
+def _locked(b: PaperBet, back: float, lay: float, c: float) -> float:
+    if b.free_bet:
+        return free_bet_snr(b.back_stake, back, lay, c).locked_profit
+    return hedge(b.back_stake, back, lay, c).locked_profit
+
+
+def worst_odds(b: PaperBet, cfg: AgentConfig) -> tuple[float, float, float]:
+    """The worst prices at which a pick still works: (lowest back odds with the planned
+    lay, highest lay odds with the planned back, the floor it must lock in). The floor is
+    the planned locked-in amount less copy_slack_frac of the stake."""
+    c = b.commission
+    floor = round(b.expected - cfg.copy_slack_frac * b.back_stake, 2)
+    lo_back = b.back_odds
+    while True:
+        nxt = move_ticks(lo_back, -1)
+        if nxt >= lo_back or nxt < 1.01 or _locked(b, nxt, b.lay_odds, c) < floor:
+            break
+        lo_back = nxt
+    if cfg.offers and not b.free_bet and b.bookmaker in cfg.offers:
+        lo_back = max(lo_back, cfg.offers[b.bookmaker].qual_min_odds)
+    hi_lay = b.lay_odds
+    while True:
+        nxt = move_ticks(hi_lay, 1)
+        if nxt <= hi_lay or _locked(b, b.back_odds, nxt, c) < floor:
+            break
+        hi_lay = nxt
+    return lo_back, hi_lay, floor
+
+
+def copy_sheet(state: State, cfg: AgentConfig, prices_from: str) -> str:
+    """Instructions a person could follow to copy the open paper picks by hand."""
+    open_ = [b for b in state.bets if b.status == "open"]
+    L = ["# Trial picks: how to copy them by hand", "",
+         "**Paper trial, 22 Dec 2026 to 5 Jan 2027. Nothing here is a real bet.** Prices come from "
+         f"football-data.co.uk's twice-weekly snapshot ({prices_from}), so they will have moved. "
+         "Each pick only works within the limits below: check both live prices first, and skip it if either is outside.",
+         "",
+         "For every pick: 1) read the offer terms on the bookmaker's own site; 2) check the Smarkets lay price is at or "
+         "under the max and has enough money waiting; 3) **place the lay first**, then the back straight away; "
+         "4) recompute the lay stake from the live prices with the formula shown.", ""]
+    if not open_:
+        return "\n".join(L + ["No open picks right now.", ""])
+    L += ["| # | Match (UK kick-off) | Bookmaker bet | Back odds at least | Smarkets lay | Lay odds at most | Locks in (planned) | Worst case |",
+          "|---|---|---|---|---|---|---|---|"]
+    for b in open_:
+        lo_back, hi_lay, floor = worst_odds(b, cfg)
+        kind = "free bet (stake not returned)" if b.free_bet else "qualifying bet"
+        L.append(f"| {b.bet_id} | {b.home} v {b.away} ({b.kickoff}) | £{b.back_stake:.2f} {kind} on {_sel(b)} at "
+                 f"{b.bookmaker}, planned {b.back_odds} | {lo_back} | £{b.lay_stake:.2f} on {_sel(b)} at {b.lay_odds} | "
+                 f"{hi_lay} | £{b.expected:.2f} | £{floor:.2f} |")
+    c = cfg.commission
+    L += ["", f"Lay stake formula (commission {c:.0%}): qualifying bet = back stake x back odds / (lay odds - {c}); "
+          f"free bet = free bet x (back odds - 1) / (lay odds - {c}).", ""]
+    if cfg.offers:
+        L += ["## Offer terms used (checked 21 Dec 2026 on comparison sites; confirm on the bookmaker's site)", ""]
+        for name in sorted({b.bookmaker for b in open_} & set(cfg.offers)):
+            o = cfg.offers[name]
+            extra = f" Unverified: {'; '.join(o.unverified)}." if o.unverified else ""
+            L.append(f"- **{name}**: {o.terms}{extra}")
+        L.append("")
+    return "\n".join(L)
 
 
 def demo(start: date, weeks: int, state_dir: Path, fetch=_fetch_csv) -> str:
@@ -611,7 +706,7 @@ def main(argv=None) -> None:
         live = {Path(v["state_dir"]).resolve() for v in PROFILES.values()}
         if a.state_dir.resolve() in live:
             p.error(f"demo would overwrite a live agent's state in {a.state_dir}; pick another --state-dir")
-    cfg = AgentConfig(commission=prof["commission"])
+    cfg = trial_config(prof["commission"]) if prof.get("trial") else AgentConfig(commission=prof["commission"])
     path = a.state_dir / "state.json"
     state = State.load(path, cfg)
     if a.command == "demo":
@@ -641,6 +736,9 @@ def main(argv=None) -> None:
     rows = append_returns(a.state_dir / "returns.csv", returns_row(state, cfg, agent))
     text = report(state, cfg, agent) + "\n" + returns_table(rows)
     (a.state_dir / "REPORT.md").write_text(text + "\n")
+    if cfg.offers:
+        stamp = (f"local file {a.fixtures.name}" if a.fixtures else f"downloaded {now:%a %d %b %H:%M} UTC")
+        (a.state_dir / "COPY.md").write_text(copy_sheet(state, cfg, stamp) + "\n")
     with open(a.state_dir / "bets.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(asdict(state.bets[0]).keys()) if state.bets else ["bet_id"])
         w.writeheader()

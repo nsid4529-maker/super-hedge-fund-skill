@@ -1,6 +1,9 @@
 # Open loops (betting pod)
 
 ## Open
+- Two-week copyable trial runs 22 Dec 2026 to 5 Jan 2027 (`--profile trial`). Review on 5 Jan: realised vs planned, offers that differed from their listed terms, picks that would have failed the worst-odds check.
+- Fresher prices for copying: The Odds API network secret holds an invalid key; Siddarth would need to re-save the raw key. Until then, picks rely on the worst-odds limits.
+- Trial offers marked "unverified" (token splits, Bet365 min odds/expiry, BetVictor markets): confirm on the bookmakers' sites.
 - Phase 2 for after 2027-01-21: Siddarth asked to simulate options 1 and 2 (21 Dec). Option 1 (lay football outsiders) done: small edge, t 1.90, not proven. Option 2 (horse racing outsiders on Betfair BSP) waits for Siddarth to download the daily files to ~/betfair-bsp (Terminal command given in the thread). Then compare and he picks.
 - Chelsea v Aston Villa (21 Dec) qualifiers: results may lag in the results file; free bets follow once settled.
 
