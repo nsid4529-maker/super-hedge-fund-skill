@@ -79,3 +79,18 @@ def test_the_real_files_load():
     marks = H.read_marks(here / "marks.csv")
     for h in H.read_hedges(here / "hedges.csv"):
         assert H.latest(marks[h.volatility or h.underlying], h.decided)[1] < 1
+
+
+def test_resizing_cover_at_the_same_price_costs_only_dealing(monkeypatch):
+    monkeypatch.setattr(H, "PUT_COST", 0.0)
+    monkeypatch.setattr(H, "CDS_COST", 0.0)
+    monkeypatch.setattr(H, "ROLL", 0.0)
+    for kind in ("put", "cds"):
+        h = book(kind)
+        run(h)
+        prices, marks = {"SPY": L.Series(dict(zip(D, (100,) * 5)))}, {"IV": {D[0]: 0.2}, "CDX": {D[0]: 0.009}}
+        for equity in (200, 50):
+            before = h.flows + H.value(h, D[4], prices, marks) / 1.25
+            H.resize(h, D[4], equity, prices, marks, 1.25, 0.05)
+            assert h.flows + H.value(h, D[4], prices, marks) / 1.25 == pytest.approx(before)
+            assert h.units == pytest.approx(equity * 0.5 * 1.25 / (100 if kind == "put" else 1))
