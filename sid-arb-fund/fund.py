@@ -20,6 +20,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 STATUSES = {
     "live paper": "Live on paper",
+    "approved": "Approved, not started",
     "awaiting decision": "Awaiting a decision",
     "in research": "In research",
     "shelved": "Shelved (code kept)",

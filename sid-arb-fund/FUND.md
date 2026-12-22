@@ -33,12 +33,17 @@ The betting agents share one strategy, so they often pick the same match. Each b
 | Matched betting (Betfair lays) | Betting | `pod/betting`: `betting-exchanges/agent_state_betfair` | Same strategy at Betfair's 5% commission, run to measure the gap to Smarkets' 2%. |
 | Copyable matched-betting trial | Betting | `pod/betting`: `betting-exchanges/agent_state_trial` | Real listed offers only, with the worst odds at which each pick still works. |
 
+### Approved, not started
+
+| Strategy | Pod | Where | Notes |
+| --- | --- | --- | --- |
+| UK takeover arbitrage | Arbitrage | `master`: `arb-pod` | Buys agreed UK cash-takeover targets below the offer price. Weekly paper run starts on 22 January 2027. No UK backtest is possible, and none of the 12 live deals passed its rules on 22 Dec 2026. |
+
 ### Awaiting a decision
 
 | Strategy | Pod | Where | Notes |
 | --- | --- | --- | --- |
 | Bitcoin trend, 2.5-5% holding | Multi-asset | `pod/equity-long-short`: `equity-pod/asset_classes` | Recommended for monthly paper tracking from January 2027. The gain comes mostly from holding bitcoin; the trend rule cuts losses but has no proven edge. Signal on 22 Dec 2026: cash. |
-| UK takeover arbitrage | Arbitrage | `claude/project-thread-bidyzc`: `arb-pod` | Buys agreed UK cash-takeover targets below the offer price. Built, could start on paper on 22 January 2027. No UK backtest is possible, and none of the 12 live deals passed its rules on 22 Dec 2026. |
 | Lay football outsiders | Betting | `pod/betting`: `betting-exchanges/tools/phase2_lay_outsiders.py` | Candidate to follow matched betting. +1.25p per £1 risked over 1,444 bets, t 1.90: promising, not proven. |
 
 ### In research
