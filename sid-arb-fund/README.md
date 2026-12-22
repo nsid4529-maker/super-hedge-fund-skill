@@ -19,13 +19,13 @@ runs are unaffected. FUND.md is a snapshot: rerun `fund.py` after a pod run to r
 | Branch | Holds |
 |---|---|
 | `pod/betting` | Matched-betting paper agents and betting research |
-| `master` | Takeover arbitrage, in `arb-pod/` (PR 15) |
+| `master` | The Share Fund, in `equity-research/`, and the shelved takeover arb, in `arb-pod/` |
 | `claude/project-thread-sxzhxu` | REIT, music royalty and AI compute research |
 | `pod/equity-long-short` | Shelved equity and bond pods, bitcoin trend and other asset-class research |
 
 A strategy is `live paper`, `approved`, `awaiting decision`, `in research`, `shelved` or `rejected`. A `live paper` strategy
 needs a folder on its branch with a `returns.csv` (`ran_at`, `equity`, `open_exposure`) and a `state.json` (`bets`).
-For the takeover arb, set `"format": "deals"` and point `path` at `arb-pod/state` when it goes live.
+The register's `format` covers other layouts: `shares` for the Share Fund. For the takeover arb, set `"format": "deals"` and point `path` at `arb-pod/state` when it goes live.
 
 ## Decisions
 

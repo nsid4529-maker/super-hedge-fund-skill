@@ -49,11 +49,15 @@ def load_live(strategy: dict, read=read_file) -> dict | None:
     """A live strategy's latest figures and open positions; None before its first run.
 
     The register's `format` says how the pod writes its files: "bets" (default)
-    or "deals" (the takeover arb: open positions by ticker, no exposure column).
+    "deals" (the takeover arb: open positions by ticker, no exposure column) or
+    "shares" (longs and shorts; its state.json exists before the first fill).
     """
     ledger = read(strategy["branch"], f"{strategy['path']}/returns.csv")
     state = read(strategy["branch"], f"{strategy['path']}/state.json")
     if ledger is None and state is None:
+        return None
+    kind = strategy.get("format", "bets")
+    if kind == "shares" and ledger is None:
         return None
     if ledger is None or state is None:
         raise SystemExit(f"{strategy['name']}: only one of returns.csv and state.json exists")
@@ -61,10 +65,14 @@ def load_live(strategy: dict, read=read_file) -> dict | None:
     if not rows:
         return None
     row, state = rows[-1], json.loads(state)
-    if strategy.get("format") == "deals":
+    if kind == "deals":
         positions = [{"label": f"{ticker} (takeover)", "capital": p["cost"], "locked": 0.0}
                      for ticker, p in state["open"].items()]
         exposure, when = sum(p["capital"] for p in positions), row["date"]
+    elif kind == "shares":
+        positions = [{"label": f"{p['name']} ({p['side']})", "capital": p["value"], "locked": 0.0}
+                     for p in state["positions"]]
+        exposure, when = float(row["open_exposure"]), row["date"]
     else:
         positions = [{"label": f"{b['home']} v {b['away']} ({b['match_date']})",
                       "capital": b["capital"], "locked": b["expected"]}
@@ -100,7 +108,7 @@ def report(fund: dict, live: dict[str, dict | None]) -> str:
         pnl = equity - capital
         out += [f"- Equity: **{money(equity)}** from {money(capital)} started "
                 f"({money(pnl)}, {pnl / capital:+.2%})",
-                f"- Tied up in open positions: {money(exposure)}",
+                f"- Tied up in open positions: {money(exposure)} (shares count longs plus shorts, so this can exceed cash used)",
                 f"- Already locked in on open bets, not yet in equity: {money(locked)}",
                 f"- Latest ledger entry: {max(d['updated'] for _, d in running)} UTC", ""]
     else:
@@ -125,12 +133,12 @@ def report(fund: dict, live: dict[str, dict | None]) -> str:
             by_event[b["label"]][0] += b["capital"]
             by_event[b["label"]][1].add(s["name"])
     if by_event:
-        out += ["", "## Money tied up by match or deal", "",
-                "The betting agents share one strategy, so they often pick the same match. Each bet is hedged, but a "
+        out += ["", "## Biggest single risks", "",
+                "The ten largest open positions, by match or company. The betting agents share one strategy, so they often pick the same match. Each bet is hedged, but a "
                 "voided or mispriced leg would hit them together.", ""]
-        out += table(["Match or deal", "Tied up", "Share of equity", "Strategies"],
+        out += table(["Match or company", "Tied up", "Share of fund equity", "Strategies"],
                      [[k, money(v[0]), f"{v[0] / equity:.0%}", str(len(v[1]))]
-                      for k, v in sorted(by_event.items(), key=lambda kv: -kv[1][0])])
+                      for k, v in sorted(by_event.items(), key=lambda kv: -kv[1][0])[:10]])
 
     for f in fund["funds"]:
         members = [s for s in strategies if s.get("fund") == f["name"]]

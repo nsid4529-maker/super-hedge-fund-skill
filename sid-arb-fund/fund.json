@@ -16,10 +16,11 @@
      "branch": "pod/betting", "path": "betting-exchanges/agent_state_trial", "start_capital": 100, "starts": "2026-12-22", "ends": "2027-01-05",
      "note": "Real listed offers only, with the worst odds at which each pick still works."},
 
-    {"name": "Research-led long/short shares", "fund": "Share Fund", "pod": "Equity", "status": "in research",
-     "note": "Being built since 22 Dec 2026, with its own £100 paper bank and a 30% limit on losses. Picks come from research on industries, financials, management and price history. Separate from the shelved long/short pod, whose signals were too weak."},
+    {"name": "Research-led long/short shares", "fund": "Share Fund", "pod": "Equity", "status": "live paper",
+     "branch": "master", "path": "equity-research/state", "format": "shares", "start_capital": 100, "starts": "2026-12-22", "ends": "no end date",
+     "note": "First trades fill at the US close on 22 Dec 2026. 30% limit on losses. Not backtested. Picks come from research on industries, financials, management and price history. Separate from the shelved long/short pod, whose signals were too weak."},
     {"name": "World share tracker", "fund": "Share Fund", "pod": "Equity", "status": "awaiting decision",
-     "note": "One fund holding the whole market. £100 became £111 in a typical year and £74 in the worst since 2004. Not settled whether it sits beside the long/short shares."},
+     "note": "One fund holding the whole market. £100 became £111 in a typical year and £74 in the worst since 2004. Used to judge the long/short shares, not held. Siddarth has yet to confirm that reading."},
 
     {"name": "Bitcoin trend, 2.5-5% holding", "pod": "Multi-asset", "status": "awaiting decision",
      "branch": "pod/equity-long-short", "path": "equity-pod/asset_classes",

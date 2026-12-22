@@ -68,3 +68,16 @@ def test_load_live_reads_takeover_deals():
                  "RFX.L": {"bought": "2027-01-22", "cost": 10.0, "shares": 1.5, "mark_p": 634}}})}
     d = fund.load_live(strategy("x", format="deals"), read=lambda _, p: files[p])
     assert d["exposure"] == 10 and d["open"][0]["label"] == "RFX.L (takeover)"
+
+
+def test_load_live_reads_long_short_shares():
+    s = strategy("x", format="shares")
+    state = json.dumps({"equity": 101, "positions": [
+        {"ticker": "V", "name": "Visa", "side": "long", "value": 7.0, "profit": 0.1},
+        {"ticker": "INTC", "name": "Intel", "side": "short", "value": 4.0, "profit": 0.9}]})
+    files = {"x/state.json": state}
+    assert fund.load_live(s, read=lambda _, p: files.get(p)) is None  # nothing filled yet
+    files["x/returns.csv"] = "date,equity,open_exposure\n2026-12-22,101,11\n"
+    d = fund.load_live(s, read=lambda _, p: files.get(p))
+    assert (d["equity"], d["exposure"]) == (101, 11)
+    assert [p["label"] for p in d["open"]] == ["Visa (long)", "Intel (short)"]
