@@ -4,6 +4,7 @@
  "equity": 100.0,
  "open_exposure": 0.0,
  "positions": [],
+ "hedges": [],
  "waiting_to_fill": [
   {
    "ticker": "BKNG",
@@ -84,6 +85,16 @@
    "ticker": "SKYD",
    "side": "short",
    "weight_pct": 3.0
+  },
+  {
+   "ticker": "SPY-put-Jun27",
+   "side": "put",
+   "weight_pct": 25.0
+  },
+  {
+   "ticker": "CDX-IG-Dec31",
+   "side": "cds",
+   "weight_pct": 50.0
   }
  ],
  "alerts": []
