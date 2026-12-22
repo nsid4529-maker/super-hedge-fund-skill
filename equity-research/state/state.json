@@ -1,0 +1,90 @@
+{
+ "start_capital": 100.0,
+ "as_of": null,
+ "equity": 100.0,
+ "open_exposure": 0.0,
+ "positions": [],
+ "waiting_to_fill": [
+  {
+   "ticker": "BKNG",
+   "side": "long",
+   "weight_pct": 8.0
+  },
+  {
+   "ticker": "ICE",
+   "side": "long",
+   "weight_pct": 8.0
+  },
+  {
+   "ticker": "LMT",
+   "side": "long",
+   "weight_pct": 8.0
+  },
+  {
+   "ticker": "MCK",
+   "side": "long",
+   "weight_pct": 8.0
+  },
+  {
+   "ticker": "LLY",
+   "side": "long",
+   "weight_pct": 8.0
+  },
+  {
+   "ticker": "EME",
+   "side": "long",
+   "weight_pct": 7.0
+  },
+  {
+   "ticker": "V",
+   "side": "long",
+   "weight_pct": 7.0
+  },
+  {
+   "ticker": "CRM",
+   "side": "long",
+   "weight_pct": 7.0
+  },
+  {
+   "ticker": "TPR",
+   "side": "long",
+   "weight_pct": 7.0
+  },
+  {
+   "ticker": "INTU",
+   "side": "long",
+   "weight_pct": 4.0
+  },
+  {
+   "ticker": "DECK",
+   "side": "long",
+   "weight_pct": 3.0
+  },
+  {
+   "ticker": "MLM",
+   "side": "short",
+   "weight_pct": 5.0
+  },
+  {
+   "ticker": "TSCO",
+   "side": "short",
+   "weight_pct": 5.0
+  },
+  {
+   "ticker": "TRV",
+   "side": "short",
+   "weight_pct": 4.0
+  },
+  {
+   "ticker": "INTC",
+   "side": "short",
+   "weight_pct": 4.0
+  },
+  {
+   "ticker": "SKYD",
+   "side": "short",
+   "weight_pct": 3.0
+  }
+ ],
+ "alerts": []
+}
