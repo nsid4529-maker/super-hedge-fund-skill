@@ -146,6 +146,29 @@ def step(h: Hedge, day: date, previous: date | None, equity: float, prices: dict
     return flow
 
 
+def resize(h: Hedge, day: date, equity: float, prices: dict, marks: dict, rate: float, band: float) -> float:
+    """Return the cover to its share of the fund. Returns the change in cash, in pounds."""
+    unit = prices[h.underlying].on(day) if h.kind == "put" else 1.0
+    target = equity * h.size_pct / 100 * rate / unit
+    change = target - h.units
+    if abs(change) <= band * target:
+        return 0.0
+    part = abs(change) / h.units
+    worth, charge = value(h, day, prices, marks) * part, cost(h, day, value(h, day, prices, marks)) * part
+    if change < 0:
+        flow = worth - charge
+    elif h.kind == "put":
+        flow = -worth - charge
+        h.entry_value += worth / rate
+    else:
+        spread = latest(marks[h.underlying], day)[1] - ROLL * (day - h.entry_date).days / 365
+        h.entry_spread = (h.entry_spread * h.units + spread * change) / target
+        flow = -charge
+    h.units = target
+    h.flows += flow / rate
+    return flow / rate
+
+
 def alerts(hedges: list[Hedge], marks: dict, day: date) -> list[str]:
     out = []
     for h in (h for h in hedges if h.open):
