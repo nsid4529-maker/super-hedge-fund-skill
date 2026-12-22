@@ -63,6 +63,17 @@ def test_ledger_buys_once_and_settles_with_interest():
     assert s["open"] == {} and s["closed"][0]["pnl"] == pytest.approx(10 * e["gain"])
 
 
+def test_skipped_deals_are_followed_to_the_end():
+    s = arb.new_state()
+    e = arb.evaluate(deal(offer_p=101), 100, 1e7, T)
+    arb.track_skipped(s, [e], [], T)
+    arb.track_skipped(s, [e], [], date(2027, 1, 29))
+    assert s["skipped"]["AAA"]["seen"] == "2027-01-22"
+    end = dict(ticker="AAA", date="2027-04-01", price_p="101", result="completed")
+    arb.track_skipped(s, [], [end], date(2027, 4, 2))
+    assert s["skipped"] == {} and s["skipped_done"][0]["return"] == pytest.approx(e["gain"])
+
+
 def test_position_cap():
     s = arb.new_state()
     arb.accrue(s, T)

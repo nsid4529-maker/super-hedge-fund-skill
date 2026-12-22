@@ -111,5 +111,6 @@ python3 -m pytest tests
 
 `deals.csv` is maintained by hand from each deal's announcements. Prices come from Yahoo. Record finished
 deals in `state/outcomes.csv` (`ticker,date,price_p,result`). `state/returns.csv` compares equity with cash.
+`state/state.json` also follows every rejected deal to its end, to show whether the rule is too strict.
 Several deal facts come from news summaries, not the scheme documents (see the `source` column); check the
 primary document before any paper buy.

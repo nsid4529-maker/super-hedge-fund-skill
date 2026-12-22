@@ -118,7 +118,7 @@ def yahoo(ticker: str) -> tuple[float, float, date]:
 
 
 def new_state() -> dict:
-    return {"cash": BANK, "last": None, "open": {}, "closed": []}
+    return {"cash": BANK, "last": None, "open": {}, "closed": [], "skipped": {}, "skipped_done": []}
 
 
 def accrue(state: dict, today: date) -> None:
@@ -143,6 +143,29 @@ def settle(state: dict, outcomes: list[dict], today: date) -> None:
         state["closed"].append({**pos, "ticker": o["ticker"], "sold": o["date"], "result": o["result"],
                                 "proceeds": proceeds, "pnl": proceeds - pos["cost"]})
         del state["open"][o["ticker"]]
+
+
+def track_skipped(state: dict, ranked: list[dict], outcomes: list[dict], today: date) -> None:
+    """Record what each rejected deal would have cost, and what it paid in the end.
+
+    This shows whether the rule is too strict. A deal bought later stops being tracked.
+    """
+    for e in ranked:
+        if "edge" in e and e["reject"] and e["ticker"] not in state["open"]:
+            state["skipped"].setdefault(e["ticker"], {"seen": today.isoformat(), "cost_p": e["cost_p"],
+                                                      "edge": e["edge"], "why": e["reject"]})
+    for t in state["open"]:
+        state["skipped"].pop(t, None)
+    for o in outcomes:
+        s = state["skipped"].get(o["ticker"])
+        when = date.fromisoformat(o["date"])
+        if not s or when > today or when < date.fromisoformat(s["seen"]):
+            continue
+        ret = float(o["price_p"]) / s["cost_p"] - 1
+        cash = (1 + CASH_RATE) ** ((when - date.fromisoformat(s["seen"])).days / 365) - 1
+        state["skipped_done"].append({**s, "ticker": o["ticker"], "ended": o["date"], "result": o["result"],
+                                      "return": ret, "over_cash": ret - cash})
+        del state["skipped"][o["ticker"]]
 
 
 def equity(state: dict, prices: dict[str, float]) -> float:
@@ -208,12 +231,16 @@ def main() -> None:
     state = json.loads(path.read_text()) if path.exists() else new_state()
     accrue(state, a.date)
     outcomes = a.state / "outcomes.csv"
+    ended = []
     if outcomes.exists():
         with open(outcomes, newline="") as f:
-            settle(state, list(csv.DictReader(f)), a.date)
+            ended = list(csv.DictReader(f))
+    settle(state, ended, a.date)
     for t, p in state["open"].items():
         p["mark_p"] = prices.get(t, p["mark_p"])
     bought = buy(state, rows, prices, a.date)
+    done = {o["ticker"] for o in ended}
+    track_skipped(state, [e for e in rows if e["ticker"] not in done], ended, a.date)
     a.state.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(state, indent=1))
     eq = equity(state, prices)
@@ -226,6 +253,9 @@ def main() -> None:
         w.writerow([a.date, f"{eq:.2f}", f"{benchmark:.2f}", len(state["open"]),
                     len(state["closed"]), " ".join(bought)])
     print(f"\nEquity £{eq:.2f} against £{benchmark:.2f} in cash. Bought: {', '.join(bought) or 'nothing'}")
+    if state["skipped_done"]:
+        over = [s["over_cash"] for s in state["skipped_done"]]
+        print(f"Skipped deals that have ended: {len(over)}, average {sum(over) / len(over):+.1%} against cash")
 
 
 if __name__ == "__main__":
