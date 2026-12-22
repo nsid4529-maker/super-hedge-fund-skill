@@ -5,3 +5,4 @@
 - 2026-12-21: Pod shelved (not viable); synthesis rewritten; PR 7 merged.
 - 2026-12-21: Asset-class search Round 6 (2 trials, total 29): trend sleeve fail, BTC trend sleeve weak pass; brain updated.
 - 2026-12-22: Deep analysis of BTC trend sleeve (robustness, bootstrap, ETH check, UK ETN/ISA rules); doc 'Bitcoin trend sleeve deep analysis'.
+- 2026-12-22: Code review of the bitcoin sleeve backtest (8 findings, 2 fixed, numbers unchanged); REVIEW.md.

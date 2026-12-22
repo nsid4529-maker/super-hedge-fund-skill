@@ -9,6 +9,10 @@ def load(s, adj=True, daily=False):
     x=pd.Series(v,index=i,dtype=float); return x[~x.index.duplicated(keep='last')].dropna()
 P=pd.DataFrame({s:load(s) for s in ['SPY','EFA','IEF']}); R=P.pct_change()
 rf=(load('^IRX',False)/100/12).reindex(R.index).ffill()
+# Review fix 22 Dec: Yahoo's monthly ^IRX has gaps (45 of 136 months since 2015 are real prints, the rest were forward-filled).
+# Use the monthly mean of daily ^IRX where available (from Dec 2006).
+_irx=pd.read_csv(f'{D}/irx_monthly_from_daily.csv',index_col=0).iloc[:,0]; _irx.index=pd.PeriodIndex(_irx.index,freq='M')
+rf=(_irx/100/12).reindex(R.index).combine_first(rf)
 END=pd.Period('2026-11','M'); START=pd.Period('2015-08','M')
 bench=(0.4*R.SPY+0.2*R.EFA+0.4*R.IEF)
 btc=load('BTC-USD'); eth=load('ETH-USD')
@@ -103,11 +107,6 @@ out['rolling36_vs_buyhold_share_positive']=float((np.array(gain2)>0).mean())
 # 10 ETH as untouched asset
 es,_,_=sleeve(eth); er=eth.pct_change().reindex(R.index); ME=win('2018-11','2026-11')
 out['eth']=dict(bench=st(bench,ME), trend=st(0.95*bench+0.05*es,ME), buyhold=st(0.95*bench+0.05*er,ME), sleeve=st(es,ME), eth=st(er,ME))
-# 11 daily check, 200-day SMA, BTC
-bd=load('BTC-USD',daily=True); rd=bd.pct_change(); sd=(bd>bd.rolling(200).mean()).astype(float).shift(1)
-swd=sd.diff().abs().fillna(0)
-rfd=(load('^IRX',False)/100/12); rfd.index=rfd.index.to_timestamp(); rfd=(rfd.reindex(bd.index,method='ffill'))*12/365
-dr=sd*rd+(1-sd)*rfd-0.0025/365-0.01*swd
-mo=(1+dr).groupby(dr.index.to_period('M')).prod()-1; mo=mo.reindex(R.index)
-out['daily200']=dict(sleeve=st(mo,FULL), blend=st(0.95*bench+0.05*mo,FULL), switches_per_yr=float(swd[bd.index>='2015-08-01'].sum()/11.3))
+# 11 daily checks: removed in review (22 Dec). The range=max daily request returns monthly bars, so the old block
+# computed nothing. The daily 100/150/200-day check is in review_checks.py using a 10-year daily file.
 print(json.dumps(out,indent=1,default=float))

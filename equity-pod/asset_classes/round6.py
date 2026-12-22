@@ -8,6 +8,10 @@ def load(s, adj=True):
 E=['SPY','EFA','EEM','IEF','TLT','GLD','DBC','FXE','UUP','VNQ']
 P=pd.DataFrame({s:load(s) for s in E}); R=P.pct_change()
 rf=(load('^IRX',False)/100/12).reindex(R.index).ffill()
+# Review fix 22 Dec: Yahoo's monthly ^IRX has gaps (45 of 136 months since 2015 are real prints, the rest were forward-filled).
+# Use the monthly mean of daily ^IRX where available (from Dec 2006).
+_irx=pd.read_csv(f'{D}/irx_monthly_from_daily.csv',index_col=0).iloc[:,0]; _irx.index=pd.PeriodIndex(_irx.index,freq='M')
+rf=(_irx/100/12).reindex(R.index).combine_first(rf)
 R=R[R.index<=pd.Period('2026-11','M')]; rf=rf.reindex(R.index)
 X=R.sub(rf,axis=0)
 bench=0.4*R.SPY+0.2*R.EFA+0.4*R.IEF
