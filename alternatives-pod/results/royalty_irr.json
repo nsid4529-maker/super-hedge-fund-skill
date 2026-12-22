@@ -1,0 +1,26 @@
+{
+ "10-year term, 4.38x": {
+  "income falls 0%/yr": 0.187,
+  "income falls 2%/yr": 0.164,
+  "income falls 5%/yr": 0.128,
+  "income falls 10%/yr": 0.069,
+  "income falls 15%/yr": 0.009,
+  "income falls 20%/yr": -0.05
+ },
+ "life of rights, 6.91x, 30 years counted": {
+  "income falls 0%/yr": 0.142,
+  "income falls 2%/yr": 0.119,
+  "income falls 5%/yr": 0.085,
+  "income falls 10%/yr": 0.028,
+  "income falls 15%/yr": -0.029,
+  "income falls 20%/yr": -0.086
+ },
+ "ANote-like, 8.6% trailing yield, 30 years counted": {
+  "income falls 0%/yr": 0.077,
+  "income falls 2%/yr": 0.055,
+  "income falls 5%/yr": 0.023,
+  "income falls 10%/yr": -0.031,
+  "income falls 15%/yr": -0.085,
+  "income falls 20%/yr": -0.139
+ }
+}
