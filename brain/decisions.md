@@ -23,6 +23,8 @@ Exact decisions by Siddarth, with dates.
 - 2026-12-22 00:06: "I want you to be up to date so it is worth checking the offers etc since I wqant the agent's picks to be safe to copy. let us run on a 2 week trial basis" -> trial profile (`--profile trial`, agent_state_trial/), 22 Dec 2026 to 5 Jan 2027, real offers only, copy sheet COPY.md with worst odds per pick.
 - 2026-12-22 00:07: "ok switch to updates twice a week then" -> scheduled run moved from daily to Tue and Fri 7:23 PM UK (when fixtures.csv updates).
 
+- 2026-12-22 01:31 (in the arb thread, answering whether matched betting should carry on past 21 Jan while real offers remain, then move the bank into world shares): "Ok fine one fund for matched betting and one for all shares to stay liquid." Read as yes: the 2027-01-21 end date is removed for the Smarkets and Betfair agents; matched betting continues while real offers last. Laying outsiders is not the next phase. This replaces the 21 Dec one-month decision.
+
 ## Constraints
 - Paper only. Real betting is never done (not allowed).
 - Never overwrite `agent_state/` with a demo or test run.

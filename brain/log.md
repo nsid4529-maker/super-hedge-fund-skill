@@ -22,3 +22,4 @@
 - 2026-12-21: Second code review fixes + mb_compare fixes and re-run (results/mb_compare regenerated); deleted the synthetic simulator, arb strategies and Odds API scanner ("delete all unncessary code").
 - 2026-12-21: Agents' free-bet odds narrowed to 2.0-4.0 (Siddarth's yes).
 - 2026-12-22: built the two-week copyable trial (real offers, COPY.md worst odds); schedule moved to Tue/Fri 7:23 PM.
+- 2026-12-22: removed the 2027-01-21 end date for the main agents ("one fund for matched betting"); trial keeps 2027-01-05.
