@@ -81,6 +81,10 @@ def money(x: float) -> str:
     return f"{'-' if x < 0 else ''}£{abs(x):,.2f}"
 
 
+def where(s: dict) -> str:
+    return f"`{s['branch']}`: `{s['path']}`" if "branch" in s else "no code in this repo"
+
+
 def report(fund: dict, live: dict[str, dict | None]) -> str:
     strategies = fund["strategies"]
     running = [(s, live[s["name"]]) for s in strategies if live.get(s["name"])]
@@ -128,15 +132,21 @@ def report(fund: dict, live: dict[str, dict | None]) -> str:
                      [[k, money(v[0]), f"{v[0] / equity:.0%}", str(len(v[1]))]
                       for k, v in sorted(by_event.items(), key=lambda kv: -kv[1][0])])
 
-    out += ["", "## Every strategy", ""]
+    for f in fund["funds"]:
+        members = [s for s in strategies if s.get("fund") == f["name"]]
+        ran = [d for s, d in running if s in members]
+        out += ["", f"## {f['name']}", "", f["about"], ""]
+        out += [f"Equity: **{money(sum(d['equity'] for d in ran))}**." if ran else "Nothing has run yet.", ""]
+        out += table(["Strategy", "Status", "Where", "Notes"],
+                     [[s["name"], STATUSES[s["status"]], where(s), s["note"]] for s in members])
+
+    out += ["", "## Not in a fund", ""]
     for status, title in STATUSES.items():
-        group = [s for s in strategies if s["status"] == status]
+        group = [s for s in strategies if s["status"] == status and "fund" not in s]
         if group:
             out += [f"### {title}", ""]
             out += table(["Strategy", "Pod", "Where", "Notes"],
-                         [[s["name"], s["pod"],
-                           f"`{s['branch']}`: `{s['path']}`" if "branch" in s else "no code in this repo",
-                           s["note"]] for s in group])
+                         [[s["name"], s["pod"], where(s), s["note"]] for s in group])
             out.append("")
     return "\n".join(out)
 

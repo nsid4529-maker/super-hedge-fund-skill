@@ -1,6 +1,6 @@
 # Sid Arb Fund
 
-The mother fund over every strategy in this repo. All of it is on paper: nothing here can place a bet or a trade.
+The mother fund over every strategy in this repo. It holds two funds, one for matched betting and one for shares. All of it is on paper: nothing here can place a bet or a trade.
 
 - [FUND.md](FUND.md): the fund's combined equity, exposure and full strategy list.
 - [fund.json](fund.json): the register. Add a strategy or change its status here.
@@ -33,3 +33,9 @@ For the takeover arb, set `"format": "deals"` and point `path` at `arb-pod/state
   existing pods. It revives no shelved strategy and sets no capital split between strategies.
 - 2026-12-22, Siddarth: "start merging", in reply to merging this fund page and running the takeover arb weekly on
   paper from 22 January 2027.
+- 2026-12-22, Siddarth on the takeover arb: "The returns are not material I am looking for something  more". Its paper
+  run was never scheduled, and it is now shelved.
+- 2026-12-22, Siddarth: "Ok fine one fund for matched betting and one for all shares to stay liquid. Build out a typical
+  l/s equity - arb is limited so just focus on deep research on industry trends, financials, management, what historical
+  data has showed us etc". Read as two funds under Sid Arb Fund, with matched betting carrying on past 21 January
+  while real offers last.
