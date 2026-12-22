@@ -18,5 +18,7 @@ What stays useful: the research tooling (quant.py, diagnostics.py, dataqa.py, ru
   (0.584 -> 0.589). It is crash insurance (2008 +21%, 2022 +10%), not an edge. Optional, not recommended as a return source.
 - Bitcoin trend, 5% sleeve (hold BTC when above its 10-month average, else cash; via an LSE-listed crypto ETN): PASSED the written rule in
   both periods (held-out blend Sharpe 0.33 -> 0.47, max DD -21.2% -> -20.2%), but evidence is weak (71 held-out months, t 1.7, one asset).
-  Next step: paper-track monthly from Jan 2027 before any real money; confirm ETN ISA eligibility.
+  Deep analysis (22 Dec): the gain comes from holding a small bitcoin slice; the trend filter's extra over buy-and-hold is not proven
+  (p 0.24) and the rule failed on ether. Its reliable effect is cutting drawdowns (-61% vs -76%; 2022 +1% vs -64%). Treat as an optional
+  small bitcoin holding with a loss limiter, not an edge. Paper-track at 2.5-5% from Jan 2027. No stocks-and-shares ISA route since 6 Apr 2026.
 - Not pursued: carry and volatility selling (crash-prone, no UCITS access); merger arb and investment-trust catalysts need NAV/deal data not reachable yet.
