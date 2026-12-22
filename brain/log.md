@@ -21,3 +21,4 @@
 - 2026-12-21: Wired risk checks into agent.py (PR 8): pre-bet check in Agent._book, data gate in _fetch_csv. 12-month replay unchanged (checks blocked 0 bets): Smarkets £368.93, Betfair £342.82.
 - 2026-12-21: Second code review fixes + mb_compare fixes and re-run (results/mb_compare regenerated); deleted the synthetic simulator, arb strategies and Odds API scanner ("delete all unncessary code").
 - 2026-12-21: Agents' free-bet odds narrowed to 2.0-4.0 (Siddarth's yes).
+- 2026-12-22: built the two-week copyable trial (real offers, COPY.md worst odds); schedule moved to Tue/Fri 7:23 PM.

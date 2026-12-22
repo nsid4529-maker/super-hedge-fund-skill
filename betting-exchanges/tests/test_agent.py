@@ -269,3 +269,50 @@ def test_download_gate_refuses_html(monkeypatch):
     monkeypatch.setattr(agent_mod.urllib.request, "urlopen", lambda req, timeout=30: Resp(page))
     with pytest.raises(DataError):
         agent_mod._fetch_csv("https://example.invalid/fixtures.csv")
+
+
+def test_trial_uses_only_real_offers_and_credits_tokens_with_expiry():
+    from paperbet.agent import trial_config, worst_odds, copy_sheet
+    cfg = trial_config()
+    cfg.signups_per_week = 10
+    cfg.signups_per_run = 10
+    state = State.new(cfg)
+    state.cash = 1000.0
+    Agent(cfg, state, None, NOW).run(parse_fixtures([_row("A", "B")], cfg, NOW), {})
+    names = {b.bookmaker for b in state.bets}
+    assert names and names <= set(cfg.offers) and "Bwin" not in names
+    pp = [b for b in state.bets if b.bookmaker == "Paddy Power"]
+    assert pp and pp[0].back_stake == 5.0
+    for b in state.bets:
+        lo_back, hi_lay, floor = worst_odds(b, cfg)
+        assert lo_back <= b.back_odds and hi_lay >= b.lay_odds
+        assert lo_back >= cfg.offers[b.bookmaker].qual_min_odds
+        assert floor == pytest.approx(b.expected - 0.05 * b.back_stake, abs=0.01)
+    assert "place the lay first" in copy_sheet(state, cfg, "test")
+    results = {(b.div, b.match_date, b.home, b.away): "H" for b in state.bets}
+    later = datetime(2026, 12, 22, 12, 0, tzinfo=timezone.utc)
+    ag = Agent(cfg, state, None, later)
+    ag.settle(results)
+    sky = state.accounts["Sky Bet"].free_bets
+    assert [f["amount"] for f in sky] == [10.0, 10.0, 10.0] and sky[0]["expires"] == "2027-01-21"
+    bf = state.accounts["Betfred"].free_bets
+    assert bf[0]["expires"] == "2026-12-29"
+    # past expiry, unused tokens are dropped with a note
+    ag2 = Agent(cfg, state, None, datetime(2026, 12, 30, 12, 0, tzinfo=timezone.utc))
+    ag2.use_free_bets([])
+    assert not state.accounts["Betfred"].free_bets and any("expired" in n for n in ag2.notes)
+    assert state.accounts["Sky Bet"].free_bets
+
+
+def test_trial_free_bet_worst_odds_stay_within_50p_per_10():
+    from paperbet.agent import trial_config, worst_odds, PaperBet
+    from paperbet.odds import free_bet_snr
+    cfg = trial_config()
+    h = free_bet_snr(10, 3.0, 3.1, 0.02)
+    b = PaperBet(1, "", "signup_free_bet", "Sky Bet", "E0", "2026-12-26", "15:00", "A", "B", "H",
+                 3.0, 10.0, True, 3.1, round(h.lay_stake, 2), 0.02, round(h.locked_profit, 2), round(h.liability, 2))
+    lo_back, hi_lay, floor = worst_odds(b, cfg)
+    assert floor == pytest.approx(h.locked_profit - 0.5, abs=0.01)
+    assert lo_back < 3.0 and hi_lay > 3.1
+    assert free_bet_snr(10, lo_back, 3.1, 0.02).locked_profit >= floor
+    assert free_bet_snr(10, 3.0, hi_lay, 0.02).locked_profit >= floor

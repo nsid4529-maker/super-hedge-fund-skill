@@ -50,3 +50,10 @@ Raw facts and measured results. Each item: date, fact, source. Interpretation go
 - Betfair Expert Fee (from 6 Jan 2025): nil below GBP 25k gross profit over 52 weeks, 20% to 100k, 40% above.
 - Open bets are not customer funds unless the operator's protection rating says so (Gambling Commission).
 - 2026-12-21: With risk checks on, the 12-month replay (15 Dec 2025 start) is unchanged: 0 bets blocked; settled P&L Smarkets £368.93, Betfair £342.82. Source: tools/year_replay.py on PR 8 branch.
+
+## Two-week copyable trial (from 22 Dec 2026)
+- Real sign-up offers (paperbet/offers.py, read 21 Dec 2026 from oddschecker.com/free-bets and thatsagoal.com/free-bets; bookmakers' own sites aren't reachable from the cloud): Sky Bet £10 @2.0 -> 3x£10 (30 days); Betfred £10 @2.0, debit card, settle within 7 days -> £30 sports (+£20 bet builder), 7 days; Bet365 £10 -> £30 Bet Credits (min odds not stated); Paddy Power £5 @2.0, code YSKAST -> £30, 30 days, Pay by Bank/debit/Apple Pay only; BetVictor £10 @2.0 within 7 days, opt in -> £30 on selected markets, 7 days. Token splits marked unverified are taken as 3x£10. Bwin's offer wasn't found, so it's left out.
+- Other current offers seen (not in the fixtures data, so unused): Betfair Sportsbook £20 @2.0 -> 6x£10; William Hill £10 -> 5x£10 bet builder only; SBK £10 @3.0 -> £40; Midnite £10 @2.0 -> £30.
+- Prices stay football-data.co.uk's Tue/Fri snapshot. Each trial pick carries the worst back and lay odds at which it locks in no more than 5% of its stake (50p per £10) below plan.
+- 2026-12-22: The Odds API accepts the key in the `x-api-key` header (its docs), and the proxy injects the saved network secret, but the API still answers INVALID_KEY ("upstream auth failed"). So the saved key value is wrong, not the method. Re-saving the raw key would give live UK bookmaker and Betfair/Matchbook lay prices.
+

@@ -19,6 +19,10 @@ Exact decisions by Siddarth, with dates.
 
 - 2026-12-21 5:45 PM: "yes replacing all outdated findings with new information. merge the PRs." -> PRs 2, 5, 6 merged; superseded brain facts marked.
 
+- 2026-12-22 00:06: "ok stick with paper betting for now" (after asking how to use real money). Paper only continues.
+- 2026-12-22 00:06: "I want you to be up to date so it is worth checking the offers etc since I wqant the agent's picks to be safe to copy. let us run on a 2 week trial basis" -> trial profile (`--profile trial`, agent_state_trial/), 22 Dec 2026 to 5 Jan 2027, real offers only, copy sheet COPY.md with worst odds per pick.
+- 2026-12-22 00:07: "ok switch to updates twice a week then" -> scheduled run moved from daily to Tue and Fri 7:23 PM UK (when fixtures.csv updates).
+
 ## Constraints
 - Paper only. Real betting is never done (not allowed).
 - Never overwrite `agent_state/` with a demo or test run.
