@@ -83,10 +83,11 @@ class AgentConfig:
     share_cash_across_free_bets: bool = True
     min_hours_ahead: float = 2.0         # don't pick matches about to start
     leagues: tuple[str, ...] = ALL_DIVS  # set to UK_DIVS for UK football only
-    # Siddarth, 21 Dec 2026: "this is a one month strategy so keep it like that.
-    # then it needs to change". After this date the agent takes no new offers;
-    # it only uses free bets already earned and settles what is open.
-    phase_end: str | None = "2027-01-21"
+    # Optional end date: after it the agent takes no new offers, only uses free bets
+    # already earned and settles what is open. Was 2027-01-21 (21 Dec 2026, "a one month
+    # strategy"); removed 22 Dec 2026 after "Ok fine one fund for matched betting":
+    # matched betting carries on while real offers last. The trial profile sets its own.
+    phase_end: str | None = None
     # Trial mode: real offers (name -> offers.Offer) instead of assumed ones, and the
     # tolerances behind each pick's "worst odds that still work".
     offers: dict | None = None
@@ -494,8 +495,8 @@ def report(state: State, cfg: AgentConfig, agent: Agent | None = None) -> str:
         f"- Sign-ups done: {sum(a.signup_done for a in state.accounts.values())} of "
         f"{len(state.accounts)}; accounts assumed restricted: "
         f"{sum(a.restricted for a in state.accounts.values())}",
-        f"- Phase: one-month matched-betting phase ends {cfg.phase_end}; after that no new "
-        f"offers, only earned free bets and settling" if cfg.phase_end else "- Phase: no end date",
+        f"- Phase: new offers until {cfg.phase_end}; after that only earned free bets and settling"
+        if cfg.phase_end else "- Phase: no end date (runs while real offers last)",
         f"- Free bets waiting for a match: "
         f"{sum(len(a.free_bets) for a in state.accounts.values())}",
         "",
