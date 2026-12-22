@@ -21,6 +21,8 @@ paper for a month. Have views on returns". Read here as rebalancing twice a mont
 | `hedges.csv`, `hedges.py` | Crash cover: a put on the S&P 500 and a credit default swap (CDS) index, with how each is priced |
 | `marks.csv` | Implied volatility and CDS spreads typed in from the linked pages. **Needs new lines every week** |
 | `simulate.py` | The simulated year below |
+| `compare.py` | The fund against the S&P 500, Nasdaq 100, FTSE 100 and world shares, split by what the market did |
+| `stress.py` | What company-specific shocks would cost |
 | `state/returns.csv` | One line per US trading day: `date`, `equity`, `open_exposure`, profit by side, and the comparisons |
 | `state/state.json` | `equity`, `open_exposure`, `alerts`, and `positions` (`ticker`, `name`, `side`, `value`, `profit`) |
 | `float.csv` | Free float and short interest for each company, with dates. See `notes/2026-12-22/free_float.md` |
@@ -154,3 +156,113 @@ The put and CDS cost the average year about £1.10 together. The link between CD
   short test periods and missing costs. It supports judging these picks only from the day they were made, after costs.
 - [Hedge funds and bank risk](https://orbi.uliege.be/bitstream/2268/335603/1/hedge_funds_systemic_risk_FINAL.pdf) (Hambuckers and Hubner): long/short share funds have
   some of the strongest links to banks' extreme losses. It supports the crash cover, but says nothing about which shares to pick.
+
+## Against the major indexes (22 December 2026)
+
+Siddarth: "Compare against major indexes - it has to been the major index under all scenarios". **No version does.** A fund that falls less than the
+market also rises less, and one built to rise with it falls with it. The ledger now tracks all four indexes with the same payments.
+
+The FTSE 100 figures flatter the FTSE in crashes: London closes before New York, which makes its link to world shares look weaker than it is.
+
+```
+
+== picks no better than average ==
+as held                    avg £101.4  90% £87 to £118  worst 1% £81  30% fall on the way 0.1%
+tracker, no bets against   avg £106.1  90% £84 to £130  worst 1% £75  30% fall on the way 1.5%
+the same, no cover         avg £107.3  90% £84 to £131  worst 1% £72  30% fall on the way 3.9%
+S&P 500                    avg £107.9  90% £83 to £133  worst 1% £72  30% fall on the way 3.4%
+Nasdaq 100                 avg £108.8  90% £78 to £144  worst 1% £67  30% fall on the way 8.5%
+FTSE 100                   avg £106.2  90% £81 to £129  worst 1% £67  30% fall on the way 6.0%
+World                      avg £107.8  90% £84 to £131  worst 1% £73  30% fall on the way 2.8%
+as held: chance of beating
+  S&P 500 31%  Nasdaq 100 37%  FTSE 100 37%  World 30%  all four 15%
+  world shares: fell 10%+ 92%  fell 0-10% 56%  rose 0-10% 26%  rose 10-20% 10%  rose 20%+ 3%
+tracker, no bets against: chance of beating
+  S&P 500 40%  Nasdaq 100 45%  FTSE 100 50%  World 40%  all four 16%
+  world shares: fell 10%+ 63%  fell 0-10% 49%  rose 0-10% 40%  rose 10-20% 33%  rose 20%+ 28%
+the same, no cover: chance of beating
+  S&P 500 46%  Nasdaq 100 48%  FTSE 100 54%  World 46%  all four 20%
+  world shares: fell 10%+ 56%  fell 0-10% 54%  rose 0-10% 48%  rose 10-20% 42%  rose 20%+ 35%
+
+== halfway ==
+as held                    avg £104.1  90% £89 to £121  worst 1% £83  30% fall on the way 0.0%
+tracker, no bets against   avg £107.6  90% £85 to £132  worst 1% £76  30% fall on the way 1.3%
+the same, no cover         avg £108.8  90% £85 to £133  worst 1% £73  30% fall on the way 3.7%
+S&P 500                    avg £107.9  90% £83 to £133  worst 1% £72  30% fall on the way 3.4%
+Nasdaq 100                 avg £108.8  90% £78 to £144  worst 1% £67  30% fall on the way 8.5%
+FTSE 100                   avg £106.2  90% £81 to £129  worst 1% £67  30% fall on the way 6.0%
+World                      avg £107.8  90% £84 to £131  worst 1% £73  30% fall on the way 2.8%
+as held: chance of beating
+  S&P 500 39%  Nasdaq 100 43%  FTSE 100 45%  World 38%  all four 20%
+  world shares: fell 10%+ 96%  fell 0-10% 68%  rose 0-10% 38%  rose 10-20% 17%  rose 20%+ 7%
+tracker, no bets against: chance of beating
+  S&P 500 49%  Nasdaq 100 49%  FTSE 100 55%  World 49%  all four 21%
+  world shares: fell 10%+ 70%  fell 0-10% 57%  rose 0-10% 49%  rose 10-20% 42%  rose 20%+ 36%
+the same, no cover: chance of beating
+  S&P 500 55%  Nasdaq 100 52%  FTSE 100 59%  World 55%  all four 25%
+  world shares: fell 10%+ 64%  fell 0-10% 62%  rose 0-10% 57%  rose 10-20% 51%  rose 20%+ 44%
+
+== our views right ==
+as held                    avg £106.7  90% £91 to £124  worst 1% £86  30% fall on the way 0.0%
+tracker, no bets against   avg £109.1  90% £86 to £133  worst 1% £76  30% fall on the way 1.1%
+the same, no cover         avg £110.3  90% £86 to £135  worst 1% £74  30% fall on the way 3.5%
+S&P 500                    avg £107.9  90% £83 to £133  worst 1% £72  30% fall on the way 3.4%
+Nasdaq 100                 avg £108.8  90% £78 to £144  worst 1% £67  30% fall on the way 8.5%
+FTSE 100                   avg £106.2  90% £81 to £129  worst 1% £67  30% fall on the way 6.0%
+World                      avg £107.8  90% £84 to £131  worst 1% £73  30% fall on the way 2.8%
+as held: chance of beating
+  S&P 500 47%  Nasdaq 100 49%  FTSE 100 53%  World 48%  all four 27%
+  world shares: fell 10%+ 98%  fell 0-10% 79%  rose 0-10% 52%  rose 10-20% 27%  rose 20%+ 12%
+tracker, no bets against: chance of beating
+  S&P 500 57%  Nasdaq 100 53%  FTSE 100 60%  World 57%  all four 27%
+  world shares: fell 10%+ 78%  fell 0-10% 65%  rose 0-10% 58%  rose 10-20% 51%  rose 20%+ 44%
+the same, no cover: chance of beating
+  S&P 500 63%  Nasdaq 100 56%  FTSE 100 63%  World 63%  all four 31%
+  world shares: fell 10%+ 71%  fell 0-10% 70%  rose 0-10% 65%  rose 10-20% 60%  rose 20%+ 52%
+
+share of years: fell 10%+ 10%  fell 0-10% 18%  rose 0-10% 28%  rose 10-20% 25%  rose 20%+ 19%
+betas: S&P 500 1.03  Nasdaq 100 1.21  FTSE 100 0.54  World 1.00  fund 0.48  tracker version 0.95
+crash 20%: as held -7  tracker version -16, without cover -19  S&P 500 -21  Nasdaq 100 -24  FTSE 100 -11  World -20
+crash 35%: as held -8  tracker version -25, without cover -33  S&P 500 -36  Nasdaq 100 -42  FTSE 100 -19  World -35
+crash 50%: as held -8  tracker version -32, without cover -47  S&P 500 -51  Nasdaq 100 -61  FTSE 100 -27  World -50
+```
+
+[Quantt's momentum guide](https://www.quantt.co.uk/resources/momentum-trading-guide) prompted a check of real momentum funds, monthly to November 2026,
+with dividends, over rolling 12-month periods. MTUM beat the S&P 500 in 64% (14.0% against 13.7% a year since May 2013), SPMO in 60% (16.6% against 13.9%
+since November 2015), and IWMO beat world shares in 62% (13.5% against 12.3% since December 2016). Even these lost to their index in about 4 years in 10.
+
+## Company-specific stress test (22 December 2026)
+
+```
+Worst own move against us in ten years, and the cost to the fund:
+  INTC  -4%  worst day +22% (-0.9%)  worst month +97% (-3.9%)
+  TPR   +7%  worst day -23% (-1.6%)  worst month -32% (-2.3%)
+  BKNG  +8%  worst day -13% (-1.1%)  worst month -27% (-2.1%)
+  SKYD  -3%  worst day +36% (-1.1%)  worst month +71% (-2.1%)
+  LMT   +8%  worst day -12% (-0.9%)  worst month -24% (-1.9%)
+  LLY   +8%  worst day -14% (-1.2%)  worst month -23% (-1.9%)
+  EME   +7%  worst day -18% (-1.2%)  worst month -27% (-1.9%)
+  MCK   +8%  worst day -13% (-1.0%)  worst month -22% (-1.7%)
+  MLM   -5%  worst day +12% (-0.6%)  worst month +33% (-1.7%)
+  ICE   +8%  worst day -9% (-0.7%)  worst month -20% (-1.6%)
+  INTU  +4%  worst day -20% (-0.8%)  worst month -38% (-1.5%)
+  V     +7%  worst day -6% (-0.5%)  worst month -17% (-1.2%)
+  DECK  +3%  worst day -20% (-0.6%)  worst month -38% (-1.1%)
+  the three worst months at once -8.3%, all 13 at once -24.9%
+Scenarios, market flat:
+  Weight-loss drugs disappoint                         -4.8%
+  AI replaces travel search and accounting software    -5.0%
+  AI building boom stops                               -1.8%
+  AI boom accelerates                                  -3.4%
+  US card fees capped by law                           -2.1%
+  Shoppers cut back                                    -6.2%
+  Defence contracts cancelled                          -2.8%
+  Skydance squeezed                                    -6.0%
+  All three bets against jump                          -6.2%
+  Skydance and Martin Marietta bid for                 -3.8%
+  Accounting fraud at Booking                          -6.4%
+Every long halves: -34%. Largest single loss if a long goes to zero: -8%. A short has no limit: Skydance tripling costs 6%.
+One year of company-specific moves alone, 20000 years, average removed:
+  as in the last ten years                           avg -0.0%  1 in 20 -12%  1 in 100 -18%  lose 12%+ 4.8%  20%+ 0.5%  30%+ 0.03%
+  plus a 4% yearly chance of disaster at each        avg -1.8%  1 in 20 -14%  1 in 100 -21%  lose 12%+ 8.6%  20%+ 1.2%  30%+ 0.10%
+```

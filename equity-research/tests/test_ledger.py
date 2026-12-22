@@ -157,3 +157,13 @@ def test_paying_money_in_is_not_counted_as_profit():
 def test_the_real_plan_loads():
     plan = L.read_plan(Path(__file__).parents[1] / "plan.csv")
     assert [e.paid_in for e in plan if e.paid_in] == [500, 500]
+
+
+def test_indexes_get_the_same_money_and_only_foreign_ones_carry_the_currency():
+    prices = {"AAA": series(*(100,) * 5), L.WORLD: series(*(100,) * 5), "SPY": series(100, 100, 120, 120, 120),
+              "ISF.L": series(900, 900, 900, 990, 990, div={D[2]: 9})}
+    plan = [L.Event(D[0], 100, False), L.Event(D[4], 100, False)]
+    rows = L.replay([trade()], prices, series(1, 1, 1.25, 1.25, 1.25), D, plan=plan)
+    assert rows[2]["sp500"] == pytest.approx(100 * 1.2 / 1.25)
+    assert rows[2]["ftse100"] == pytest.approx(111)
+    assert rows[3]["ftse100"] == pytest.approx(211)
