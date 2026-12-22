@@ -1,0 +1,27 @@
+ticker,sector,ev_ebit,rev_growth_3y,roic_pretax,net_debt_ebit,ebit_margin
+V,Payments and exchanges,27.3767,0.1129,0.518,0.3057,0.5103
+MA,Payments and exchanges,26.7767,0.1382,0.8153,0.3869,0.6007
+PYPL,Payments and exchanges,7.6102,0.0643,0.21,0.3052,0.1852
+FIS,Payments and exchanges,11.2431,0.0318,0.0829,5.5802,0.1729
+GPN,Payments and exchanges,45.0339,-0.0496,0.0182,16.5245,0.0709
+FISV,Payments and exchanges,13.0284,0.0611,0.0757,6.5414,0.1917
+AXP,Payments and exchanges,,0.1097,,,
+CME,Payments and exchanges,24.6188,0.0857,0.1424,0.117,0.7027
+ICE,Payments and exchanges,20.2356,0.0947,0.1199,3.2292,0.4145
+CBOE,Payments and exchanges,20.7746,0.06,0.2848,0.2778,0.3551
+NDAQ,Payments and exchanges,25.6253,0.099,0.1314,3.0108,0.3055
+SPGI,Payments and exchanges,20.9768,0.1111,0.1577,1.6267,0.428
+MCO,Payments and exchanges,23.2229,0.1217,0.34,1.2274,0.4594
+MSCI,Payments and exchanges,27.223,0.1171,0.5384,2.9791,0.5565
+FDS,Payments and exchanges,16.8816,0.0589,0.2076,1.6239,0.2827
+CPAY,Payments and exchanges,17.5564,0.0973,0.1523,3.59,0.4044
+JKHY,Payments and exchanges,16.079,0.0699,0.3146,0.0425,0.253
+MKTX,Payments and exchanges,17.2393,0.0562,0.2498,,0.3915
+TW,Payments and exchanges,26.1386,0.1981,0.1562,,0.4508
+MORN,Payments and exchanges,14.1352,0.0934,0.2706,0.9634,0.2368
+VRSK,Payments and exchanges,20.8428,0.0716,0.2777,1.8178,0.4391
+COIN,Payments and exchanges,80.1518,0.2978,0.0142,,0.0588
+TOST,Payments and exchanges,37.1667,0.311,0.2458,,0.073
+WEX,Payments and exchanges,12.8114,0.0164,0.1258,5.1566,0.3237
+EEFT,Payments and exchanges,6.0613,0.0811,0.1448,0.6852,0.1098
+BR,Payments and exchanges,19.0393,0.0725,0.2109,2.2185,0.1701

@@ -27,6 +27,7 @@ paper for a month. Have views on returns". Read here as rebalancing twice a mont
 | `stress.py` | What company-specific shocks would cost |
 | `state/returns.csv` | One line per US trading day: `date`, `equity`, `open_exposure`, profit by side, and the comparisons |
 | `state/state.json` | `equity`, `open_exposure`, `alerts`, and `positions` (`ticker`, `name`, `side`, `value`, `profit`) |
+| `value/` | Monte Carlo of what each company is worth: `inputs.csv` (ranges and reasons), `value.py`, `report.py`, `REPORT.md`. Needs scipy and saved Yahoo price files |
 | `float.csv` | Free float and short interest for each company, with dates. See `notes/2026-12-22/free_float.md` |
 | `notes/` | The research, by industry, with sources and what could not be verified |
 | `screen.py`, `screen.csv`, `screen_small.csv` | A first pass over 396 S&P 500 companies and 798 small ones, used to decide where to look |
