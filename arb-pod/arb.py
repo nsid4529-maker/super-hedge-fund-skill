@@ -29,10 +29,16 @@ BANK = 100.0
 MAX_WEIGHT = 0.10              # of equity in one deal
 MIN_EDGE = 0.005               # expected gain over cash, per pound put in
 
-# ASSUMPTIONS: chance that a deal collapses, by what is left to clear. The one measured
-# anchor is the Takeover Panel's count: 11 of 114 resolved offers lapsed or were withdrawn
-# in 2023-25 (9.6%), hostile and rival bids included. Recommended deals should do better.
-FAIL = {"cleared": 0.01, "routine": 0.04, "contested": 0.12}
+# Chance that a deal collapses, by what is left to clear.
+# new = target's holders haven't voted yet. Measured: 12 of 171 friendly European cash bids
+#   failed, 1997-2005 (Rohani & Wanzelius 2010, table 2); 95% range 4% to 12%.
+# The other three are ASSUMPTIONS. For scale, 11 of 114 UK offers of every kind lapsed or
+#   were withdrawn in 2023-25 (Takeover Panel).
+FAIL = {"cleared": 0.01, "routine": 0.04, "new": 0.07, "contested": 0.12}
+# A new offer can still be raised. 9% of UK firm offers were, in 2023 and in 2024 (Davis Polk).
+# The size of a raise is an ASSUMPTION. Not counted once the bidder calls its offer final.
+RAISE_CHANCE = 0.09
+RAISE_SIZE = 0.05
 
 
 @dataclass
@@ -47,6 +53,7 @@ class Deal:
     done_by: date
     undisturbed_p: float | None
     checked: date
+    final: bool = False
 
 
 def load_deals(path: Path) -> list[Deal]:
@@ -55,7 +62,7 @@ def load_deals(path: Path) -> list[Deal]:
                      r["recommended"] == "1", r["main_market"] == "1", r["risk"],
                      date.fromisoformat(r["done_by"]),
                      float(r["undisturbed_p"]) if r["undisturbed_p"] else None,
-                     date.fromisoformat(r["checked"])) for r in csv.DictReader(f)]
+                     date.fromisoformat(r["checked"]), r["final"] == "1") for r in csv.DictReader(f)]
 
 
 def slippage(daily_value: float) -> float:
@@ -85,7 +92,9 @@ def evaluate(d: Deal, price_p: float, daily_value: float, today: date) -> dict:
         loss = 1 - d.undisturbed_p * (1 - slip) / cost
         cash = (1 + CASH_RATE) ** (days / 365) - 1
         p = FAIL[d.risk]
-        edge = (1 - p) * gain - p * loss - cash
+        can_rise = d.risk == "new" and not d.final
+        raised = RAISE_CHANCE * RAISE_SIZE * d.offer_p / cost if can_rise else 0.0
+        edge = (1 - p) * gain + raised - p * loss - cash
         out.update(gain=gain, loss=loss, cash=cash, fail=p, edge=edge,
                    breakeven_fail=(gain - cash) / (gain + loss) if gain + loss > 0 else 0.0)
         if edge < MIN_EDGE:

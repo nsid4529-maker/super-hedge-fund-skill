@@ -29,6 +29,13 @@ def test_breakeven_failure_gives_exactly_the_cash_return():
     assert (1 - p) * e["gain"] - p * e["loss"] == pytest.approx(e["cash"])
 
 
+def test_only_a_new_offer_that_is_not_final_can_be_raised():
+    new = arb.evaluate(deal(risk="new"), 100, 1e7, T)
+    final = arb.evaluate(deal(risk="new", final=True), 100, 1e7, T)
+    assert new["edge"] - final["edge"] == pytest.approx(0.09 * 0.05 * 110 / new["cost_p"])
+    assert new["fail"] == final["fail"] == 0.07
+
+
 def test_aim_pays_no_stamp_duty():
     assert arb.evaluate(deal(main_market=False), 100, 1e7, T)["cost_p"] == pytest.approx(100.1)
 

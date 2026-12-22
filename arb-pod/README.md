@@ -11,7 +11,9 @@ strategy buys that gap, but only when it is wide enough to pay for the deals tha
 1. Firm, board-recommended, all-cash UK offers only.
 2. Count every cost: 0.5% stamp duty (none on AIM), an assumed 0.1% to 1% bid-offer cost, 14 days' wait for payment.
 3. Assume a collapse takes the shares back to their price before the bid. Assumed chance of that:
-   1% if everything is cleared, 4% if routine approvals are left, 12% if a regulator could really block it.
+   1% if everything is cleared, 4% if holders have approved and routine approvals are left, 7% for a new
+   offer holders haven't voted on, 12% if a regulator could really block it. A new offer that isn't final
+   also gets credit for a 9% chance of being raised, by an assumed 5%.
 4. Buy only if the expected gain beats 4% cash by at least 0.5% of the money put in.
 5. At most 10% of the bank in one deal, never the same deal twice. The rest earns cash interest.
 6. Hold to completion. If a deal collapses, sell at the first available price.
@@ -49,8 +51,28 @@ Since 2021 the average is about +0.5% a year and none of the five is statistical
 see mainly the deals that failed or are still open. That is why this runs on paper first.
 
 **Collapse rate.** The Takeover Panel's 2024-25 report counts 5 lapsed and 1 withdrawn of 54 resolved offers,
-and 5 of 60 the year before: 9.6% together, including hostile and rival bids. The 1/4/12% split is a judgement.
-The result barely depends on it: at a flat 2% for every deal, only Ramsdens passes on 22 December prices.
+and 5 of 60 the year before: 9.6% together, including hostile and rival bids. In a study of European cash bids
+from 1997 to 2005 (below), 12 of 171 friendly bids failed (7%) against 15 of 41 others (37%). That sets the
+7% for new offers and supports the friendly-only rule. The 1%, 4% and 12% are still judgements.
+The result barely depends on it: at a flat 7% for every deal only Ramsdens passes, and at a flat 2% only Ramsdens and First Tin do.
+
+**The 2010 Stockholm thesis (Rohani and Wanzelius) reports far higher returns: 2.3% to 3.2% a month above the
+market model on 212 European cash bids, 1997 to 2005.** Not used as a forecast, because:
+
+- Returns are before all trading costs, and assume equal-weighted daily rebalancing across few deals.
+- The gaps have shrunk. [Jetley and Ji (2010)](https://econpapers.repec.org/RePEc:taf:ufajxx:v:66:y:2010:i:2:p:54-68)
+  found the median first-day gap in the US fell from 4.1-7.9% before 2001 to 1.7-2.6% after.
+- It is an outlier. The thesis's own table lists 0.2% a month for Sweden, 0.3% to 1.5% for the US and 0.6% for
+  the UK. [A later version of the UK paper](https://efmaefm.org/0efmameetings/efma%20annual%20meetings/2008-Athens/papers/Nguyen1.pdf)
+  (975 deals, 1987 to 2006) gives about 0.9%, with no after-cost figure.
+- Without per-deal prices or outcomes in the appendix, it can't be replicated or used as a UK backtest.
+
+What it does change: the 7% collapse rate for new offers, and the case for checking new offers within days (it buys
+two days after the announcement). Shorting expected failures lost money there (-1.4% a month), so this never shorts.
+That is also a warning: the 103 deals its model rejected rose on average, so a filter like this one can be too strict.
+
+Its failure model isn't used. It needs the bidder's market value, which private equity bidders don't have, and it ignores
+competition reviews, the main open risk in several of today's deals.
 
 ## Watch: Ramsdens (AIM: RFX)
 
@@ -62,7 +84,7 @@ If it clears, change `risk` to `routine` in `deals.csv` and rescan: at 21 Decemb
 ## Use
 
 ```
-python3 arb.py scan     # rank live deals, change nothing
+python3 arb.py scan     # rank live deals, change nothing; add new firm offers within days of announcement
 python3 arb.py run      # from 22 Jan 2027: settle, buy, update state/
 python3 -m pytest tests
 ```
