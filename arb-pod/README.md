@@ -74,6 +74,25 @@ That is also a warning: the 103 deals its model rejected rose on average, so a f
 Its failure model isn't used. It needs the bidder's market value, which private equity bidders don't have, and it ignores
 competition reviews, the main open risk in several of today's deals.
 
+## Simulated year (£100, 5,000 runs each)
+
+`simulate.py` draws a year of UK offers and applies the buying rule unchanged. Cash alone ends at £104.00.
+
+| Who is right about risk when a gap is wide? | Average end | 5% to 95% of years | Years behind cash |
+|---|---|---|---|
+| The market: a wide gap means a riskier deal | £103.97 | £98.41 to £107.90 | 41% |
+| Halfway between | £104.72 | £99.84 to £108.27 | 30% |
+| This strategy's collapse chances | £105.38 | £101.26 to £108.60 | 20% |
+
+- About 5 deals bought a year. The gain over cash grows in proportion to the bank if there is no commission.
+  At £3 a trade the £100 bank loses about £15 to £17 a year against cash.
+- Adding £100 a month (£1,200 in all): cash ends at £1,226, the strategy at £1,227 to £1,234 on average.
+- Real inputs: number of offers, share raised, falls on collapse, stamp duty, cash rate, recent fund returns.
+  Assumed inputs: deal length, spread of gaps, share eligible, trading costs, regulator risk. The median gap is from
+  US data. See the top of `simulate.py`. This shows what the assumptions imply. It is not evidence of an edge.
+- Real check: £100 in five US takeover funds over all 300 twelve-month stretches since December 2020 ended £0.36
+  ahead of T-bills on average, was behind in 42% of them, and ranged from £92.36 to £112.78. The stretches overlap.
+
 ## Watch: Ramsdens (AIM: RFX)
 
 FirstCash is paying 675p; the shares are 634p. The gap pays 6.1% if it completes and loses about 29% if it
@@ -86,6 +105,7 @@ If it clears, change `risk` to `routine` in `deals.csv` and rescan: at 21 Decemb
 ```
 python3 arb.py scan     # rank live deals, change nothing; add new firm offers within days of announcement
 python3 arb.py run      # from 22 Jan 2027: settle, buy, update state/
+python3 simulate.py       # simulated year against cash
 python3 -m pytest tests
 ```
 

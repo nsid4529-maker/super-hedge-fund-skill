@@ -38,3 +38,13 @@ for t in"MNA ARB MRGR GABCX MERFX".split():
     x=[R[t][k]-R["BIL"][k] for k in m]; y=[R["SPY"][k]-R["BIL"][k] for k in m]
     mx,my=st.mean(x),st.mean(y); b=sum((i-mx)*(j-my) for i,j in zip(x,y))/sum((j-my)**2 for j in y)
     print(t,m[0],m[-1],f"excess {mx*12:.2%} vol {st.stdev(x)*12**.5:.2%} t {mx/st.stdev(x)*len(x)**.5:.2f} beta {b:.2f} alpha {12*(mx-b*my):.2%}")
+
+# £100 in each fund for every 12-month stretch from Dec 2020 to Nov 2026, against T-bills
+gaps=[]
+for t in "MNA ARB MRGR GABCX MERFX".split():
+    k=[m for m in sorted(P[t]) if "2020-12"<=m<="2026-11"]
+    w=[(100*P[t][y]/P[t][x],100*P["BIL"][y]/P["BIL"][x]) for x,y in zip(k,k[12:])]
+    gaps+=[a-c for a,c in w]
+    print(t,len(w),"stretches: average end",round(st.mean(a for a,_ in w),2),"worst",round(min(a for a,_ in w),2),
+          "best",round(max(a for a,_ in w),2),"average vs T-bills",round(st.mean(a-c for a,c in w),2))
+print("all",len(gaps),"average vs T-bills",round(st.mean(gaps),2),"behind T-bills",round(sum(g<0 for g in gaps)/len(gaps),2))

@@ -17,3 +17,9 @@ GABCX 2021-01 2026-11 excess 1.44% vol 3.57% t 0.98 beta 0.16 alpha -0.26%
 MERFX 2007-07 2015-12 excess 1.64% vol 3.79% t 1.26 beta 0.14 alpha 0.70%
 MERFX 2016-01 2020-12 excess 3.64% vol 2.96% t 2.75 beta 0.11 alpha 2.04%
 MERFX 2021-01 2026-11 excess -0.07% vol 2.38% t -0.07 beta 0.02 alpha -0.33%
+MNA 60 stretches: average end 102.33 worst 92.36 best 111.86 average vs T-bills -1.12
+ARB 60 stretches: average end 104.09 worst 99.67 best 107.17 average vs T-bills 0.63
+MRGR 60 stretches: average end 104.43 worst 94.3 best 112.78 average vs T-bills 0.98
+GABCX 60 stretches: average end 104.82 worst 97.11 best 111.67 average vs T-bills 1.36
+MERFX 60 stretches: average end 103.41 worst 96.56 best 108.62 average vs T-bills -0.04
+all 300 average vs T-bills 0.36 behind T-bills 0.42

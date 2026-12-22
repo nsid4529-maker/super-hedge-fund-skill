@@ -1,0 +1,27 @@
+
+== market: 40 eligible offers a year, collapse rate 4.2%; rule accepts 13%, of which 17.6% collapse
+£100, rule: cash £104.00 | end: mean £103.97, middle £104.63, 5-95% £98.41 to £107.90 | vs cash: mean -0.03 (s.e. 0.04), 5-95% -5.59 to +3.90 | behind cash 41% | deals 5.0, collapses 0.89
+£100, buy every deal: cash £104.00 | end: mean £102.37, middle £102.88, 5-95% £96.88 to £106.41 | vs cash: mean -1.63 (s.e. 0.04), 5-95% -7.12 to +2.41 | behind cash 65% | deals 22.0, collapses 0.93
+£100 + £100 a month, rule: cash £1226.14 | end: mean £1226.63, middle £1230.69, 5-95% £1193.60 to £1247.76 | vs cash: mean +0.49 (s.e. 0.24), 5-95% -32.55 to +21.62 | behind cash 35% | deals 5.0, collapses 0.89
+£100: mean vs cash -0.03 with no commission, -17.42 at £3 a trade
+£1000: mean vs cash -0.31 with no commission, -17.71 at £3 a trade
+£10000: mean vs cash -3.10 with no commission, -20.50 at £3 a trade
+£50000: mean vs cash -15.49 with no commission, -32.89 at £3 a trade
+
+== half: 40 eligible offers a year, collapse rate 6.2%; rule accepts 13%, of which 12.5% collapse
+£100, rule: cash £104.00 | end: mean £104.72, middle £105.17, 5-95% £99.84 to £108.27 | vs cash: mean +0.72 (s.e. 0.04), 5-95% -4.16 to +4.27 | behind cash 30% | deals 5.0, collapses 0.63
+£100, buy every deal: cash £104.00 | end: mean £101.44, middle £101.79, 5-95% £94.75 to £106.31 | vs cash: mean -2.56 (s.e. 0.05), 5-95% -9.25 to +2.31 | behind cash 73% | deals 22.0, collapses 1.38
+£100 + £100 a month, rule: cash £1226.14 | end: mean £1230.40, middle £1233.01, 5-95% £1201.27 to £1249.47 | vs cash: mean +4.26 (s.e. 0.21), 5-95% -24.87 to +23.33 | behind cash 25% | deals 5.0, collapses 0.63
+£100: mean vs cash +0.72 with no commission, -16.06 at £3 a trade
+£1000: mean vs cash +7.20 with no commission, -9.59 at £3 a trade
+£10000: mean vs cash +71.97 with no commission, +55.18 at £3 a trade
+£50000: mean vs cash +359.86 with no commission, +343.07 at £3 a trade
+
+== mine: 40 eligible offers a year, collapse rate 8.3%; rule accepts 13%, of which 7.9% collapse
+£100, rule: cash £104.00 | end: mean £105.38, middle £105.58, 5-95% £101.26 to £108.60 | vs cash: mean +1.38 (s.e. 0.03), 5-95% -2.74 to +4.60 | behind cash 20% | deals 5.0, collapses 0.39
+£100, buy every deal: cash £104.00 | end: mean £100.43, middle £100.88, 5-95% £93.15 to £106.13 | vs cash: mean -3.57 (s.e. 0.06), 5-95% -10.85 to +2.13 | behind cash 79% | deals 22.0, collapses 1.82
+£100 + £100 a month, rule: cash £1226.14 | end: mean £1233.52, middle £1234.52, 5-95% £1208.80 to £1251.73 | vs cash: mean +7.37 (s.e. 0.18), 5-95% -17.35 to +25.59 | behind cash 17% | deals 5.0, collapses 0.39
+£100: mean vs cash +1.38 with no commission, -14.88 at £3 a trade
+£1000: mean vs cash +13.76 with no commission, -2.50 at £3 a trade
+£10000: mean vs cash +137.59 with no commission, +121.33 at £3 a trade
+£50000: mean vs cash +687.93 with no commission, +671.67 at £3 a trade
