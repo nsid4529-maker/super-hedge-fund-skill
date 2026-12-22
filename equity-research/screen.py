@@ -1,8 +1,9 @@
-"""Screen S&P 500 companies on financials, valuation and price history.
+"""Screen US companies on financials, valuation and price history.
 
-  python3 screen.py --cache DIR
+  python3 screen.py --cache DIR                    # S&P 500, writes screen.csv
+  python3 screen.py --cache DIR --universe small   # $300m to $5bn, writes screen_small.csv
 
-Writes screen.csv. It is a map of where to research, not a buy list: the rules-only version of
+ It is a map of where to research, not a buy list: the rules-only version of
 this (equity-pod on pod/equity-long-short) could not cover its costs. Financials and property are
 left out because cash flow and debt ratios mean something different there.
 Data: Yahoo Finance (unofficial). Anything that decides a trade is checked in company filings.
@@ -22,10 +23,12 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 MEMBERS = "https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv"
+LISTED = "https://raw.githubusercontent.com/rreichel3/US-Stock-Symbols/main/{0}/{0}_full_tickers.json"
 YAHOO = "https://query1.finance.yahoo.com"
 FIELDS = ["OperatingRevenue", "GrossProfit", "OperatingIncome", "NetIncome", "FreeCashFlow", "OperatingCashFlow", "TotalAssets",
           "InvestedCapital", "NetDebt", "OrdinarySharesNumber", "InterestExpense", "StockBasedCompensation"]
-SKIP = {"Financials", "Real Estate"}
+SKIP = {"Financials", "Real Estate", "Finance"}
+SMALL = {"cap": (3e8, 5e9), "min_price": 5, "min_traded": 5e6}    # dollars; traded value is one day's
 
 
 def get(url: str, path: Path) -> bytes:
@@ -139,27 +142,46 @@ def rank(rows: list[dict]) -> None:
         r["score"] = sum(s) / len(s) if len(s) == len(SCORE) else None
 
 
+def sp500(cache: Path) -> list[dict]:
+    rows = csv.DictReader(io.StringIO(get(MEMBERS, cache / "members.csv").decode()))
+    return [{"ticker": m["Symbol"].replace(".", "-"), "name": m["Security"], "sector": m["GICS Sector"],
+             "industry": m["GICS Sub-Industry"]} for m in rows if m["GICS Sector"] not in SKIP]
+
+
+def small_companies(cache: Path) -> list[dict]:
+    """US companies on Nasdaq and the NYSE by size. Sectors are Nasdaq's, not GICS."""
+    def number(text):
+        return float(text.replace("$", "").replace(",", "") or 0)
+    out = {}
+    for exchange in ("nasdaq", "nyse"):
+        for m in json.loads(get(LISTED.format(exchange), cache / f"{exchange}.json")):
+            price = number(m["lastsale"])
+            if (m["country"] == "United States" and m["sector"] and m["sector"] not in SKIP
+                    and m["symbol"].isalpha() and SMALL["cap"][0] <= number(m["marketCap"]) <= SMALL["cap"][1]
+                    and price >= SMALL["min_price"] and price * number(m["volume"]) >= SMALL["min_traded"]):
+                out[m["symbol"]] = {"ticker": m["symbol"], "name": m["name"], "sector": m["sector"], "industry": m["industry"]}
+    return list(out.values())
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
+    ap.add_argument("--universe", choices=["sp500", "small"], default="sp500")
     ap.add_argument("--cache", type=Path, required=True)
     a = ap.parse_args()
     a.cache.mkdir(parents=True, exist_ok=True)
-    members = list(csv.DictReader(io.StringIO(get(MEMBERS, a.cache / "members.csv").decode())))
-    members = [m for m in members if m["GICS Sector"] not in SKIP]
+    members = (sp500 if a.universe == "sp500" else small_companies)(a.cache)
 
     def one(m):
-        sym = m["Symbol"].replace(".", "-")
         try:
-            return {"ticker": sym, "name": m["Security"], "sector": m["GICS Sector"],
-                    "industry": m["GICS Sub-Industry"], **metrics(fundamentals(sym, a.cache), closes(sym, a.cache))}
+            return {**m, **metrics(fundamentals(m["ticker"], a.cache), closes(m["ticker"], a.cache))}
         except (OSError, KeyError, IndexError, TypeError) as e:
-            print(f"{sym}: skipped ({e!r})")
+            print(f"{m['ticker']}: skipped ({e!r})")
     with ThreadPoolExecutor(6) as pool:
         rows = [r for r in pool.map(one, members) if r]
     rank(rows)
     rows.sort(key=lambda r: r["score"] if r["score"] is not None else -1, reverse=True)
     cols = list(dict.fromkeys(k for r in rows for k in r))
-    with open(HERE / "screen.csv", "w", newline="") as f:
+    with open(HERE / ("screen.csv" if a.universe == "sp500" else "screen_small.csv"), "w", newline="") as f:
         w = csv.DictWriter(f, cols, lineterminator="\n")
         w.writeheader()
         w.writerows({k: round(v, 4) if isinstance(v, float) else v for k, v in r.items()} for r in rows)

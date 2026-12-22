@@ -16,7 +16,7 @@ showed us etc". Read here as a long/short share fund, with a world tracker as th
 | `state/returns.csv` | One line per US trading day: `date`, `equity`, `open_exposure`, profit by side, and the comparisons |
 | `state/state.json` | `equity`, `open_exposure`, `alerts`, and `positions` (`ticker`, `name`, `side`, `value`, `profit`) |
 | `notes/` | The research, by industry, with sources and what could not be verified |
-| `screen.py`, `screen.csv` | A first pass over 396 S&P 500 companies, used to decide where to look |
+| `screen.py`, `screen.csv`, `screen_small.csv` | A first pass over 396 S&P 500 companies and 798 small ones, used to decide where to look |
 
 ```
 python3 equity-research/ledger.py
