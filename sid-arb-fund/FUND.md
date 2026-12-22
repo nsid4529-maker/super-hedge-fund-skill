@@ -46,6 +46,7 @@ The betting agents share one strategy, so they often pick the same match. Each b
 | Strategy | Pod | Where | Notes |
 | --- | --- | --- | --- |
 | Lay horse racing outsiders | Betting | no code in this repo | Candidate to follow matched betting. Waiting for the Betfair price files to be downloaded. |
+| AI compute on Polymarket | Alternatives | `claude/project-thread-sxzhxu`: `alternatives-pod` | Watch only: Polymarket doesn't let UK users open positions. Recheck after 8 January 2027, when the US review of CME's GPU rental futures is due to end. |
 
 ### Shelved (code kept)
 
@@ -60,6 +61,8 @@ The betting agents share one strategy, so they often pick the same match. Each b
 | Strategy | Pod | Where | Notes |
 | --- | --- | --- | --- |
 | Trend-following fund sleeve | Multi-asset | `pod/equity-long-short`: `equity-pod/asset_classes` | Cut the worst fall of a 60/40 portfolio but earned less than cash after its fee. |
+| REIT rules (sleeve, trend, rates) | Alternatives | `claude/project-thread-sxzhxu`: `alternatives-pod` | All 3 pre-registered tests failed. Property takeovers go to the takeover arb instead. |
+| Music royalties | Alternatives | `claude/project-thread-sxzhxu`: `alternatives-pod` | Returns depend on how fast songs fade, and the platforms are thin or unregulated. |
 | Net share issuance | Equity | `pod/equity-long-short`: `equity-pod/research/round3` | A near miss that failed on 2013-2020 data. |
 | Value betting against Pinnacle | Betting | `pod/betting`: `betting-exchanges/results/study` | Lost money. |
 | Lay tennis longshots | Betting | `pod/betting`: `betting-exchanges/results/edges` | Longshots won exactly as often as their odds implied. |

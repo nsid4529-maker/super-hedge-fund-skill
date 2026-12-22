@@ -20,6 +20,7 @@ runs are unaffected. FUND.md is a snapshot: rerun `fund.py` after a pod run to r
 |---|---|
 | `pod/betting` | Matched-betting paper agents and betting research |
 | `claude/project-thread-bidyzc` (PR 15, into `master`) | Takeover arbitrage. Change its `branch` in fund.json once merged |
+| `claude/project-thread-sxzhxu` | REIT, music royalty and AI compute research |
 | `pod/equity-long-short` | Shelved equity and bond pods, bitcoin trend and other asset-class research |
 
 A strategy is `live paper`, `awaiting decision`, `in research`, `shelved` or `rejected`. A `live paper` strategy
