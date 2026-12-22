@@ -85,7 +85,7 @@ def test_size_limits():
 
 def test_the_real_portfolio_is_within_limits():
     trades = L.read_trades(L.HERE / "portfolio.csv")
-    assert {t.side for t in trades} == {"long", "short"}
+    assert {t.side for t in trades} == {"long"}
 
 
 def test_warnings():
@@ -167,3 +167,21 @@ def test_indexes_get_the_same_money_and_only_foreign_ones_carry_the_currency():
     assert rows[2]["sp500"] == pytest.approx(100 * 1.2 / 1.25)
     assert rows[2]["ftse100"] == pytest.approx(111)
     assert rows[3]["ftse100"] == pytest.approx(211)
+
+
+def test_a_full_book_can_rebalance_after_its_cover_pays_out():
+    H = L.H
+    crash = series(100, 100, 100, 55, 55)
+    put = H.Hedge("p", "put", "SPY", "IV", 25, 0.9, date(2027, 6, 17), D[0])
+    trades = [trade(weight=68), trade(weight=31, ticker=L.WORLD)]
+    plan = [L.Event(D[0], 100, False), L.Event(D[3], 0, True)]
+    rows = L.replay(trades, {"AAA": crash, L.WORLD: crash, "SPY": crash}, series(*(1,) * 5), D, [put], {"IV": {D[0]: 0.18}}, plan)
+    assert rows[2]["profit_hedges"] > 5
+    assert sum(t.value(55, 1) for t in trades) <= rows[-1]["equity"]      # never spends more than it has
+    assert put.units * 55 == pytest.approx(rows[2]["equity"] * 0.25, rel=0.02)
+
+
+def test_size_limits_skip_the_tracker_but_keep_some_cash():
+    L.check([trade(weight=10), trade(weight=31, ticker=L.WORLD)])
+    with pytest.raises(ValueError):
+        L.check([trade(weight=10), trade(weight=90, ticker=L.WORLD)])

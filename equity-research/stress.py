@@ -4,7 +4,7 @@ while the market does nothing.
   python3 stress.py --cache DIR
 
 "Own move" is a share's return less its beta times world shares, so market falls are taken out. The worst one-day and
-one-month own moves come from the last ten years of real prices (fewer for SKYD's current business). Scenario shocks are
+one-month own moves come from the last ten years of real prices. Scenario shocks are
 judgements. Losses are shares of the whole fund, at target weights, before the crash cover, which would not pay out.
 Needs numpy.
 """
@@ -22,14 +22,10 @@ import simulate as S
 SCENARIOS = {       # price moves, invented to be severe but possible
     "Weight-loss drugs disappoint": {"LLY": -0.40, "MCK": -0.20},
     "AI replaces travel search and accounting software": {"BKNG": -0.40, "INTU": -0.45},
-    "AI building boom stops": {"EME": -0.45, "INTC": -0.35},
-    "AI boom accelerates": {"INTC": 0.60, "INTU": -0.25},
+    "AI building boom stops": {"EME": -0.45},
     "US card fees capped by law": {"V": -0.30},
     "Shoppers cut back": {"TPR": -0.40, "DECK": -0.45, "BKNG": -0.25},
     "Defence contracts cancelled": {"LMT": -0.35},
-    "Skydance squeezed": {"SKYD": 2.00},
-    "All three bets against jump": {"SKYD": 1.00, "INTC": 0.50, "MLM": 0.25},
-    "Skydance and Martin Marietta bid for": {"SKYD": 0.60, "MLM": 0.40},
     "Accounting fraud at Booking": {"BKNG": -0.80},
 }
 JUMP_CHANCE = 0.04      # a year, for each holding: assumed
@@ -42,7 +38,7 @@ def main() -> None:
     ap.add_argument("--runs", type=int, default=200000)
     a = ap.parse_args()
     with (S.HERE / "portfolio.csv").open() as f:
-        picks = [p for p in csv.DictReader(f) if not p["exit_decided"]]
+        picks = [p for p in csv.DictReader(f) if not p["exit_decided"] and p["ticker"] != L.WORLD]
     names = [p["ticker"] for p in picks]
     w = np.array([float(p["weight_pct"]) * (1 if p["side"] == "long" else -1) for p in picks])
     r, _ = S.history(a.cache, names + [L.WORLD], np.random.default_rng(1))
@@ -64,8 +60,7 @@ def main() -> None:
     print("Scenarios, market flat:")
     for name, moves in SCENARIOS.items():
         print(f"  {name:52} {sum(w[names.index(t)] * x for t, x in moves.items()):+.1f}%")
-    print(f"Every long halves: {-w[w > 0].sum() / 2:.0f}%. Largest single loss if a long goes to zero: {-w.max():.0f}%. "
-          f"A short has no limit: Skydance tripling costs {abs(w[names.index('SKYD')]) * 2:.0f}%.")
+    print(f"Every pick halves: {-w[w > 0].sum() / 2:.0f}%. Largest single loss if a pick goes to zero: {-w.max():.0f}%.")
 
     rng = np.random.default_rng(3)
     idx = (rng.integers(0, len(own), (a.runs // 10, 12))[:, :, None] + np.arange(21)).reshape(a.runs // 10, -1) % len(own)

@@ -117,11 +117,11 @@ def read_plan(path: Path) -> list[Event]:
     return plan
 
 
-def resize(t: Trade, target: float, price: float, rate: float) -> float:
+def resize(t: Trade, target: float, price: float, rate: float, band: float = REBALANCE_BAND) -> float:
     """Bring an open trade to `target` pounds. Returns the change in the fund's cash."""
     now = t.value(price, rate)
     change = target - now
-    if abs(change) <= REBALANCE_BAND * target:
+    if abs(change) <= band * target:
         return 0.0
     if change < 0:
         part = -change / now
@@ -152,8 +152,10 @@ def check(trades: list[Trade]) -> None:
             raise ValueError(f"{t.ticker}: side must be long or short")
     if len({t.ticker for t in held}) != len(held):
         raise ValueError("a company appears twice among open positions")
+    if sum(t.weight_pct for t in held if t.side == "long") > 99:
+        raise ValueError("leave at least 1% in cash for costs and crash cover")
     for side in ("long", "short"):
-        sizes = [t.weight_pct for t in held if t.side == side]
+        sizes = [t.weight_pct for t in held if t.side == side and t.ticker != WORLD]     # the tracker is not a pick
         if sum(sizes) > LIMITS[side] or max(sizes, default=0) > LIMITS[f"one_{side}"]:
             raise ValueError(f"{side} positions break the size limits")
 
@@ -195,6 +197,14 @@ def replay(trades: list[Trade], prices: dict[str, Series], fx: Series, days: lis
     def hedge_value(day: date) -> float:
         return sum(H.value(h, day, prices, marks) for h in hedges if h.open) / fx.on(day)
 
+    def top_up(day: date) -> float:
+        """Cash raised by selling tracker when the fund's cash has run out, as it can after buying cover."""
+        held = [t for t in trades if t.open and t.ticker == WORLD and t.side == "long"]
+        if cash >= 0 or not held:
+            return 0.0
+        price, rate = prices[WORLD].on(day), fx.on(day)
+        return resize(held[0], held[0].value(price, rate) + cash / (1 - LONG_TRADE_COST), price, rate, band=0)
+
     for day in days:
         rate = fx.on(day)
         for t in (t for t in trades if t.open):
@@ -227,12 +237,14 @@ def replay(trades: list[Trade], prices: dict[str, Series], fx: Series, days: lis
         cash += added
         paid_in += added
         if any(e.rebalance for e in due):
-            base, changes = equity(day), []
+            base = equity(day)
+            cash += sum(H.resize(h, day, base, prices, marks, rate, REBALANCE_BAND) for h in hedges if h.open and h.entry_date != day)
+            base, changes = equity(day) - hedge_value(day), []      # cover that has gained cannot be spent on shares
             for t in (t for t in trades if t.open):
                 if day in prices[t.ticker].close:
                     changes.append(resize(t, base * t.weight_pct / 100, prices[t.ticker].close[day], rate))
-            changes += [H.resize(h, day, base, prices, marks, rate, REBALANCE_BAND) for h in hedges if h.open and h.entry_date != day]
             cash += sum(changes)
+            cash += top_up(day)
             if cash < -1e-9:
                 raise ValueError(f"{day}: not enough cash to rebalance")
 
@@ -252,6 +264,7 @@ def replay(trades: list[Trade], prices: dict[str, Series], fx: Series, days: lis
         for h in hedges:
             cash += H.step(h, day, previous, size, prices, marks, rate)
         if fills or hedges:
+            cash += top_up(day)
             if cash < -1e-9:
                 raise ValueError(f"{day}: not enough cash for these trades")
 
@@ -309,7 +322,7 @@ def warnings(trades: list[Trade], prices: dict[str, Series], rows: list[dict]) -
         elif t.side == "short" and move >= 0.15:
             out.append(f"{t.ticker}: short up {move:.0%} against us. Re-check the reasons for holding it")
         share = t.value(prices[t.ticker].on(day), rows[-1]["gbpusd"]) / rows[-1]["equity"] * 100
-        if share > LIMITS[f"one_{t.side}"]:
+        if t.ticker != WORLD and share > LIMITS[f"one_{t.side}"]:
             out.append(f"{t.ticker}: now {share:.1f}% of the fund, over the limit")
     peak = max(100.0, *(r["index"] for r in rows))      # the index ignores money paid in, which would hide a loss
     fall = 1 - rows[-1]["index"] / peak

@@ -58,19 +58,9 @@
    "weight_pct": 3.0
   },
   {
-   "ticker": "MLM",
-   "side": "short",
-   "weight_pct": 5.0
-  },
-  {
-   "ticker": "INTC",
-   "side": "short",
-   "weight_pct": 4.0
-  },
-  {
-   "ticker": "SKYD",
-   "side": "short",
-   "weight_pct": 3.0
+   "ticker": "ACWI",
+   "side": "long",
+   "weight_pct": 31.0
   },
   {
    "ticker": "SPY-put-Jun27",
