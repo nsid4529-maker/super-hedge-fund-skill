@@ -42,3 +42,5 @@ The register's `format` covers other layouts: `shares` for the Share Fund. For t
   while real offers last.
 - 2026-12-22, Siddarth on the Share Fund: "Rebalancing should happen bimonthly. Total portfolio contribution is 500 per
   month - assess on paper for a month". Read as £500 a month into the Share Fund and rebalancing twice a month.
+- 2026-12-22, Siddarth chose "Add a tracker, keep crash cover" for the Share Fund. The tracker is held, and the bets
+  against shares were dropped.

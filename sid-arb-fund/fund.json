@@ -3,7 +3,7 @@
   "money": "paper only",
   "funds": [
     {"name": "Matched Betting Fund", "about": "Builds the bank from bookmaker offers, for as long as real offers last."},
-    {"name": "Share Fund", "about": "All in listed shares, so it stays liquid. Research-led long/short equity."}
+    {"name": "Share Fund", "about": "Researched shares and a world share tracker, kept liquid, with crash cover."}
   ],
   "strategies": [
     {"name": "Matched betting (Smarkets lays)", "fund": "Matched Betting Fund", "pod": "Betting", "status": "live paper",
@@ -16,11 +16,9 @@
      "branch": "pod/betting", "path": "betting-exchanges/agent_state_trial", "start_capital": 100, "starts": "2026-12-22", "ends": "2027-01-05",
      "note": "Real listed offers only, with the worst odds at which each pick still works."},
 
-    {"name": "Research-led long/short shares", "fund": "Share Fund", "pod": "Equity", "status": "live paper",
+    {"name": "Researched shares plus world tracker", "fund": "Share Fund", "pod": "Equity", "status": "live paper",
      "branch": "master", "path": "equity-research/state", "format": "shares", "start_capital": 500, "starts": "2026-12-22", "ends": "review 2027-01-22",
-     "note": "First trades fill at the US close on 22 Dec 2026. £500 paid in each month, rebalanced twice a month. 30% limit on losses. Not backtested. Picks come from research on industries, financials, management and price history. Separate from the shelved long/short pod, whose signals were too weak."},
-    {"name": "World share tracker", "fund": "Share Fund", "pod": "Equity", "status": "awaiting decision",
-     "note": "One fund holding the whole market. £100 became £111 in a typical year and £74 in the worst since 2004. Used to judge the long/short shares, not held. Siddarth has yet to confirm that reading."},
+     "note": "10 researched companies (68%), a world share tracker (31%) and crash cover. First trades fill at the US close on 22 Dec 2026. £500 paid in each month, rebalanced twice a month. Not backtested. A 50% market crash would cost about 32%, slightly over the 30% loss limit. No bets against shares at the moment."},
 
     {"name": "Bitcoin trend, 2.5-5% holding", "pod": "Multi-asset", "status": "awaiting decision",
      "branch": "pod/equity-long-short", "path": "equity-pod/asset_classes",
