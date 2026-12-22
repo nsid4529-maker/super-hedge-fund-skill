@@ -1,0 +1,19 @@
+2425 pre 5062 arbs 8 0.16% median 1.76% over1% 6 over2% 4 sum 0.144 ['B365', 'BF', 'BW', 'WH']
+2425 C 5068 arbs 71 1.40% median 1.35% over1% 44 over2% 22 sum 1.187 ['B365', 'BF', 'BW', 'WH']
+2526 pre 6544 arbs 2 0.03% median 0.79% over1% 1 over2% 0 sum 0.016 ['B365', 'BFD', 'BV', 'BW', 'CL', 'LB']
+2526 C 6551 arbs 20 0.31% median 2.71% over1% 15 over2% 14 sum 0.586 ['B365', 'BFD', 'BV', 'BW', 'CL', 'LB']
+2627 pre 2922 arbs 9 0.31% median 1.81% over1% 7 over2% 3 sum 0.205 ['B365', 'BFD', 'BV', 'BW', 'PP', 'SKB']
+2627 C 2922 arbs 35 1.20% median 1.32% over1% 25 over2% 10 sum 0.559 ['B365', 'BFD', 'BV', 'BW', 'PP', 'SKB']
+MNA 2010-01 2015-12 excess 2.37% vol 5.06% t 1.14 beta 0.20 alpha -0.23%
+MNA 2016-01 2020-12 excess 3.12% vol 5.83% t 1.20 beta 0.17 alpha 0.62%
+MNA 2021-01 2026-11 excess -1.17% vol 3.24% t -0.88 beta 0.06 alpha -1.83%
+ARB 2021-01 2026-11 excess 0.78% vol 2.70% t 0.70 beta 0.04 alpha 0.30%
+MRGR 2013-02 2015-12 excess -1.08% vol 3.94% t -0.47 beta 0.04 alpha -1.57%
+MRGR 2016-01 2020-12 excess 1.13% vol 3.55% t 0.71 beta 0.10 alpha -0.29%
+MRGR 2021-01 2026-11 excess 1.67% vol 3.47% t 1.17 beta 0.02 alpha 1.46%
+GABCX 2007-07 2015-12 excess 2.47% vol 3.39% t 2.12 beta 0.18 alpha 1.30%
+GABCX 2016-01 2020-12 excess 1.66% vol 3.18% t 1.17 beta 0.18 alpha -0.93%
+GABCX 2021-01 2026-11 excess 1.44% vol 3.57% t 0.98 beta 0.16 alpha -0.26%
+MERFX 2007-07 2015-12 excess 1.64% vol 3.79% t 1.26 beta 0.14 alpha 0.70%
+MERFX 2016-01 2020-12 excess 3.64% vol 2.96% t 2.75 beta 0.11 alpha 2.04%
+MERFX 2021-01 2026-11 excess -0.07% vol 2.38% t -0.07 beta 0.02 alpha -0.33%
