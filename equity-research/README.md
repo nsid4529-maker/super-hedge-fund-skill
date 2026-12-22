@@ -44,13 +44,15 @@ Siddarth's request: "Add CDSs to the portfolio as well with options etc".
 | S&P 500 put, strike 10% below the price, June 2027 | 25% of the fund | about £0.45 per six months | US shares fall more than 10% |
 | CDS on 125 investment-grade US companies, December 2031 | 50% of the fund | £0.29 a year, plus about £0.29 of ageing | The market fears more company defaults |
 
-- **Neither can be bought for real at £100.** One S&P 500 put covers 100 shares, about £55,000. CDS trade between institutions, with
+- **Neither can be bought for real at £100.** One S&P 500 put covers 100 shares, about £57,000. CDS trade between institutions, with
   examples in [Markit's own primer](https://cdn.ihsmarkit.com/www/pdf/1221/CDS-Indices-Primer---2021.pdf) at $10m.
 - **Pricing.** Puts use Black-Scholes with dividends, from [Columbia's notes](https://www.columbia.edu/~mh2078/FoundationsFE/BlackScholes.pdf),
   which warn that real prices jump and that lower strikes cost more. The strike adjustment is assumed, since no free quotes by strike were
   found. The CDS uses its quoted spread, a constant default chance and 40% recovery.
 - **[Araneda's CDS pricing paper](https://academic.oup.com/imaman/article/37/4/1121/8221730)** links default to a share's volatility. It
   tests nothing on market data, so the quoted spread is used instead of its model.
+- **[A yield curve forecasting paper](https://ri.conicet.gov.ar/server/api/core/bitstreams/ee9679f9-2e8b-45f5-bc07-daa950d7bc66/content)**
+  (Hevia and others, 2012) was read and not used: it forecasts US government bond yields up to 2000, and this fund holds no bonds.
 - **Replace** the put with 90 days left, and the CDS after six months. The ledger prints a reminder, and another if a mark is over 8 days old.
 - **Left out: a CDS on Skydance.** The last level found was 573bp on 13 October, and its bonds have recovered since. The fund already bets
   against the shares. **Also left out: puts in place of the shorts.** They avoid the 10.5% fee but cost 15 to 17% of the shares covered
