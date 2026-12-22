@@ -85,7 +85,7 @@ def test_size_limits():
 
 def test_the_real_portfolio_is_within_limits():
     trades = L.read_trades(L.HERE / "portfolio.csv")
-    assert {t.side for t in trades} == {"long", "short"}
+    assert {t.side for t in trades} == {"long"}
 
 
 def test_warnings():
@@ -96,7 +96,9 @@ def test_warnings():
     assert "Halve or close" in out and "over the limit" in out
     t = trade(weight=80)
     a = series(100, 100, 100, 100, 70)
-    assert "Close the shorts" in " ".join(L.warnings([t], {"AAA": a}, run([t], a)))
+    assert "Close any shorts" in " ".join(L.warnings([t], {"AAA": a}, run([t], a)))
+    a = series(100, 100, 100, 100, 82)
+    assert not L.warnings([t := trade(weight=9)], {"AAA": a}, run([t], a))
 
 
 def test_todays_bar_is_ignored_until_the_close():
@@ -157,3 +159,31 @@ def test_paying_money_in_is_not_counted_as_profit():
 def test_the_real_plan_loads():
     plan = L.read_plan(Path(__file__).parents[1] / "plan.csv")
     assert [e.paid_in for e in plan if e.paid_in] == [500, 500]
+
+
+def test_indexes_get_the_same_money_and_only_foreign_ones_carry_the_currency():
+    prices = {"AAA": series(*(100,) * 5), L.WORLD: series(*(100,) * 5), "SPY": series(100, 100, 120, 120, 120),
+              "ISF.L": series(900, 900, 900, 990, 990, div={D[2]: 9})}
+    plan = [L.Event(D[0], 100, False), L.Event(D[4], 100, False)]
+    rows = L.replay([trade()], prices, series(1, 1, 1.25, 1.25, 1.25), D, plan=plan)
+    assert rows[2]["sp500"] == pytest.approx(100 * 1.2 / 1.25)
+    assert rows[2]["ftse100"] == pytest.approx(111)
+    assert rows[3]["ftse100"] == pytest.approx(211)
+
+
+def test_a_full_book_can_rebalance_after_its_cover_pays_out():
+    H = L.H
+    crash = series(100, 100, 100, 55, 55)
+    put = H.Hedge("p", "put", "SPY", "IV", 25, 0.9, date(2027, 6, 17), D[0])
+    trades = [trade(weight=68), trade(weight=31, ticker=L.WORLD)]
+    plan = [L.Event(D[0], 100, False), L.Event(D[3], 0, True)]
+    rows = L.replay(trades, {"AAA": crash, L.WORLD: crash, "SPY": crash}, series(*(1,) * 5), D, [put], {"IV": {D[0]: 0.18}}, plan)
+    assert rows[2]["profit_hedges"] > 5
+    assert sum(t.value(55, 1) for t in trades) <= rows[-1]["equity"]      # never spends more than it has
+    assert put.units * 55 == pytest.approx(rows[2]["equity"] * 0.25, rel=0.02)
+
+
+def test_size_limits_skip_the_tracker_but_keep_some_cash():
+    L.check([trade(weight=10), trade(weight=31, ticker=L.WORLD)])
+    with pytest.raises(ValueError):
+        L.check([trade(weight=10), trade(weight=90, ticker=L.WORLD)])
