@@ -15,6 +15,8 @@ The put and CDS cover in hedges.csv is simulated too, on the "no skill" and "our
 every three months. Volatility follows the S&P 500 as it did over the last ten years. No free history of CDS spreads was
 found, so their link to shares is an assumption (SPREAD_BETA).
 
+Money paid in monthly buys into the fund at its value that day, which stands in for rebalancing.
+
 Needs numpy, and DIR/<ticker>.json from Yahoo's chart API (range=10y, interval=1d, events=div).
 """
 from __future__ import annotations
@@ -37,6 +39,7 @@ EXTRA = 0.04        # assumed return of world shares above cash, a year
 SMALL_COST = 0.0085 # small companies, round trip: 0.3% currency + an assumed 0.55% spread
 VOL_BETA = -0.55    # six-month volatility points per point of S&P 500 return over three months: measured, VIX6M since 2016
 SPREAD_BETA = -3.0  # log change in the CDS spread per unit of log S&P 500 return over three months: assumed
+MONTHLY = 500
 SMALL = ("PVH NWPX KTB EVC BLBD OII GRC TPC ENS LPG ARDT PSIX WWW MWA TILE MCRI SFM ADEA EPAC DORM CENX APOG ZD SHOO "
          "INVX GOLF NVST INVA LCII HAYW FND").split()
 
@@ -211,9 +214,29 @@ def main() -> None:
                 j = every.index("MCRI")
                 out.setdefault("one small company (Monarch)", []).append(100 * g[:, :, j] * dollar - 100 * SMALL_COST)
     out = {k: np.concatenate(v) for k, v in out.items()}
+    print("Our 12-month view, in dollars, with dividends and yearly holding costs. Contribution is to the fund:")
+    total = 0.0
+    for i, q in enumerate(picks):
+        cost = 2 * L.LONG_TRADE_COST + cut[i] if w[i] > 0 else 2 * L.SHORT_TRADE_COST + L.SHORT_FINANCING
+        net = np.sign(w[i]) * ours[i] - cost
+        total += abs(w[i]) / 100 * net
+        print(f"  {q['ticker']:5} {q['side']:5} view {ours[i]:+6.1%}  after costs {net:+6.1%}  contribution {abs(w[i]) / 100 * net:+.2%}")
+    print(f"  all {total:+.2%}")
     print(f"{a.runs} years, {len(r)} real days, seed {a.seed}. Betas: fund {beta[:len(w)] @ w / 100:.2f}, small companies {beta[small].mean():.2f}")
     for k, v in out.items():
         print(summary(k, v, out["world tracker"]))
+    print(f"£{MONTHLY} paid in every month, fund with both covers. One month, then a year (£{12 * MONTHLY} paid in):")
+    for k in ("  with both, no skill", "  with both, our values", "world tracker"):
+        v = out[k] / 100
+        month = MONTHLY * v[:, BLOCK - 1]
+        before = np.concatenate([np.ones((len(v), 1)), v[:, BLOCK - 1:-1:BLOCK]], axis=1)    # value when each payment arrives
+        year = MONTHLY * (v[:, -1:] / before).sum(1)
+        for label, x, paid in (("month", month, MONTHLY), ("year", year, 12 * MONTHLY)):
+            lo, hi = np.percentile(x, [5, 95])
+            print(f"  {k.strip():22} {label:5} avg £{x.mean():.0f}  90% £{lo:.0f} to £{hi:.0f}  below paid in {np.mean(x < paid):.0%}")
+        if k != "world tracker":
+            w1 = out["world tracker"][:, BLOCK - 1] / 100
+            print(f"  {'':22} beats the world tracker in {np.mean(v[:, BLOCK - 1] > w1):.0%} of months")
     print("One crash, steady over three months, at the fund's own beta and before any bad picks:")
     for fall in (0.2, 0.35, 0.5):
         path = np.tile(np.r_[np.linspace(1, 1 - fall, 63), np.full(DAYS - 63, 1 - fall)], (1, 1))

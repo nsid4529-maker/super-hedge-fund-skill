@@ -6,6 +6,8 @@
 Trades live in portfolio.csv, and crash cover (a put and a CDS index) in hedges.csv, priced by hedges.py. A trade decided on one day is filled at the first US close after it,
 so no pick is ever filled at a price that was already known. The whole history is replayed on every
 run, which keeps splits and dividends right; an earlier day whose equity moves is reported.
+Money paid in and rebalancing days are listed in plan.csv, and happen at the first US close on or after the date. Rebalancing
+returns every holding to its weight, skipping any within REBALANCE_BAND of it.
 Weights are a share of the fund's equity on the fill date. All values are in pounds.
 """
 from __future__ import annotations
@@ -24,7 +26,8 @@ from pathlib import Path
 import hedges as H
 
 HERE = Path(__file__).parent
-START_CAPITAL = 100.0
+START_CAPITAL = 100.0       # used only when no plan is given
+REBALANCE_BAND = 0.05       # leave a holding alone if it is within 5% of its target size
 FX = "GBPUSD=X"
 WORLD = "ACWI"              # world shares tracker, US-listed, turned into pounds
 CASH_RATE = 0.04            # the comparison cash account; the fund's own cash earns nothing
@@ -56,6 +59,14 @@ class Series:
         if not i:
             raise ValueError(f"no price on or before {day}")
         return self.close[self._days[i - 1]]
+
+
+@dataclass
+class Event:
+    """A line of plan.csv."""
+    day: date
+    paid_in: float
+    rebalance: bool
 
 
 @dataclass
@@ -97,6 +108,41 @@ def read_trades(path: Path) -> list[Trade]:
     return trades
 
 
+def read_plan(path: Path) -> list[Event]:
+    with path.open() as f:
+        plan = [Event(date.fromisoformat(r["date"]), float(r["paid_in"]), r["rebalance"] == "yes") for r in csv.DictReader(f)]
+    if not plan or plan[0].paid_in <= 0 or plan != sorted(plan, key=lambda e: e.day):
+        raise ValueError("plan.csv must be in date order and start with money paid in")
+    return plan
+
+
+def resize(t: Trade, target: float, price: float, rate: float) -> float:
+    """Bring an open trade to `target` pounds. Returns the change in the fund's cash."""
+    now = t.value(price, rate)
+    change = target - now
+    if abs(change) <= REBALANCE_BAND * target:
+        return 0.0
+    if change < 0:
+        part = -change / now
+        gain = t.gain(price, rate) * part
+        t.realised += gain
+        cost = -change * (LONG_TRADE_COST if t.side == "long" else SHORT_TRADE_COST)
+        if t.side == "short":
+            cost += abs(gain) * SHORT_FX_ON_PNL
+        t.units *= 1 - part
+        t.entry_value *= 1 - part
+        flow = (-change if t.side == "long" else gain) - cost
+    else:
+        extra = change * rate / price
+        cost = change * (LONG_TRADE_COST if t.side == "long" else SHORT_TRADE_COST)
+        t.entry_price = (t.entry_price * t.units + price * extra) / (t.units + extra)
+        t.units += extra
+        t.entry_value += change
+        flow = (-change if t.side == "long" else 0.0) - cost
+    t.income -= cost
+    return flow
+
+
 def check(trades: list[Trade]) -> None:
     """Stop if the book as decided breaks the fund's size limits."""
     held = [t for t in trades if t.exit_decided is None]
@@ -112,11 +158,13 @@ def check(trades: list[Trade]) -> None:
 
 
 def replay(trades: list[Trade], prices: dict[str, Series], fx: Series, days: list[date],
-           hedges: list[H.Hedge] = (), marks: dict | None = None) -> list[dict]:
+           hedges: list[H.Hedge] = (), marks: dict | None = None, plan: list[Event] | None = None) -> list[dict]:
     """Walk the market days in order, filling trades and marking the fund to each close."""
-    cash, financing, rows, previous = START_CAPITAL, 0.0, [], None
+    first, *later = plan or [Event(days[0] if days else date.min, START_CAPITAL, False)]
+    cash, financing, rows, previous = first.paid_in, 0.0, [], None
+    paid_in, index, last_equity = first.paid_in, 100.0, first.paid_in
     world = prices[WORLD]
-    start_world = tracker_income = start_day = None
+    start_day, tracker_units, tracker_income, deposit = None, 0.0, 0.0, first.paid_in
 
     def equity(day: date) -> float:
         rate = fx.on(day)
@@ -151,7 +199,22 @@ def replay(trades: list[Trade], prices: dict[str, Series], fx: Series, days: lis
                     cost = value * SHORT_TRADE_COST + abs(gain) * SHORT_FX_ON_PNL
                     cash += gain - cost
                 t.income -= cost
-                t.realised, t.exit_date = gain, day
+                t.realised, t.exit_date = t.realised + gain, day
+
+        due = [e for e in later if e.day <= day]
+        later = later[len(due):]
+        added = sum(e.paid_in for e in due)
+        cash += added
+        paid_in += added
+        if any(e.rebalance for e in due):
+            base, changes = equity(day), []
+            for t in (t for t in trades if t.open):
+                if day in prices[t.ticker].close:
+                    changes.append(resize(t, base * t.weight_pct / 100, prices[t.ticker].close[day], rate))
+            changes += [H.resize(h, day, base, prices, marks, rate, REBALANCE_BAND) for h in hedges if h.open and h.entry_date != day]
+            cash += sum(changes)
+            if cash < -1e-9:
+                raise ValueError(f"{day}: not enough cash to rebalance")
 
         fills = [t for t in trades if t.entry_date is None and day > t.decided
                  and not (t.exit_decided and t.exit_decided <= t.decided)]
@@ -175,23 +238,29 @@ def replay(trades: list[Trade], prices: dict[str, Series], fx: Series, days: lis
         if start_day is None:
             if not any(t.open for t in trades):
                 previous = day
+                deposit += added
+                last_equity += added
                 continue
-            start_day, start_world, tracker_income = day, world.on(day) / rate, 0.0
+            start_day, tracker_units = day, (deposit + added) * rate / world.on(day)
+            deposit += added
         else:
-            tracker_income += world.dividends.get(day, 0.0) * (1 - DIVIDEND_TAX) / rate
-        tracker = START_CAPITAL * (world.on(day) / rate + tracker_income) / start_world
-        deposit = START_CAPITAL * (1 + CASH_RATE) ** ((day - start_day).days / 365)
+            tracker_income += tracker_units * world.dividends.get(day, 0.0) * (1 - DIVIDEND_TAX) / rate
+            tracker_units += added * rate / world.on(day)
+            deposit = deposit * (1 + CASH_RATE) ** ((day - previous).days / 365) + added
+        tracker = tracker_units * world.on(day) / rate + tracker_income
 
         def side_total(side: str) -> float:
             return sum(t.value(prices[t.ticker].on(day), rate) for t in trades if t.open and t.side == side)
 
         def side_profit(side: str) -> float:
-            return sum(t.income + (t.gain(prices[t.ticker].on(day), rate) if t.open else t.realised)
+            return sum(t.income + t.realised + (t.gain(prices[t.ticker].on(day), rate) if t.open else 0)
                        for t in trades if t.side == side and t.entry_date)
 
         longs, shorts, now = side_total("long"), side_total("short"), equity(day)
+        index *= (now - added) / last_equity
+        last_equity = now
         rows.append({
-            "date": day.isoformat(), "equity": now, "open_exposure": longs + shorts, "long_value": longs, "short_value": shorts,
+            "date": day.isoformat(), "equity": now, "paid_in": paid_in, "index": index, "open_exposure": longs + shorts, "long_value": longs, "short_value": shorts,
             "profit_longs": side_profit("long"), "profit_shorts": side_profit("short"),
             "profit_hedges": sum(h.flows for h in hedges) + hedge_value(day), "short_financing_paid": financing,
             "equity_at_low_financing": now + financing * (1 - SHORT_FINANCING_LOW / SHORT_FINANCING),
@@ -218,8 +287,8 @@ def warnings(trades: list[Trade], prices: dict[str, Series], rows: list[dict]) -
         share = t.value(prices[t.ticker].on(day), rows[-1]["gbpusd"]) / rows[-1]["equity"] * 100
         if share > LIMITS[f"one_{t.side}"]:
             out.append(f"{t.ticker}: now {share:.1f}% of the fund, over the limit")
-    peak = max(START_CAPITAL, *(r["equity"] for r in rows))
-    fall = 1 - rows[-1]["equity"] / peak
+    peak = max(100.0, *(r["index"] for r in rows))      # the index ignores money paid in, which would hide a loss
+    fall = 1 - rows[-1]["index"] / peak
     if fall >= 0.20:
         out.append(f"Fund is {fall:.0%} below its peak. Close the shorts and move to a tracker or cash")
     elif fall >= 0.12:
@@ -276,21 +345,21 @@ def changed_history(path: Path, rows: list[dict]) -> list[str]:
 
 
 def save(folder: Path, trades: list[Trade], prices: dict[str, Series], rows: list[dict], alerts: list[str],
-         hedges: list[H.Hedge] = (), marks: dict | None = None) -> None:
+         hedges: list[H.Hedge] = (), marks: dict | None = None, start: float = START_CAPITAL) -> None:
     folder.mkdir(exist_ok=True)
     waiting = [{"ticker": t.ticker, "side": t.side, "weight_pct": t.weight_pct} for t in trades if t.entry_date is None]
     waiting += [{"ticker": h.id, "side": h.kind, "weight_pct": h.size_pct} for h in hedges if h.entry_date is None]
-    state = {"start_capital": START_CAPITAL, "as_of": None, "equity": START_CAPITAL, "open_exposure": 0.0,
+    state = {"start_capital": start, "paid_in": start, "as_of": None, "equity": start, "open_exposure": 0.0,
              "positions": [], "hedges": [], "waiting_to_fill": waiting, "alerts": alerts}
     if rows:
         last = rows[-1]
         day, rate = date.fromisoformat(last["date"]), last["gbpusd"]
-        state |= {"as_of": last["date"], "equity": round(last["equity"], 2), "open_exposure": round(last["open_exposure"], 2)}
+        state |= {"as_of": last["date"], "equity": round(last["equity"], 2), "paid_in": last["paid_in"], "open_exposure": round(last["open_exposure"], 2)}
         state["positions"] = [{
             "ticker": t.ticker, "name": t.name, "side": t.side, "value": round(t.value(prices[t.ticker].on(day), rate), 2),
             "entry_date": t.entry_date.isoformat(), "entry_price_usd": round(t.entry_price, 2),
             "price_usd": round(prices[t.ticker].on(day), 2),
-            "profit": round(t.income + t.gain(prices[t.ticker].on(day), rate), 2)} for t in trades if t.open]
+            "profit": round(t.income + t.realised + t.gain(prices[t.ticker].on(day), rate), 2)} for t in trades if t.open]
         for h in (h for h in hedges if h.open):
             worth = H.value(h, day, prices, marks) / rate
             state["hedges"].append({"id": h.id, "kind": h.kind, "entry_date": h.entry_date.isoformat(), "covers": round(h.units * (
@@ -314,17 +383,18 @@ def main() -> None:
     wanted = {WORLD, *(t.ticker for t in trades), *(h.underlying for h in hedges if h.kind == "put")}
     prices = {t: fetch(t, args.cache, now) for t in sorted(wanted)}
     fx = fetch(FX, args.cache, now)
+    plan = read_plan(HERE / "plan.csv")
     first = min(t.decided for t in trades)
-    rows = replay(trades, prices, fx, sorted(d for d in prices[WORLD].close if d > first), hedges, marks)
+    rows = replay(trades, prices, fx, sorted(d for d in prices[WORLD].close if d > first), hedges, marks, plan)
     alerts = changed_history(HERE / "state" / "returns.csv", rows) + warnings(trades, prices, rows)
     if rows:
         alerts += H.alerts(hedges, marks, date.fromisoformat(rows[-1]["date"]))
-    save(HERE / "state", trades, prices, rows, alerts, hedges, marks)
+    save(HERE / "state", trades, prices, rows, alerts, hedges, marks, plan[0].paid_in)
     if not rows:
         print(f"No US close since {first}. {len(trades) + len(hedges)} trades will fill at the next one.")
         return
     r = rows[-1]
-    print(f"{r['date']}  fund £{r['equity']:.2f}  longs {r['profit_longs']:+.2f}  shorts {r['profit_shorts']:+.2f}  hedges {r['profit_hedges']:+.2f}  "
+    print(f"{r['date']}  fund £{r['equity']:.2f} from £{r['paid_in']:.0f} paid in  longs {r['profit_longs']:+.2f}  shorts {r['profit_shorts']:+.2f}  hedges {r['profit_hedges']:+.2f}  "
           f"(low short fee: £{r['equity_at_low_financing']:.2f})")
     print(f"compare  world tracker £{r['world_tracker']:.2f}  tracker/cash mix £{r['tracker_cash_mix']:.2f}  cash £{r['cash']:.2f}")
     for line in alerts:

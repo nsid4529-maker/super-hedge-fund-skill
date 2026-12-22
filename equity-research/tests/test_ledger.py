@@ -112,3 +112,48 @@ def test_changed_history_is_reported(tmp_path):
     p.write_text("date,equity\n2027-01-04,100\n2027-01-05,101\n")
     out = L.changed_history(p, [{"date": "2027-01-04", "equity": 100.0}, {"date": "2027-01-05", "equity": 99.0}])
     assert len(out) == 1 and "2027-01-05" in out[0]
+
+
+def test_rebalancing_with_no_costs_restores_weights_and_keeps_the_money(monkeypatch):
+    for name in ("LONG_TRADE_COST", "SHORT_TRADE_COST", "SHORT_FX_ON_PNL"):
+        monkeypatch.setattr(L, name, 0.0)
+    monkeypatch.setattr(L, "SHORT_FINANCING", 1e-12)
+    a, b = trade(weight=50), trade("short", 20, ticker="BBB")
+    prices = {"AAA": series(100, 100, 100, 150, 150), "BBB": series(100, 100, 100, 80, 80), L.WORLD: series(*(100,) * 5)}
+    plan = [L.Event(D[0], 100, False), L.Event(D[3], 100, True)]
+    rows = L.replay([a, b], prices, series(*(1,) * 5), D, plan=plan)
+    assert rows[2]["equity"] == pytest.approx(100 + 25 + 4 + 100)
+    assert (rows[2]["long_value"], rows[2]["short_value"]) == pytest.approx((229 * 0.5, 229 * 0.2))
+    assert rows[2]["profit_longs"] == pytest.approx(25)
+    assert rows[2]["profit_shorts"] == pytest.approx(4)
+    assert rows[2]["index"] == pytest.approx(129)
+    assert rows[2]["world_tracker"] == pytest.approx(200)
+    assert rows[2]["paid_in"] == 200
+
+
+def test_selling_down_banks_the_gain_and_small_drifts_are_left_alone(monkeypatch):
+    monkeypatch.setattr(L, "LONG_TRADE_COST", 0.0)
+    t = trade(weight=50)
+    rows = run_plan(t, (100, 100, 200, 200, 200))
+    assert t.units < 0.5
+    assert rows[-1]["profit_longs"] == pytest.approx(50)
+    t = trade(weight=50)
+    run_plan(t, (100, 100, 104, 104, 104))
+    assert t.units == pytest.approx(0.5)
+
+
+def run_plan(t, closes):
+    plan = [L.Event(D[0], 100, False), L.Event(D[2], 0, True)]
+    return L.replay([t], {"AAA": series(*closes), L.WORLD: series(*(100,) * 5)}, series(*(1,) * 5), D, plan=plan)
+
+
+def test_paying_money_in_is_not_counted_as_profit():
+    plan = [L.Event(D[0], 100, False), L.Event(D[2], 500, False)]
+    rows = L.replay([trade()], {"AAA": series(*(100,) * 5), L.WORLD: series(*(100,) * 5)}, series(*(1,) * 5), D, plan=plan)
+    assert rows[-1]["equity"] == pytest.approx(600 - 10 * L.LONG_TRADE_COST)
+    assert rows[-1]["index"] == pytest.approx(rows[0]["index"])
+
+
+def test_the_real_plan_loads():
+    plan = L.read_plan(Path(__file__).parents[1] / "plan.csv")
+    assert [e.paid_in for e in plan if e.paid_in] == [500, 500]

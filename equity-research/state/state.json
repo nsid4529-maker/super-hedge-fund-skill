@@ -1,7 +1,8 @@
 {
- "start_capital": 100.0,
+ "start_capital": 500.0,
+ "paid_in": 500.0,
  "as_of": null,
- "equity": 100.0,
+ "equity": 500.0,
  "open_exposure": 0.0,
  "positions": [],
  "hedges": [],
