@@ -1,7 +1,7 @@
 {
- "cash": 23.96,
- "next_id": 6,
- "runs": 4,
+ "cash": 48.87,
+ "next_id": 8,
+ "runs": 5,
  "accounts": {
   "Bet365": {
    "name": "Bet365",
@@ -35,18 +35,12 @@
    "name": "Betfred",
    "signup_done": true,
    "restricted": false,
-   "free_bets": [
-    {
-     "amount": 20.0,
-     "kind": "signup",
-     "from_bet": 3
-    }
-   ],
+   "free_bets": [],
    "reloads": 0
   },
   "BetVictor": {
    "name": "BetVictor",
-   "signup_done": false,
+   "signup_done": true,
    "restricted": false,
    "free_bets": [],
    "reloads": 0
@@ -172,10 +166,10 @@
    "commission": 0.02,
    "expected": 13.14,
    "capital": 36.86,
-   "status": "open",
-   "result": "",
-   "pnl": 0.0,
-   "settled": ""
+   "status": "settled",
+   "result": "D",
+   "pnl": 13.15,
+   "settled": "2026-12-25"
   },
   {
    "bet_id": 5,
@@ -196,6 +190,54 @@
    "commission": 0.02,
    "expected": 12.79,
    "capital": 37.21,
+   "status": "settled",
+   "result": "A",
+   "pnl": 12.79,
+   "settled": "2026-12-25"
+  },
+  {
+   "bet_id": 6,
+   "created": "2026-12-25T19:23",
+   "kind": "signup_free_bet",
+   "bookmaker": "Betfred",
+   "div": "E0",
+   "match_date": "2026-12-26",
+   "kickoff": "2026-12-26 15:00",
+   "home": "Fulham",
+   "away": "Brighton",
+   "selection": "D",
+   "back_odds": 3.75,
+   "back_stake": 20.0,
+   "free_bet": true,
+   "lay_odds": 3.9,
+   "lay_stake": 14.18,
+   "commission": 0.02,
+   "expected": 13.89,
+   "capital": 41.11,
+   "status": "open",
+   "result": "",
+   "pnl": 0.0,
+   "settled": ""
+  },
+  {
+   "bet_id": 7,
+   "created": "2026-12-25T19:23",
+   "kind": "signup_qualifier",
+   "bookmaker": "BetVictor",
+   "div": "I2",
+   "match_date": "2026-12-27",
+   "kickoff": "2026-12-27 11:30",
+   "home": "Modena",
+   "away": "Palermo",
+   "selection": "D",
+   "back_odds": 3.4,
+   "back_stake": 10.0,
+   "free_bet": false,
+   "lay_odds": 3.35,
+   "lay_stake": 10.21,
+   "commission": 0.02,
+   "expected": 0.01,
+   "capital": 33.99,
    "status": "open",
    "result": "",
    "pnl": 0.0,
@@ -206,6 +248,7 @@
   "2026-12-20T23:04 run 1: settled 0, placed 2, equity \u00a3100.00",
   "2026-12-21T14:53 run 2: settled 0, placed 1, equity \u00a3100.00",
   "2026-12-21T19:23 run 3: settled 0, placed 0, equity \u00a3100.00",
-  "2026-12-22T19:23 run 4: settled 3, placed 2, equity \u00a398.03"
+  "2026-12-22T19:23 run 4: settled 3, placed 2, equity \u00a398.03",
+  "2026-12-25T19:23 run 5: settled 2, placed 2, equity \u00a3123.97"
  ]
 }

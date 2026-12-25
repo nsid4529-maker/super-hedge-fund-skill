@@ -3,40 +3,35 @@
 Pretend money only. Real prices and results from football-data.co.uk; offers and account restrictions are assumed. Prices are football-data's Tuesday/Friday snapshot, so on other days they can be up to 4 days old: real prices will have moved.
 
 - Started with: £100.00
-- Equity now: **£98.51** (free cash £20.86, tied up in open bets £77.65)
-- Settled profit: £-1.49 from 2 bets; runs so far: 3
-- Sign-ups done: 2 of 10; accounts assumed restricted: 0
+- Equity now: **£124.87** (free cash £69.66, tied up in open bets £55.21)
+- Settled profit: £24.87 from 4 bets; runs so far: 4
+- Sign-ups done: 4 of 10; accounts assumed restricted: 0
 - Phase: no end date (runs while real offers last)
 - Free bets waiting for a match: 0
 
 ## Quant checks
 
-- Locked in at placement: £-1.49; realised: £-1.49 (gap £0.00)
-- Profit per £1 of capital tied up, all settled bets: -2.46% (cash is the binding limit with £100)
+- Locked in at placement: £24.86; realised: £24.87 (gap £0.01)
+- Profit per £1 of capital tied up, all settled bets: 18.00% (cash is the binding limit with £100)
 
 ## Settled this run
 
 | Bet | Match | Pick | Result | P&L |
 |---|---|---|---|---|
-| signup_qualifier at Bet365 | Chelsea v Aston Villa | Chelsea | A | £-0.64 |
-| signup_qualifier at Bwin | Chelsea v Aston Villa | Draw | A | £-0.85 |
+| signup_free_bet at Bet365 | Arbroath v Inverness C | Draw | A | £13.00 |
+| signup_free_bet at Bwin | Olympiakos v AEK | Draw | D | £13.36 |
 
 ## New paper bets this run
 
 | Bet | Match (UK kick-off) | Back | Lay (Betfair 5%, at Betfair price) | Locked in |
 |---|---|---|---|---|
-| signup_free_bet | Arbroath v Inverness C (2026-12-23 19:30) | £20.00 free bet on Draw at 3.6 with Bet365 | £13.68 at 3.85 | £13.00 |
-| signup_free_bet | Olympiakos v AEK (2026-12-23 18:00) | £20.00 free bet on Draw at 3.6 with Bwin | £14.05 at 3.75 | £13.35 |
+| signup_qualifier | Man United v Nott'm Forest (2026-12-27 16:30) | £10.00 on Man United at 2.05 with Betfred | £10.00 at 2.1 | £-0.50 |
+| signup_qualifier | Modena v Palermo (2026-12-27 11:30) | £10.00 on Draw at 3.4 with BetVictor | £10.30 at 3.35 | £-0.21 |
 
 ## Open bets (2)
 
-- #3 signup_free_bet at Bet365: Arbroath v Inverness C (2026-12-23 19:30), Draw, locked £13.00
-- #4 signup_free_bet at Bwin: Olympiakos v AEK (2026-12-23 18:00), Draw, locked £13.35
-
-## Notes
-
-- Not enough free cash for signup_qualifier at Betfred (needs £36.25, have £20.86)
-- Not enough free cash for signup_qualifier at BetVictor (needs £42.83, have £20.86)
+- #5 signup_qualifier at Betfred: Man United v Nott'm Forest (2026-12-27 16:30), Man United, locked £-0.50
+- #6 signup_qualifier at BetVictor: Modena v Palermo (2026-12-27 11:30), Draw, locked £-0.21
 
 ## Returns ledger
 
@@ -45,4 +40,5 @@ Pretend money only. Real prices and results from football-data.co.uk; offers and
 | 1 | 2026-12-21 17:16 | £0.00 (0) | 2 (£-1.49) | £0.00 | 0.0% | £100.00 | £60.49 |
 | 2 | 2026-12-21 19:23 | £0.00 (0) | 0 (£0.00) | £0.00 | 0.0% | £100.00 | £60.49 |
 | 3 | 2026-12-22 19:23 | £-1.49 (2) | 2 (£26.35) | £-1.49 | -1.5% | £98.51 | £77.65 |
+| 4 | 2026-12-25 19:23 | £26.36 (2) | 2 (£-0.71) | £24.87 | 24.9% | £124.87 | £55.21 |
 

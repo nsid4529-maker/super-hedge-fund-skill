@@ -2,5 +2,7 @@ bet_id,created,kind,bookmaker,div,match_date,kickoff,home,away,selection,back_od
 1,2026-12-20T23:04,signup_qualifier,Bet365,E0,2026-12-21,2026-12-21 20:00,Chelsea,Aston Villa,H,2.0,10.0,False,2.08,9.85,0.05,-0.64,20.64,settled,A,-0.64,2026-12-22
 2,2026-12-20T23:04,signup_qualifier,Bwin,E0,2026-12-21,2026-12-21 20:00,Chelsea,Aston Villa,D,3.9,10.0,False,4.1,9.63,0.05,-0.85,39.85,settled,A,-0.85,2026-12-22
 3,2026-12-21T14:53,signup_qualifier,Betfred,E0,2026-12-21,2026-12-21 20:00,Chelsea,Aston Villa,H,2.0,10.0,False,2.08,9.71,0.02,-0.49,20.49,settled,A,-0.48,2026-12-22
-4,2026-12-22T19:23,signup_free_bet,Bet365,G1,2026-12-23,2026-12-23 18:00,Olympiakos,AEK,D,3.5,20.0,True,3.75,13.4,0.02,13.14,36.86,open,,0.0,
-5,2026-12-22T19:23,signup_free_bet,Bwin,SC1,2026-12-23,2026-12-23 19:30,Arbroath,Inverness C,D,3.5,20.0,True,3.85,13.05,0.02,12.79,37.21,open,,0.0,
+4,2026-12-22T19:23,signup_free_bet,Bet365,G1,2026-12-23,2026-12-23 18:00,Olympiakos,AEK,D,3.5,20.0,True,3.75,13.4,0.02,13.14,36.86,settled,D,13.15,2026-12-25
+5,2026-12-22T19:23,signup_free_bet,Bwin,SC1,2026-12-23,2026-12-23 19:30,Arbroath,Inverness C,D,3.5,20.0,True,3.85,13.05,0.02,12.79,37.21,settled,A,12.79,2026-12-25
+6,2026-12-25T19:23,signup_free_bet,Betfred,E0,2026-12-26,2026-12-26 15:00,Fulham,Brighton,D,3.75,20.0,True,3.9,14.18,0.02,13.89,41.11,open,,0.0,
+7,2026-12-25T19:23,signup_qualifier,BetVictor,I2,2026-12-27,2026-12-27 11:30,Modena,Palermo,D,3.4,10.0,False,3.35,10.21,0.02,0.01,33.99,open,,0.0,

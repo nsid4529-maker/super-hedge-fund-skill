@@ -1,3 +1,9 @@
 bet_id,created,kind,bookmaker,div,match_date,kickoff,home,away,selection,back_odds,back_stake,free_bet,lay_odds,lay_stake,commission,expected,capital,status,result,pnl,settled
-1,2026-12-22T19:23,signup_qualifier,Bet365,SC1,2026-12-23,2026-12-23 19:30,Arbroath,Inverness C,D,3.6,10.0,False,3.85,9.4,0.02,-0.79,36.79,open,,0.0,
-2,2026-12-22T19:23,signup_qualifier,Betfred,SC1,2026-12-23,2026-12-23 19:30,Arbroath,Inverness C,D,3.5,10.0,False,3.85,9.14,0.02,-1.04,36.04,open,,0.0,
+1,2026-12-22T19:23,signup_qualifier,Bet365,SC1,2026-12-23,2026-12-23 19:30,Arbroath,Inverness C,D,3.6,10.0,False,3.85,9.4,0.02,-0.79,36.79,settled,A,-0.79,2026-12-25
+2,2026-12-22T19:23,signup_qualifier,Betfred,SC1,2026-12-23,2026-12-23 19:30,Arbroath,Inverness C,D,3.5,10.0,False,3.85,9.14,0.02,-1.04,36.04,settled,A,-1.04,2026-12-25
+3,2026-12-25T19:23,signup_free_bet,Bet365,I2,2026-12-27,2026-12-27 11:30,Modena,Palermo,D,3.3,10.0,True,3.35,6.91,0.02,6.77,16.23,open,,0.0,
+4,2026-12-25T19:23,signup_free_bet,Bet365,I2,2026-12-27,2026-12-27 11:30,Modena,Palermo,D,3.3,10.0,True,3.35,6.91,0.02,6.77,16.23,open,,0.0,
+5,2026-12-25T19:23,signup_free_bet,Bet365,I2,2026-12-27,2026-12-27 11:30,Modena,Palermo,D,3.3,10.0,True,3.35,6.91,0.02,6.77,16.23,open,,0.0,
+6,2026-12-25T19:23,signup_free_bet,Betfred,E2,2026-12-26,2026-12-26 15:00,Doncaster,Wigan,A,3.2,10.0,True,3.4,6.51,0.02,6.38,15.62,open,,0.0,
+7,2026-12-25T19:23,signup_free_bet,Betfred,B1,2026-12-26,2026-12-26 19:45,RAAL La Louviere,Beveren,D,3.3,10.0,True,3.55,6.52,0.02,6.39,16.61,open,,0.0,
+8,2026-12-25T19:23,signup_free_bet,Betfred,B1,2026-12-26,2026-12-26 19:45,RAAL La Louviere,Beveren,D,3.3,10.0,True,3.55,6.52,0.02,6.39,16.61,open,,0.0,

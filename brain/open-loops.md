@@ -1,7 +1,7 @@
 # Open loops (betting pod)
 
 ## Open
-- 22 Dec fixtures.csv held only 10 matches (22-23 Dec); Boxing Day prices not yet published, so few picks. Friday run should have the holiday fixtures.
+- Trial cash is fully tied up (£0.64 free on 25 Dec): BetVictor and Paddy Power sign-ups wait until the 26-27 Dec free bets settle.
 - Two-week copyable trial runs 22 Dec 2026 to 5 Jan 2027 (`--profile trial`). Review on 5 Jan: realised vs planned, offers that differed from their listed terms, picks that would have failed the worst-odds check.
 - Fresher prices for copying: The Odds API network secret holds an invalid key; Siddarth would need to re-save the raw key. Until then, picks rely on the worst-odds limits.
 - Trial offers marked "unverified" (token splits, Bet365 min odds/expiry, BetVictor markets): confirm on the bookmakers' sites.
