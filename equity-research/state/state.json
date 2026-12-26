@@ -1,133 +1,139 @@
 {
  "start_capital": 500.0,
  "paid_in": 500.0,
- "as_of": "2026-12-22",
- "equity": 499.13,
- "open_exposure": 495.0,
+ "as_of": "2026-12-24",
+ "equity": 508.91,
+ "open_exposure": 505.41,
  "positions": [
   {
    "ticker": "BKNG",
    "name": "Booking Holdings",
    "side": "long",
-   "value": 40.0,
+   "value": 40.13,
    "entry_date": "2026-12-22",
    "entry_price_usd": 152.83,
-   "price_usd": 152.83,
-   "profit": -0.07
+   "price_usd": 153.0,
+   "profit": 0.06
   },
   {
    "ticker": "ICE",
    "name": "Intercontinental Exchange",
    "side": "long",
-   "value": 40.0,
+   "value": 40.77,
    "entry_date": "2026-12-22",
    "entry_price_usd": 178.85,
-   "price_usd": 178.85,
-   "profit": -0.07
+   "price_usd": 181.88,
+   "profit": 0.7
   },
   {
    "ticker": "LMT",
    "name": "Lockheed Martin",
    "side": "long",
-   "value": 40.0,
+   "value": 40.74,
    "entry_date": "2026-12-22",
    "entry_price_usd": 614.74,
-   "price_usd": 614.74,
-   "profit": -0.07
+   "price_usd": 624.79,
+   "profit": 0.67
   },
   {
    "ticker": "MCK",
    "name": "McKesson",
    "side": "long",
-   "value": 40.0,
+   "value": 40.56,
    "entry_date": "2026-12-22",
    "entry_price_usd": 1080.21,
-   "price_usd": 1080.21,
-   "profit": -0.07
+   "price_usd": 1092.86,
+   "profit": 0.49
   },
   {
    "ticker": "LLY",
    "name": "Eli Lilly",
    "side": "long",
-   "value": 40.0,
+   "value": 40.94,
    "entry_date": "2026-12-22",
    "entry_price_usd": 1321.72,
-   "price_usd": 1321.72,
-   "profit": -0.07
+   "price_usd": 1349.81,
+   "profit": 0.87
   },
   {
    "ticker": "EME",
    "name": "EMCOR",
    "side": "long",
-   "value": 35.0,
+   "value": 35.73,
    "entry_date": "2026-12-22",
    "entry_price_usd": 677.48,
-   "price_usd": 677.48,
-   "profit": -0.06
+   "price_usd": 690.09,
+   "profit": 0.67
   },
   {
    "ticker": "V",
    "name": "Visa",
    "side": "long",
-   "value": 35.0,
+   "value": 35.77,
    "entry_date": "2026-12-22",
    "entry_price_usd": 438.72,
-   "price_usd": 438.72,
-   "profit": -0.06
+   "price_usd": 447.41,
+   "profit": 0.71
   },
   {
    "ticker": "TPR",
    "name": "Tapestry",
    "side": "long",
-   "value": 35.0,
+   "value": 37.2,
    "entry_date": "2026-12-22",
    "entry_price_usd": 122.46,
-   "price_usd": 122.46,
-   "profit": -0.06
+   "price_usd": 129.87,
+   "profit": 2.14
   },
   {
    "ticker": "INTU",
    "name": "Intuit",
    "side": "long",
-   "value": 20.0,
+   "value": 20.5,
    "entry_date": "2026-12-22",
    "entry_price_usd": 278.02,
-   "price_usd": 278.02,
-   "profit": -0.03
+   "price_usd": 284.41,
+   "profit": 0.47
   },
   {
    "ticker": "DECK",
    "name": "Deckers",
    "side": "long",
-   "value": 15.0,
+   "value": 15.26,
    "entry_date": "2026-12-22",
    "entry_price_usd": 75.24,
-   "price_usd": 75.24,
-   "profit": -0.03
+   "price_usd": 76.37,
+   "profit": 0.23
   },
   {
    "ticker": "ACWI",
    "name": "World shares tracker",
    "side": "long",
-   "value": 155.0,
+   "value": 157.81,
    "entry_date": "2026-12-22",
    "entry_price_usd": 149.57,
-   "price_usd": 149.57,
-   "profit": -0.27
+   "price_usd": 151.95,
+   "profit": 2.54
   }
  ],
- "hedges": [],
- "waiting_to_fill": [
+ "hedges": [
   {
-   "ticker": "SPY-put-Jun27",
-   "side": "put",
-   "weight_pct": 25.0
+   "id": "SPY-put-Jun27",
+   "kind": "put",
+   "entry_date": "2026-12-23",
+   "covers": 126.82,
+   "value": 1.91,
+   "profit": -0.31
   },
   {
-   "ticker": "CDX-IG-Dec31",
-   "side": "cds",
-   "weight_pct": 50.0
+   "id": "CDX-IG-Dec31",
+   "kind": "cds",
+   "entry_date": "2026-12-23",
+   "covers": 251.65,
+   "value": -0.22,
+   "profit": -0.33
   }
  ],
+ "waiting_to_fill": [],
  "alerts": []
 }
