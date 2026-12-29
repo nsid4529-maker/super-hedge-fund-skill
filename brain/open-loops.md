@@ -1,7 +1,6 @@
 # Open loops (betting pod)
 
 ## Open
-- Trial cash is fully tied up (£0.64 free on 25 Dec): BetVictor and Paddy Power sign-ups wait until the 26-27 Dec free bets settle.
 - Two-week copyable trial runs 22 Dec 2026 to 5 Jan 2027 (`--profile trial`). Review on 5 Jan: realised vs planned, offers that differed from their listed terms, picks that would have failed the worst-odds check.
 - Fresher prices for copying: The Odds API network secret holds an invalid key; Siddarth would need to re-save the raw key. Until then, picks rely on the worst-odds limits.
 - Trial offers marked "unverified" (token splits, Bet365 min odds/expiry, BetVictor markets): confirm on the bookmakers' sites.
@@ -10,6 +9,7 @@
 - Operator protection ratings (not protected / medium / high) for each bookmaker not yet filled in RiskConfig.protection.
 
 ## Resolved
+- 2026-12-29: trial cash freed; BetVictor and Paddy Power sign-ups placed. All 5 trial offers now used.
 - 2026-12-22: Chelsea v Aston Villa qualifiers settled (Villa won); realised within 1p of locked-in; free bets placed.
 - 2026-12-22: Phase 2 after 21 Jan: no longer needed. Matched betting continues while real offers last ("one fund for matched betting"), alongside a world-shares fund handled elsewhere. Outsider-laying and horse racing tests dropped.
 - 2026-12-21: mb_compare re-run on fixed code (cash lock, UK bookmakers, qualifiers 2.0+, slippage, price filter); unneeded code deleted (simulator, arb strategies, Odds API scanner). The Odds API loop is closed: scanner removed.

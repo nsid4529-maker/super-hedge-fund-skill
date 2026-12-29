@@ -1,7 +1,7 @@
 {
- "cash": 0.64,
- "next_id": 9,
- "runs": 2,
+ "cash": 80.7,
+ "next_id": 11,
+ "runs": 3,
  "accounts": {
   "Bet365": {
    "name": "Bet365",
@@ -40,14 +40,14 @@
   },
   "BetVictor": {
    "name": "BetVictor",
-   "signup_done": false,
+   "signup_done": true,
    "restricted": false,
    "free_bets": [],
    "reloads": 0
   },
   "Paddy Power": {
    "name": "Paddy Power",
-   "signup_done": false,
+   "signup_done": true,
    "restricted": false,
    "free_bets": [],
    "reloads": 0
@@ -142,10 +142,10 @@
    "commission": 0.02,
    "expected": 6.77,
    "capital": 16.23,
-   "status": "open",
-   "result": "",
-   "pnl": 0.0,
-   "settled": ""
+   "status": "settled",
+   "result": "D",
+   "pnl": 6.76,
+   "settled": "2026-12-29"
   },
   {
    "bet_id": 4,
@@ -166,10 +166,10 @@
    "commission": 0.02,
    "expected": 6.77,
    "capital": 16.23,
-   "status": "open",
-   "result": "",
-   "pnl": 0.0,
-   "settled": ""
+   "status": "settled",
+   "result": "D",
+   "pnl": 6.76,
+   "settled": "2026-12-29"
   },
   {
    "bet_id": 5,
@@ -190,10 +190,10 @@
    "commission": 0.02,
    "expected": 6.77,
    "capital": 16.23,
-   "status": "open",
-   "result": "",
-   "pnl": 0.0,
-   "settled": ""
+   "status": "settled",
+   "result": "D",
+   "pnl": 6.76,
+   "settled": "2026-12-29"
   },
   {
    "bet_id": 6,
@@ -214,10 +214,10 @@
    "commission": 0.02,
    "expected": 6.38,
    "capital": 15.62,
-   "status": "open",
-   "result": "",
-   "pnl": 0.0,
-   "settled": ""
+   "status": "settled",
+   "result": "H",
+   "pnl": 6.38,
+   "settled": "2026-12-29"
   },
   {
    "bet_id": 7,
@@ -238,10 +238,10 @@
    "commission": 0.02,
    "expected": 6.39,
    "capital": 16.61,
-   "status": "open",
-   "result": "",
-   "pnl": 0.0,
-   "settled": ""
+   "status": "settled",
+   "result": "A",
+   "pnl": 6.39,
+   "settled": "2026-12-29"
   },
   {
    "bet_id": 8,
@@ -262,6 +262,54 @@
    "commission": 0.02,
    "expected": 6.39,
    "capital": 16.61,
+   "status": "settled",
+   "result": "A",
+   "pnl": 6.39,
+   "settled": "2026-12-29"
+  },
+  {
+   "bet_id": 9,
+   "created": "2026-12-29T19:23",
+   "kind": "signup_qualifier",
+   "bookmaker": "BetVictor",
+   "div": "E0",
+   "match_date": "2026-12-30",
+   "kickoff": "2026-12-30 20:15",
+   "home": "Aston Villa",
+   "away": "Liverpool",
+   "selection": "D",
+   "back_odds": 3.8,
+   "back_stake": 10.0,
+   "free_bet": false,
+   "lay_odds": 4.0,
+   "lay_stake": 9.55,
+   "commission": 0.02,
+   "expected": -0.64,
+   "capital": 38.64,
+   "status": "open",
+   "result": "",
+   "pnl": 0.0,
+   "settled": ""
+  },
+  {
+   "bet_id": 10,
+   "created": "2026-12-29T19:23",
+   "kind": "signup_qualifier",
+   "bookmaker": "Paddy Power",
+   "div": "SC0",
+   "match_date": "2026-12-30",
+   "kickoff": "2026-12-30 19:45",
+   "home": "Aberdeen",
+   "away": "Motherwell",
+   "selection": "D",
+   "back_odds": 3.6,
+   "back_stake": 5.0,
+   "free_bet": false,
+   "lay_odds": 3.75,
+   "lay_stake": 4.83,
+   "commission": 0.02,
+   "expected": -0.27,
+   "capital": 18.27,
    "status": "open",
    "result": "",
    "pnl": 0.0,
@@ -270,6 +318,7 @@
  ],
  "log": [
   "2026-12-22T19:23 run 1: settled 0, placed 2, equity \u00a3100.00",
-  "2026-12-25T19:23 run 2: settled 2, placed 6, equity \u00a398.17"
+  "2026-12-25T19:23 run 2: settled 2, placed 6, equity \u00a398.17",
+  "2026-12-29T19:23 run 3: settled 6, placed 2, equity \u00a3137.61"
  ]
 }

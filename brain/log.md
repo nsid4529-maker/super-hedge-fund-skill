@@ -11,6 +11,9 @@
 - smarkets run 5, 2026-12-25: equity £123.97, cumulative P&L +£23.97, settled +£25.94 (2 free bets, gap +£0.02 total since start), open exposure £75.10; new: Betfred £20 free bet (Fulham v Brighton draw, £13.89), BetVictor qualifier (+£0.01).
 - betfair run 4, 2026-12-25: equity £124.87, cumulative P&L +£24.87, settled +£26.36, open exposure £55.21; new: Betfred and BetVictor qualifiers (-£0.71).
 - trial run 2, 2026-12-25: equity £98.17, cumulative P&L -£1.83, settled -£1.83 (2 qualifiers, gap £0.00), open exposure £97.53; 6 x £10 free bets placed (3 Bet365, 3 Betfred), locked £39.47; BetVictor and Paddy Power sign-ups waited for cash.
+- smarkets run 6, 2026-12-29: equity £137.88, cumulative P&L +£37.88, settled +£13.91, open exposure £131.08; new: BetVictor £20 free bet, Paddy Power + Sky Bet sign-ups, Betfred reload (locked £12.22).
+- betfair run 5, 2026-12-29: equity £124.16, cumulative P&L +£24.16, settled -£0.71, open exposure £114.63; new: Betfred + BetVictor £20 free bets, Sky Bet sign-up (locked £26.37).
+- trial run 3, 2026-12-29: equity £137.61, cumulative P&L +£37.61, settled +£39.44 (6 free bets, realised vs locked -£0.03, rounding), open exposure £56.91; new: BetVictor and Paddy Power qualifiers (-£0.91).
 
 ## Tasks
 - 2026-12-21: Branch `pod/betting` created from `claude/project-thread-4v1jtq` at 066dfc1. Brain seeded from project notes, results and agent state.
