@@ -14,6 +14,9 @@
 - smarkets run 6, 2026-12-29: equity £137.88, cumulative P&L +£37.88, settled +£13.91, open exposure £131.08; new: BetVictor £20 free bet, Paddy Power + Sky Bet sign-ups, Betfred reload (locked £12.22).
 - betfair run 5, 2026-12-29: equity £124.16, cumulative P&L +£24.16, settled -£0.71, open exposure £114.63; new: Betfred + BetVictor £20 free bets, Sky Bet sign-up (locked £26.37).
 - trial run 3, 2026-12-29: equity £137.61, cumulative P&L +£37.61, settled +£39.44 (6 free bets, realised vs locked -£0.03, rounding), open exposure £56.91; new: BetVictor and Paddy Power qualifiers (-£0.91).
+- smarkets run 7, 2027-01-01: equity £150.09, cumulative P&L +£50.09, settled +£12.21, open exposure £146.44; new: PP + Sky Bet £20 free bets (Monaco v Nice), Betfred £5 reload free bet, Bet365 + Betfred reload qualifiers (locked £31.56).
+- betfair run 6, 2027-01-01: equity £150.54, cumulative P&L +£50.54, settled +£26.38, open exposure £122.27; new: Sky Bet £20 free bet, PP sign-up, Bet365 + Betfred reloads (locked £12.73).
+- trial run 4, 2027-01-01: equity £136.69, cumulative P&L +£36.69, settled -£0.92, open exposure £121.65; 6 x £10 free bets (3 BetVictor, 3 Paddy Power) locked £41.85; Sky Bet sign-up waited for cash. Realised vs locked -£0.04 over 10 bets (lay-stake rounding).
 
 ## Tasks
 - 2026-12-21: Branch `pod/betting` created from `claude/project-thread-4v1jtq` at 066dfc1. Brain seeded from project notes, results and agent state.

@@ -7,5 +7,11 @@ bet_id,created,kind,bookmaker,div,match_date,kickoff,home,away,selection,back_od
 6,2026-12-25T19:23,signup_free_bet,Betfred,E2,2026-12-26,2026-12-26 15:00,Doncaster,Wigan,A,3.2,10.0,True,3.4,6.51,0.02,6.38,15.62,settled,H,6.38,2026-12-29
 7,2026-12-25T19:23,signup_free_bet,Betfred,B1,2026-12-26,2026-12-26 19:45,RAAL La Louviere,Beveren,D,3.3,10.0,True,3.55,6.52,0.02,6.39,16.61,settled,A,6.39,2026-12-29
 8,2026-12-25T19:23,signup_free_bet,Betfred,B1,2026-12-26,2026-12-26 19:45,RAAL La Louviere,Beveren,D,3.3,10.0,True,3.55,6.52,0.02,6.39,16.61,settled,A,6.39,2026-12-29
-9,2026-12-29T19:23,signup_qualifier,BetVictor,E0,2026-12-30,2026-12-30 20:15,Aston Villa,Liverpool,D,3.8,10.0,False,4.0,9.55,0.02,-0.64,38.64,open,,0.0,
-10,2026-12-29T19:23,signup_qualifier,Paddy Power,SC0,2026-12-30,2026-12-30 19:45,Aberdeen,Motherwell,D,3.6,5.0,False,3.75,4.83,0.02,-0.27,18.27,open,,0.0,
+9,2026-12-29T19:23,signup_qualifier,BetVictor,E0,2026-12-30,2026-12-30 20:15,Aston Villa,Liverpool,D,3.8,10.0,False,4.0,9.55,0.02,-0.64,38.64,settled,A,-0.64,2027-01-01
+10,2026-12-29T19:23,signup_qualifier,Paddy Power,SC0,2026-12-30,2026-12-30 19:45,Aberdeen,Motherwell,D,3.6,5.0,False,3.75,4.83,0.02,-0.27,18.27,settled,D,-0.28,2027-01-01
+11,2027-01-01T19:23,signup_free_bet,BetVictor,I1,2027-01-03,2027-01-03 14:00,Udinese,Atalanta,D,3.7,10.0,True,3.85,7.05,0.02,6.91,20.09,open,,0.0,
+12,2027-01-01T19:23,signup_free_bet,BetVictor,I1,2027-01-03,2027-01-03 14:00,Udinese,Atalanta,D,3.7,10.0,True,3.85,7.05,0.02,6.91,20.09,open,,0.0,
+13,2027-01-01T19:23,signup_free_bet,BetVictor,I1,2027-01-03,2027-01-03 14:00,Udinese,Atalanta,D,3.7,10.0,True,3.85,7.05,0.02,6.91,20.09,open,,0.0,
+14,2027-01-01T19:23,signup_free_bet,Paddy Power,F1,2027-01-02,2027-01-02 20:00,Monaco,Nice,D,3.75,10.0,True,3.85,7.18,0.02,7.04,20.46,open,,0.0,
+15,2027-01-01T19:23,signup_free_bet,Paddy Power,F1,2027-01-02,2027-01-02 20:00,Monaco,Nice,D,3.75,10.0,True,3.85,7.18,0.02,7.04,20.46,open,,0.0,
+16,2027-01-01T19:23,signup_free_bet,Paddy Power,F1,2027-01-02,2027-01-02 20:00,Monaco,Nice,D,3.75,10.0,True,3.85,7.18,0.02,7.04,20.46,open,,0.0,

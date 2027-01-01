@@ -1,14 +1,14 @@
 {
- "cash": 9.53,
- "next_id": 10,
- "runs": 5,
+ "cash": 28.27,
+ "next_id": 14,
+ "runs": 6,
  "accounts": {
   "Bet365": {
    "name": "Bet365",
    "signup_done": true,
    "restricted": false,
    "free_bets": [],
-   "reloads": 0
+   "reloads": 1
   },
   "Bwin": {
    "name": "Bwin",
@@ -36,7 +36,7 @@
    "signup_done": true,
    "restricted": false,
    "free_bets": [],
-   "reloads": 0
+   "reloads": 1
   },
   "BetVictor": {
    "name": "BetVictor",
@@ -47,7 +47,7 @@
   },
   "Paddy Power": {
    "name": "Paddy Power",
-   "signup_done": false,
+   "signup_done": true,
    "restricted": false,
    "free_bets": [],
    "reloads": 0
@@ -238,10 +238,10 @@
    "commission": 0.05,
    "expected": 13.73,
    "capital": 46.27,
-   "status": "open",
-   "result": "",
-   "pnl": 0.0,
-   "settled": ""
+   "status": "settled",
+   "result": "H",
+   "pnl": 13.74,
+   "settled": "2027-01-01"
   },
   {
    "bet_id": 8,
@@ -262,10 +262,10 @@
    "commission": 0.05,
    "expected": 13.47,
    "capital": 42.53,
-   "status": "open",
-   "result": "",
-   "pnl": 0.0,
-   "settled": ""
+   "status": "settled",
+   "result": "A",
+   "pnl": 13.47,
+   "settled": "2027-01-01"
   },
   {
    "bet_id": 9,
@@ -286,6 +286,102 @@
    "commission": 0.05,
    "expected": -0.83,
    "capital": 25.83,
+   "status": "settled",
+   "result": "D",
+   "pnl": -0.83,
+   "settled": "2027-01-01"
+  },
+  {
+   "bet_id": 10,
+   "created": "2027-01-01T19:23",
+   "kind": "signup_free_bet",
+   "bookmaker": "Sky Bet",
+   "div": "F1",
+   "match_date": "2027-01-02",
+   "kickoff": "2027-01-02 20:00",
+   "home": "Monaco",
+   "away": "Nice",
+   "selection": "D",
+   "back_odds": 3.75,
+   "back_stake": 20.0,
+   "free_bet": true,
+   "lay_odds": 3.85,
+   "lay_stake": 14.47,
+   "commission": 0.05,
+   "expected": 13.75,
+   "capital": 41.25,
+   "status": "open",
+   "result": "",
+   "pnl": 0.0,
+   "settled": ""
+  },
+  {
+   "bet_id": 11,
+   "created": "2027-01-01T19:23",
+   "kind": "signup_qualifier",
+   "bookmaker": "Paddy Power",
+   "div": "SC0",
+   "match_date": "2027-01-03",
+   "kickoff": "2027-01-03 14:30",
+   "home": "St Mirren",
+   "away": "Aberdeen",
+   "selection": "A",
+   "back_odds": 2.8,
+   "back_stake": 10.0,
+   "free_bet": false,
+   "lay_odds": 2.84,
+   "lay_stake": 10.04,
+   "commission": 0.05,
+   "expected": -0.47,
+   "capital": 28.47,
+   "status": "open",
+   "result": "",
+   "pnl": 0.0,
+   "settled": ""
+  },
+  {
+   "bet_id": 12,
+   "created": "2027-01-01T19:23",
+   "kind": "reload_qualifier",
+   "bookmaker": "Bet365",
+   "div": "SC0",
+   "match_date": "2027-01-02",
+   "kickoff": "2027-01-02 15:00",
+   "home": "Falkirk",
+   "away": "Hibernian",
+   "selection": "H",
+   "back_odds": 3.2,
+   "back_stake": 10.0,
+   "free_bet": false,
+   "lay_odds": 3.15,
+   "lay_stake": 10.32,
+   "commission": 0.05,
+   "expected": -0.19,
+   "capital": 32.19,
+   "status": "open",
+   "result": "",
+   "pnl": 0.0,
+   "settled": ""
+  },
+  {
+   "bet_id": 13,
+   "created": "2027-01-01T19:23",
+   "kind": "reload_qualifier",
+   "bookmaker": "Betfred",
+   "div": "I1",
+   "match_date": "2027-01-03",
+   "kickoff": "2027-01-03 19:45",
+   "home": "Bologna",
+   "away": "Juventus",
+   "selection": "A",
+   "back_odds": 2.0,
+   "back_stake": 10.0,
+   "free_bet": false,
+   "lay_odds": 2.02,
+   "lay_stake": 10.15,
+   "commission": 0.05,
+   "expected": -0.36,
+   "capital": 20.36,
    "status": "open",
    "result": "",
    "pnl": 0.0,
@@ -297,6 +393,7 @@
   "2026-12-21T19:23 run 2: settled 0, placed 0, equity \u00a3100.00",
   "2026-12-22T19:23 run 3: settled 2, placed 2, equity \u00a398.51",
   "2026-12-25T19:23 run 4: settled 2, placed 2, equity \u00a3124.87",
-  "2026-12-29T19:23 run 5: settled 2, placed 3, equity \u00a3124.16"
+  "2026-12-29T19:23 run 5: settled 2, placed 3, equity \u00a3124.16",
+  "2027-01-01T19:23 run 6: settled 3, placed 4, equity \u00a3150.54"
  ]
 }
